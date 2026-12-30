@@ -1,0 +1,36 @@
+// Units page: the four trees kept in utree.js, drawn by culture.
+const UEV={3:'Well attested',2:'Attested, details thin',1:'One source only'};
+const UBR=[['inf','Infantry'],['cav','Cavalry'],['art','Artillery and train'],['nav','Navy']];
+const UCU={
+ma:{n:'Maghrebi',f:'SAA',of:'Morocco and its neighbors',per:['1471 on','1485 to 1525','1530s to 1562','1570s on'],cou:{},note:'A green edge marks troops raised from one people or region.',shared:'Desert peoples of the south can also raise Tuareg camel riders, from the West African tree.'},
+ib:{n:'Iberian',f:'POR',of:'Portugal and Castile, later Spain,',per:['1471 on','1476 to 1500s','1502 to 1540s','1550s on'],cou:{P:['Portugal','POR'],S:['Castile and Spain','CAS'],G:['Canary Islands','GUA']},note:'Blue marks Portugal, gold marks Castile and Spain, violet marks both, gray marks the Canary Islands.'},
+ot:{n:'Turkish',f:'OTT',of:'the Ottoman Empire and the Regency of Algiers',per:['1471 on','1490s to 1520s','1520s to 1550s','1570s on'],cou:{O:['The sultan’s own','OSM'],A:['Algiers','OTT']},note:'Red marks the sultan’s own troops, maroon marks Algiers, violet marks both. The sultan’s own troops arrive with fleets from Istanbul.',shared:'Algiers also raises these from the Maghrebi tree: tribal foot, Zwawa foot, Andalusi and renegade arquebusiers, field guns, fustas and war galleys.'},
+so:{n:'West African',f:'SON',of:'Songhai, Mali and the kingdoms between the Atlantic and Lake Chad',per:['1471 on','1493 on','1500s','1570s on'],cou:{S:['Songhai','SON'],M:['Mali','MAL'],J:['Senegambia','JOL'],F:['Fulani','FUT'],V:['Mossi','MOS'],H:['Hausa','KNO'],B:['Bornu and the lake','KAN'],T:['Agadez','AGA'],N:['Shared','ZAM']},note:'Gold marks Songhai, orange marks Mali. Blue marks the Senegal and the Gambia, green the Fulani, red the Mossi, violet the Hausa kingdoms, dark blue Bornu and the lake, slate Agadez. Gray marks troops that all the smaller realms share. Kingdoms for which we found no reliable description of a troop of their own use the shared ones.'}};
+let UCT='ma',UCF='';
+const ufac=u=>{const c=UCU[u.cu].cou[u.cou];return c?c[1]:UCU[u.cu].f};
+const upic=u=>`<canvas class="upic" data-t="${u.id}" data-f="${ufac(u)}" data-big="1"></canvas>`;
+// Lay out one group: chains run left to right, side branches drop to a new row, short chains share rows.
+function ulay(L){const occ=[],kids=u=>L.filter(x=>x.par===u.id),pos={};const free=(r,a,b)=>{for(let c=a;c<=b;c++)if((occ[r]||[])[c])return 0;return 1};
+ const blk=u=>{const out=[];let mx=0;const go=(u,r)=>{out.push([u,r]);mx=Math.max(mx,r);kids(u).forEach((k,i)=>go(k,i?++mx:r))};go(u,0);return out};
+ for(const u of L.filter(u=>!L.some(x=>x.id===u.par))){const B=blk(u),H=Math.max(...B.map(x=>x[1]))+1,rng=[];for(let r=0;r<H;r++){const c=B.filter(x=>x[1]===r).map(x=>x[0].col);rng.push([r?u.col:Math.min(...c),Math.max(...c)])}
+  let r0=0;while(!rng.every(([a,b],i)=>free(r0+i,a,b)))r0++;
+  rng.forEach(([a,b],i)=>{const o=occ[r0+i]=occ[r0+i]||[];for(let c=a;c<=b;c++)o[c]=1});for(const[x,r]of B)pos[x.id]=r0+r}
+ return pos}
+function unitsPage(){const C=UCU[UCT],T=UTREE[UCT],V=UCF?T.filter(u=>u.cou===UCF||u.cou==='B'):T;
+ let h=`<div class="seg" id="uc">${Object.keys(UCU).map(c=>`<button data-c="${c}" aria-pressed="${c===UCT}">${UCU[c].n}</button>`).join('')}</div><p class="uint">${T.length} units of ${C.of} from 1471 to 1603. Choose a unit to see its strengths, special rules, history and sources.</p><p class="cap">${C.note} Arrows show upgrades: in Conquest, a unit resting in one of your cities can be re-equipped along them.${C.shared?' '+C.shared:''} The pictures are reconstructions made for this game.</p>`;
+ if(Object.keys(C.cou).length)h+=`<div class="seg" id="uf" style="margin-top:10px">${[['',['All']],...Object.entries(C.cou)].map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]===UCF}">${f[1][0]}</button>`).join('')}</div>`;
+ for(const[b,bn]of UBR){const A=V.filter(u=>u.b===b);if(!A.length)continue;h+=`<section class="ubr"><h3>${bn} <small>${A.length}</small></h3>`;
+  for(const gp of[...new Set(A.map(u=>u.gp))]){const L=A.filter(u=>u.gp===gp),pos=ulay(L);h+=`${gp?`<h4>${gp}</h4>`:''}<div class="utr">${C.per.map((p,i)=>`<span class="uph" style="grid-column:${i+1};grid-row:1">${p}</span>`).join('')}`;
+   for(const u of[...L].sort((a,b)=>pos[a.id]-pos[b.id]||a.col-b.col)){const up=u.par&&UT[u.par],R=pos[u.id];
+    if(up&&pos[up.id]!=null){const r=pos[up.id];h+=`<i class="ulk${r===R?'':' dr'}" style="grid-row:${r+2}/${R+3};grid-column:${up.col+1}/${u.col+1}"></i>`}
+    h+=`<button class="ucd${u.tribe&&!u.cou?' tr':''}${u.cou?` c${UCT}${u.cou}`:''}" data-u="${u.id}" style="grid-row:${R+2};grid-column:${u.col+1}">${upic(u)}<span><b>${u.n}</b><small>${u.y}</small>${up?`<small class="ufr${pos[up.id]==null?' on':''}">Upgrade of ${up.n}</small>`:''}</span></button>`}
+   h+='</div>'}h+='</section>'}
+ scr('Units',`<div class="units">${h}</div>`);fillC(document);
+ for(const b of $('uc').children)b.onclick=()=>{UCT=b.dataset.c;UCF='';unitsPage()};
+ if($('uf'))for(const b of $('uf').children)b.onclick=()=>{UCF=b.dataset.f;unitsPage()};
+ for(const e of document.querySelectorAll('[data-u]'))e.onclick=()=>unitSheet(e.dataset.u)}
+function unitSheet(id){const u=UT[id],up=u.par&&UT[u.par],nx=nextOf(id);let e=$('whoP');if(!e){e=document.createElement('div');e.id='whoP';document.body.append(e);e.addEventListener('click',v=>{v.stopPropagation();if(v.target===e||v.target.id==='whoX')e.classList.remove('on')})}
+ const bar=(n,v,m)=>`<div class="bar"><span>${n}</span><i style="--v:${Math.min(100,v/m*100)}%"></i><b>${v}</b></div>`;const go=x=>`<button class="ulnk" data-go="${x.id}">${x.n}</button>`;
+ e.innerHTML=`<div role="dialog" aria-label="${u.n}" class="udl"><div class="uh2">${upic(u)}<div><h2>${u.n}</h2>${u.nat?`<p><i>${u.nat}</i></p>`:''}<p>${UBR.find(b=>b[0]===u.b)[1]}, ${u.y}</p></div></div><div class="ust">${bar('Health',u.hp,210)}${bar('Attack',u.a,70)}${bar('Defense',u.d,30)}${bar('Range',u.r,4)}${bar('Vision',u.vis,7)}${bar('Mobility',u.mv,8)}</div><p>Costs ${u.g} gold${u.ar?` and ${u.ar} arms`:''}. Upkeep ${u.up}.</p>${u.tr.length?`<ul class="utx">${u.tr.map(t=>`<li><b>${TRT[t][0]}:</b> ${TRT[t][1]}.</li>`).join('')}</ul>`:''}<p>${u.h}</p><dl><dt>Used by</dt><dd>${u.who}</dd><dt>Raised in</dt><dd>${u.from}</dd>${up?`<dt>Upgrade of</dt><dd>${go(up)}</dd>`:''}${nx.length?`<dt>Becomes</dt><dd>${nx.map(go).join(', ')}</dd>`:''}<dt>Evidence</dt><dd>${u.s.length===1&&u.loc?'Known from one source, so it can only be raised where that source places it.':UEV[u.ev]}</dd></dl><div class="wkr">${wikiL(WIKU[id],'unit')}</div><p class="cap">Strengths and special rules are game design, not history. Sources for the history: ${u.s.map(k=>USRC[k][1]?`<a href="${USRC[k][1]}" target="_blank" rel="noopener">${USRC[k][0]}</a>`:USRC[k][0]).join('; ')}.</p><div class="row" style="margin-top:12px"><button class="b o" id="whoX">Close</button></div></div>`;
+ e.classList.add('on');e.scrollTop=0;fillC(e);for(const b of e.querySelectorAll('[data-go]'))b.onclick=v=>{v.stopPropagation();unitSheet(b.dataset.go)};$('whoX').focus({preventScroll:true})}
+addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('[data-us]');if(w){e.stopPropagation();e.preventDefault();unitSheet(w.dataset.us)}},true);
