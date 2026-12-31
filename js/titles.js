@@ -4,11 +4,11 @@
 // n name, a article, k kingdom (M Marrakesh, F Fez), x what Leo gives as the bounds, t tribes that can rise there, w towns
 const P16={
 Habt:{n:'Habt',a:'the ',k:'F',c:'#3f7fd0',x:'From the River Wargha north to the ocean and the strait',t:['Ghazawa','Khlut','Bani Gurfut'],w:'ceuta tangier asilah tetouan ksarseghir azaggan narangia'},
-Azghar:{n:'Azghar',a:'',k:'F',c:'#5fa65a',x:'The plain of the ocean between the Bu Regreg and the mountains of the Ghumara',t:['Khlut','Sufyan'],w:'ksar larache'},
+Azghar:{n:'Azghar',a:'',k:'F',c:'#5fa65a',x:'The plain of the ocean between the Bu Ragrag and the mountains of the Ghumara',t:['Khlut','Sufyan'],w:'ksar larache'},
 Rif:{n:'Rif',a:'the ',k:'F',c:'#2f7f86',x:'From the strait to the River Nakur, all mountains',t:['Ghumara','Bani Mansur','Bani Zarwal'],w:'badis chaouen tijisasa targa aljabha yallis'},
 Gart:{n:'Gart',a:'',k:'F',c:'#8a6fb0',x:'From the River Nakur to the Moulouya, half of it desert',t:['Buttuya','Bani Said'],w:'melilla majjuja ghassasa tazuta'},
-Fez:{n:'Fez',a:'',k:'F',c:'#1f8a5b',x:'From the Bu Regreg to the River Inaouen, with the hills around the capital',t:['Zarhun','Bani Bahlul'],w:'fez meknes sale almamura zarhun banibasil khamismat khawlan'},
-Tamasna:{n:'Tamasna',a:'',k:'F',c:'#c9a24a',x:'From the Umm Rabi to the Bu Regreg, the plain of the Shawiya',t:['Shawiya','Banu Zayan'],w:'anfa rabat taghya'},
+Fez:{n:'Fez',a:'',k:'F',c:'#1f8a5b',x:'From the Bu Ragrag to the River Innawin, with the hills around the capital',t:['Zarhun','Bani Bahlul'],w:'fez meknes sale almamura zarhun banibasil khamismat khawlan'},
+Tamasna:{n:'Tamasna',a:'',k:'F',c:'#c9a24a',x:'From the Umm Rabi to the Bu Ragrag, the plain of the Shawiya',t:['Shawiya','Banu Zayan'],w:'anfa rabat taghya'},
 Hawz:{n:'Hawz',a:'the ',k:'F',c:'#b0663c',x:'From the River Za to the River Guruigara. Leo thought it a third of the kingdom of Fez',t:['Ghiyata','Banu Yazgha','Awlad Husayn'],w:'taza debdou guercif safru tawrirt mazdagha garsalwin bhalil mahdiya umjunayba haddaja'},
 Tadla:{n:'Tadla',a:'',k:'M',c:'#8f6b2a',x:'The triangle between the Al-Abid, the Umm Rabi and the Atlas',t:['Banu Jabir','Zuwayr'],w:'tafza afza aytattab aytiyad'},
 Dukkala:{n:'Dukkala',a:'',k:'M',c:'#b9a13a',x:'From the Tansift to the Umm Rabi, along the ocean',t:['Abda','Sharqiya','Awlad Amran'],w:'azammur safi mazagan aguz tit gharbiya miatbir boulaouane subayt tamarakust targadukkala maramir'},
@@ -30,7 +30,9 @@ const OB0=60,obOf=v=>S.ob&&S.ob[v]!=null?S.ob[v]:OB0;
 const obK=v=>{const o=obOf(v);return o<30?0:o<60?1:2},OBN=['In name only','Tributary','Obedient'],OBX=['Names you in the Friday prayer. Pays nothing and comes to war only if he feels like it.','Pays half of what he owes and usually sends men.','Pays in full and follows you to war.'];
 const topLord=f=>{let o=f,n=0;while(S.ov[o]&&n++<4)o=S.ov[o];return o};
 function setOb(v,x){S.ob=S.ob||{};S.ob[v]=clamp(x,0,100)}
-function subjTurn(){if(S.turn%3)return;for(const v in S.ov){const o=S.ov[v];if(!alive(v)||!alive(o)||o==='OSM')continue;const mv=might(v),mo_=might(o),t=8+RELAT(v,o)*.32+clamp((mo_/mv-1)*3.5,-8,22)+(F(o).auth-50)*.35+rankOfT(o)*2+(S.ttl&&S.ttl[o]==='K'?8:0);setOb(v,obOf(v)+(t-obOf(v))*.05);
+// Bornu swore to Morocco by letter. Until Morocco holds Gao, nobody can make the mai pay
+const farOath=(v,o)=>v==='KAN'&&o==='SAA'&&!has('SAA','gao');
+function subjTurn(){if(S.turn%3)return;for(const v in S.ov){const o=S.ov[v];if(!alive(v)||!alive(o)||o==='OSM')continue;const mv=might(v),mo_=might(o),t=8+RELAT(v,o)*.32+clamp((mo_/mv-1)*3.5,-8,22)+(F(o).auth-50)*.35+rankOfT(o)*2+(S.ttl&&S.ttl[o]==='K'?8:0);setOb(v,obOf(v)+(Math.min(t,farOath(v,o)?22:100)-obOf(v))*.05);
   if(obOf(v)<9&&rnd()<.09&&v!==S.player){delete S.ov[v];addRel(v,o,-12);if(o===S.player)news(`${thef(v,1)} no longer ${vb(v,'name')} you in the Friday prayer. The bond is broken.`,1);UI.log(`${thef(v,1)} ${vb(v,'leave')} the obedience of ${thef(o)}`,null,[v,o],1)}}}
 const SUBJ={
 oath:{n:'Call him to renew the oath',d:'60 gold for robes and horses. +12 obedience, +6 relations. Once in two years',cd:24,ok:p=>p.gold>=60,f:(p,v,me)=>{p.gold-=60;setOb(v,obOf(v)+12);addRel(me,v,6)}},
@@ -38,15 +40,20 @@ arrears:{n:'Demand arrears',d:'A year of what he owes, at once. −14 obedience,
 annex:{n:'Send your own governor',d:'His towns become yours. Needs obedience of 80 for a vassal of five years, no more than four towns, and 20 authority. Your other vassals notice',cd:0,ok:(p,v,me)=>obOf(v)>=80&&cities(v).length<=4&&S.turn-((S.vt||{})[v]||0)>=60&&p.auth>=30,f:(p,v,me)=>{p.auth-=20;for(const w of vassals(me))if(w!==v)setOb(w,obOf(w)-15);for(const c of cities(v)){give(c.id,me);c.un=Math.max(c.un,35)}chkDead(v,me)}}};
 // ---- titles ----
 const BIGD=new Set(['WAT','SAA','SAB','MUT','IDR','PRE','ARJ']);
-const TNF=new Set(['TUA','AGA','ZAY','OTT','OSM','THA','GRA','MZB','REB','PIR','FIG','AMI','KAB']);
+const TNF=new Set(['TUA','AGA','ZAY','OTT','OSM','THA','GRA','REB','PIR','FIG','AMI','KAB']);
 const canTtl=f=>S.mode==='conquest'&&S.kind!=='s'&&FAC[f]&&FAC[f].r==='M'&&!TNF.has(f)&&(FAC[f].cult==='ma'||FAC[f].cult==='de');
-const DYN={WAT:'Wattasid',SAA:'Saadian',SAB:'Saadian',MUT:'Saadian',HIN:'Hintata',IDR:'Idrisid',DEB:'Ouartajin'};
+const DYN={WAT:'Wattasid',SAA:'Saadian',SAB:'Saadian',MUT:'Saadian',HIN:'Hintata',IDR:'Idrisid',DEB:'Wartajin'};
 const dynOf=f=>S.dyn&&S.dyn[f]!=null?S.dyn[f]:DYN[f]||'';
 const TT={EM:{r:3,s:'Marrakesh',n:'Emirate of Marrakesh',c:['marrakesh'],a:8,g:30},EF:{r:3,s:'Fez',n:'Emirate of Fez',c:['fez','fasjadid'],a:8,g:30},SM:{r:4,s:'Marrakesh',n:'Sultanate of Marrakesh',c:['marrakesh'],a:12,g:60},SF:{r:4,s:'Fez',n:'Sultanate of Fez',c:['fez','fasjadid'],a:12,g:60},K:{r:5,s:'Morocco',n:'Sultanate of Morocco',a:20,g:150}};
 const TRNAME=['A tribe or a town','Lord of a province','','Emir','Sultan','Sultan of Morocco'];
 const ttlOf=f=>S&&S.mode==='conquest'&&S.ttl&&S.ttl[f]||null;
 const rankOfT=f=>{const t=ttlOf(f);return!t?0:t[0]==='%'?1:TT[t].r};
-const tName=(f,short)=>{const t=ttlOf(f);if(!t)return null;if(t[0]==='%'){const p=P16[t.slice(1)];return short?p.n:`Lordship of ${p.a}${p.n}`}const d=dynOf(f);return short?TT[t].s:(d?d+' ':'')+TT[t].n};
+// Two Saadians claimed one throne in 1576. Both are Morocco, and the ruler's name tells them apart
+const RUL4={fez1576:{SAA:'Al-Mutawakkil',SAB:'Abd al-Malik'},sale1576:{SAA:'Al-Mutawakkil',SAB:'Abd al-Malik'},taroudant1576:{SAA:'Al-Mutawakkil',SAB:'Abd al-Malik'},three1578:{SAA:'Abd al-Malik',MUT:'Al-Mutawakkil'}};
+const RULN={malik:'Abd al-Malik',mutawakkil:'Al-Mutawakkil',mansur:'Al-Mansur',zidan:'Zaydan',abufaris:'Abu Faris'};
+const rulT=(r,short)=>(short?'Morocco':'Saadian Sultanate of Morocco')+(r?short?` (${r})`:` under ${r}`:'');
+function rulName(f,short,id){if(id||S&&S.mode==='battle'){const r=(RUL4[id||S.scid]||{})[f];return r?rulT(r,short):null}if(!S||S.date!==3||S.kind==='s'||f!=='SAB'&&f!=='MUT')return null;const g=f==='SAB'?'MUT':'SAB';if(S.facs&&S.facs[g]&&S.cities&&!alive(g))return rulT('',short);const k=leadOf(f,1576);return rulT(RULN[k]||G(k).n,short)}
+const tName=(f,short)=>{const rn=rulName(f,short);if(rn)return rn;const t=ttlOf(f);if(!t)return null;if(t[0]==='%'){const p=P16[t.slice(1)];return short?p.n:`Lordship of ${p.a}${p.n}`}const d=dynOf(f);return short?TT[t].s:(d?d+' ':'')+TT[t].n};
 // how much of each province a realm holds. Towns of an obedient vassal count for half
 function provCount(f){const o={};for(const p in P16)o[p]={o:0,s:0,t:0};for(const c of S.cities){if(c.grp)continue;const p=provOf(c);if(!p)continue;o[p].t++;if(c.own===f)o[p].o++;else if(S.ov[c.own]===f&&obK(c.own)===2)o[p].s++}for(const p in o)o[p].f=o[p].t?(o[p].o+o[p].s*.5)/o[p].t:0;return o}
 const MK=Object.keys(P16).filter(p=>P16[p].k==='M'),FK=Object.keys(P16).filter(p=>P16[p].k==='F');
@@ -56,11 +63,11 @@ function kingCount(P,L){let o=0,t=0;for(const p of L){o+=P[p].o+P[p].s*.5;t+=P[p
 function ttlReq(f,t){const P=provCount(f),has1=id=>{const c=S.cities.find(c=>c.id===id);return!!c&&c.own===f},R=[],add=(ok,x)=>R.push([!!ok,x]),lord=S.ov[f],lordS=lord&&lord!=='OSM',real=Object.keys(P).filter(p=>P[p].t);
  if(t[0]==='%'){const p=t.slice(1);add(P[p].f>=E23,`Two thirds of ${pnm(p)}: ${pct(P[p].f)}`);return R}
  if(t==='EM'||t==='EF'||t==='SM'||t==='SF'){const m=t[1]==='M',p=m?'Marrakesh':'Fez',s=t[0]==='S',L=(m?MK:FK).filter(q=>q!==p),d=L.filter(q=>P[q].f>=E23);if(m)add(has1('marrakesh'),'The city of Marrakesh');else add(has1('fez')&&has1('fasjadid'),'Both towns of Fez, the old and the new');add(P[p].f>=(s?.749:E23),`${s?'Three quarters':'Two thirds'} of the province of ${p}: ${pct(P[p].f)}`);
-  if(s){add(d.length>=3,`Two thirds of three of these: ${L.map(q=>`${P16[q].n} ${pct(P[q].f)}`).join(', ')}`);add(!lordS,'No overlord, unless he is as far away as Istanbul')}return R}
+  if(s){add(d.length>=3,`Two thirds of three of these: ${L.map(q=>`${P16[q].n} ${pct(P[q].f)}`).join(', ')}`);add(!lordS,'No overlord, unless he is as far away as Constantinople')}return R}
  // Morocco: any one of three roads
  const M_=kingCount(P,MK),F_=kingCount(P,FK),n23=real.filter(q=>P[q].f>=E23).length,n34=real.filter(q=>P[q].f>=.749).length,fz=has1('fez')&&has1('fasjadid'),mk_=has1('marrakesh'),full=P.Fez.f>=.999&&fz;
  const a=full&&(n23>=9||n34>=8),b=mk_&&fz&&M_>=E23&&F_>=.5,c=mk_&&fz&&M_>=.5&&F_>=E23;
- add(a||b||c,`Any one of these roads. The whole province of Fez (${pct(P.Fez.f)}) with two thirds of nine provinces (${n23}) or three quarters of eight (${n34}). Or both capitals, with two thirds of the towns of one kingdom and half of the other: Marrakesh ${pct(M_)}, Fez ${pct(F_)}`);add(!lordS,'No overlord, unless he is as far away as Istanbul');add(F(f).auth>=45,`45 authority: ${Math.round(F(f).auth)}`);return R}
+ add(a||b||c,`Any one of these roads. The whole province of Fez (${pct(P.Fez.f)}) with two thirds of nine provinces (${n23}) or three quarters of eight (${n34}). Or both capitals, with two thirds of the towns of one kingdom and half of the other: Marrakesh ${pct(M_)}, Fez ${pct(F_)}`);add(!lordS,'No overlord, unless he is as far away as Constantinople');add(F(f).auth>=45,`45 authority: ${Math.round(F(f).auth)}`);return R}
 const ttlOk=(f,t)=>ttlReq(f,t).every(x=>x[0]);
 // titles above the one a realm has, nearest first. A province's name is for tribes and towns, not for sultans
 function ttlNext(f){if(!canTtl(f))return[];const r=rankOfT(f),out=[];if(r<1&&!BIGD.has(f)){const P=provCount(f);for(const p in P)if(P[p].t&&P[p].f>=.3&&p!=='Fez'&&p!=='Marrakesh')out.push('%'+p)}for(const t of['EM','EF','SM','SF','K'])if(TT[t].r>r||TT[t].r===r&&r===4&&t!==ttlOf(f))out.push(t);return out}

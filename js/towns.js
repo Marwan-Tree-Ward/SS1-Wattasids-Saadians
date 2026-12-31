@@ -10,18 +10,18 @@ muridin|Qulayat al-Muridin|-9.52|31.14|~|M|21000|HAH,HAH,HAH,MUT,SAA
 imgiyan|Imgiyan|-8.72|31.2|~|M|11000|HIN
 tinmal|Tinmal|-8.228|30.985|o|M|11111|HIN,HIN,SAA,MUT,SAA
 tanassa|Tanassa|-8.45|31.22|~|M|11111|HIN,HIN,SAA,MUT,SAA
-animay|Animay|-7.483|31.667|~|M|11111|HIN,HIN,SAA,MUT,SAA
+animay|Animay|-7.483|31.667|~|M|11111|ANM,ANM,SAA,MUT,SAA
 jumuajadida|New Jumua of Siksawa|-8.77|31.36|~|M|01111|HIN,HIN,SAA,MUT,SAA
 tamaglast|Tamaglast|-8.2|31.5|~|M|11111|HIN,HIN,SAA,MUT,SAA
 subayt|Subayt|-7.86|32.72|~|M|11000|DUK
 tamarakust|Tamarakust|-8.12|32.98|~|M|10000|DUK
 targadukkala|Targa of Dukkala|-7.98|32.88|~|M|11000|DUK
-maramir|Maramir|-9.08|32.42|~|M|21000|SAF,DUK,SAA,MUT,SAA
+maramir|Maramir|-9.08|32.42|~|M|21000|SAF,POR,SAA,MUT,SAA
 azaggan|Azaggan|-5.62|34.84||M|22222|WAT,WAT,WAT,SAB,SAA
 narangia|Naranja|-5.76|34.95|~|M|10000|WAT
 yallis|Yallish|-4.37|35.16|po|M|11111|WAT,BAD,WAT,SAB,SAA
 bhalil|Bani Bahlul|-4.87|33.85|o|M|11111|WAT,WAT,WAT,SAB,SAA
-mahdiya|Al-Mahdiyya|-4.95|33.36|~|M|01111|WAT,WAT,WAT,SAB,SAA
+mahdiya|Al-Mahdiya|-4.95|33.36|~|M|01111|WAT,WAT,WAT,SAB,SAA
 umjunayba|Tizirgha|-4.6|33.1|~|M|11111|WAT,WAT,WAT,SAB,SAA
 banibasil|Bani Basil|-5.27|34.02|~|M|01111|WAT,WAT,WAT,SAB,SAA
 khamismat|Khamis Matghara|-5.25|33.95|~|M|01111|WAT,WAT,WAT,SAB,SAA
@@ -47,16 +47,13 @@ mersalkabir|Marsa al-Kabir|-.71|35.74|p|M|22333|ZAY,CAS,CAS,CAS,CAS
 batha|Al-Batha|.72|35.85|~|M|20000|ZAY
 mazuna|Mazuna|.9|36.12||M|22233|ZAY,ZAY,ZAY,OTT,OTT
 barashk|Barashk|1.62|36.55|p|M|22222|ZAY,ZAY,OTT,OTT,OTT
-cherchell|Cherchell|2.19|36.61|p|M|11222|THA,THA,OTT,OTT,OTT
-miliana|Miliana|2.23|36.31||M|33333|ZAY,ZAY,OTT,OTT,OTT
+cherchell|Sharshal|2.19|36.61|p|M|11222|THA,THA,OTT,OTT,OTT
+miliana|Milyana|2.23|36.31||M|33333|ZAY,ZAY,OTT,OTT,OTT
 blida|Blida|2.83|36.47||M|00022|OTT
-kolea|Koléa|2.77|36.64||M|00022|OTT
-tamentfoust|Tamentfoust|3.24|36.81|p|M|11111|THA,THA,OTT,OTT,OTT
+kolea|Al-Qulaya|2.77|36.64||M|00022|OTT
+tamentfoust|Tamantfust|3.24|36.81|p|M|11111|THA,THA,OTT,OTT,OTT
 boussemghoun|Busimghun|.02|32.86|d|M|11111|ZAY,ZAY,ZAY,OTT,OTT
 tiyut2|Tiyut of the Ksour|-.42|32.78|d|M|11111|ZAY,ZAY,ZAY,FIG,FIG
-laghouat|Laghouat|2.88|33.8|d|M|11122|MZB
-ghardaia|Ghardaia|3.67|32.49|d|M|33333|MZB
-goleah|El Golea|2.88|30.58|d|M|11111|MZB
 sintra|Sintra|-9.39|38.8||C|22222|POR
 torresvedras|Torres Vedras|-9.26|39.09||C|22222|POR
 obidos|Óbidos|-9.16|39.36||C|22222|POR
@@ -237,17 +234,17 @@ const REN5={cordoba:'Cordoba',huelva:'Palos de la Frontera'};
 // what stood in each town. letter: K castle or kasbah, M mosque or church, Z shrine or zawiya, D madrasa or college, L library, S market or trading house, T craft quarter, X mint, A mill, garden or canal, I hospital, H harbor works, F gun foundry or arsenal, P palace, B barracks
 // a digit range after the letter says at which starts it stood (0 to 4)
 const BLD5={
-fez:'M Qarawiyin Mosque;M Al-Andalusiyyin Mosque;D Bu Inaniya Madrasa;D Al-Attarine Madrasa;I Maristan of Sidi Frej;S Kissariya;T Chouara Tannery;Z Shrine of Mulay Idris II',
-fasjadid:'P Royal Palace;M Great Mosque of Fas al-Jadid;D Madrasa of Fas al-Jadid;S The Mellah;X Mint;K4 Borj Nord;F2-4 Arsenal',
-meknes:'M Great Mosque;D Bu Inaniya Madrasa;K Kasbah;S Market of the Kissariya;A Olive groves of Meknes',
-sale:'M Great Mosque of Salé;D Abu al-Hasan Madrasa;H Bab Mrisa Harbor Gate;I Funduq Askour, the hospital;Z Shrine of Ibn Ashir;S Wool market',
-rabat:'K Kasbah of the Udayas;M Hassan Tower;Z Chella, tombs of the Marinids',
+fez:'M Qarawiyin Mosque;M Al-Andalusiyin Mosque;D Bu Inaniya Madrasa;D Al-Attarin Madrasa;I Maristan of Sidi Faraj;S Qaysariya;T Shawara Tannery;Z Shrine of Mulay Idris II',
+fasjadid:'P Royal Palace;M Great Mosque of Fas al-Jadid;D Madrasa of Fas al-Jadid;S The Mellah;X Mint;K4 Burj al-Shamal;F2-4 Arsenal',
+meknes:'M Great Mosque;D Bu Inaniya Madrasa;K Kasbah;S Qaysariya;A Olive groves of Meknes',
+sale:'M Great Mosque of Salé;D Abu al-Hasan Madrasa;H Bab Mrisa Harbor Gate;I Funduq Askur, the hospital;Z Shrine of Ibn Ashir;S Wool market',
+rabat:'K Kasbah of Rabat;M Hassan Tower;Z Shalla, tombs of the Marinids',
 taza:'M Great Mosque of Taza;D Madrasa of Abu al-Hasan;K4 Bastion of Taza;S Market',
 ksar:'M Great Mosque;D Madrasa;I Hospital;S Market of the Khlut',
 larache:'M Mosque;K Kasbah of Mulay al-Nasir;K4 Castle of Laqaliq;H River anchorage',
 asilah:'M0 Great Mosque;M1-3 Church of Saint Bartholomew;K1-4 Tower of the Keep;H Anchorage;S Market',
 tangier:'M1-4 Cathedral of the Holy Spirit;K York Castle;H Harbor;S Merchants’ quarter',
-ceuta:'M Cathedral of Santa Maria of Africa;K Royal Walls and moat;H Harbor;A Water mills',
+ceuta:'M Cathedral of Saint Mary of Africa;K Royal Walls and moat;H Harbor;A Water mills',
 tetouan:'M1-4 Mosque of the Kasbah;K1-4 Kasbah of Al-Mandri;H1-4 Martil landing;S1-4 Gharsa al-Kabira market;P Mazmorras, the prisons',
 chaouen:'K0-4 Kasbah of Ali ibn Rashid;M1-4 Great Mosque;A1-4 Mills of Ras al-Ma;S1-4 Uta al-Hammam market',
 badis:'K Kasbah;M Mosque;H Shipyard of Badis',
@@ -255,40 +252,40 @@ targa:'K Castle;H Fishing harbor;M Mosque',tijisasa:'H Fishing beach',yallis:'H 
 melilla:'K1-4 First walled enclosure;M1-4 Church of the Conception;H Harbor;S0 Honey and iron market',
 ghassasa:'K Castle;H Harbor of the Venetians',tazuta:'K1-4 Castle',
 debdou:'K Kasbah;M Great Mosque;S Jewish quarter',
-marrakesh:'M Kutubiyya Mosque;M Mosque of Ali ibn Yusuf;K Kasbah;S Souks of Marrakesh;D3-4 Ben Youssef Madrasa;P4 El Badi Palace;A Menara and Agdal gardens;Z Shrine of Sidi Bel Abbes',
+marrakesh:'M Kutubiya Mosque;M Mosque of Ali ibn Yusuf;K Kasbah;S Souks of Marrakesh;D3-4 Ibn Yusuf Madrasa;P4 Al-Badi Palace;A Manara and Agdal gardens;Z Shrine of Sidi Bu al-Abbas',
 demnate:'S Leather market;M Mosque',alamdin:'S Market',tagudast:'M Mosque',bizu:'A Fig and vine terraces',aljumuah:'M Friday mosque',
 amizmiz:'M Mosque',tinmal:'M Mosque of Tinmal',
 azammur:'M Mosque;K1-2 Portuguese castle;H River harbor;A Shad fishery',
-safi:'M Great Mosque;K Castle of the Sea;K1-4 Kechla;H Harbor;M2 Cathedral of Safi;S Merchants’ quarter',
+safi:'M Great Mosque;K Castle of the Sea;K1-4 Qashla;H Harbor;M2 Cathedral of Safi;S Merchants’ quarter',
 mazagan:'K2-4 Fortress of Mazagan;A2-4 The cistern;M2-4 Church of the Assumption;H Harbor',
-aguz:'K1-2 Castle of Souira Guedima',tit:'Z Ribat of Tit;M Mosque of Tit',gharbiya:'M Mosque',
+aguz:'K1-2 Castle of Suwayra al-Qadima',tit:'Z Ribat of Tit;M Mosque of Tit',gharbiya:'M Mosque',
 anfa:'M0 Mosque of Anfa',mogador:'K1 Castelo Real',
 tadnast:'M Friday mosque;S Market;I0 Hospital',tafadna:'K Fort;H Anchorage',tagulit:'M Mosque;D Madrasa;I Hospital',adikis:'M Mosque;S Yearly fair',ighilin:'S Market',
 taroudant:'M Great Mosque;K Kasbah;A2-4 Sugar mills;S Market of the caravans',
-agadir:'K1 Fort of Santa Cruz;H1-4 Harbor;K2-4 Kasbah of Agadir Oufella;M2-4 Mosque',
+agadir:'K1 Fort of Santa Cruz;H1-4 Harbor;K2-4 Kasbah of Agadir Ufalla;M2-4 Mosque',
 massa:'Z Ribat of Massa;H Landing beach',tiyut:'A Sugar canes and presses;M Mosque',tidsi:'M Mosque;A Sugar mills',tagawust:'S Cloth and slave market;M Mosque',ifrane:'S Copper market',
 tafza:'M Mosque;S Merchants of the burnous',afza:'T Weavers',
 sijilmasa:'S Gold market;M Mosque;A Dam on the Ziz',tagmadert:'A Palm groves;Z1-4 Zawiya of the sharifs',dades:'A Palm groves;T Leather works',figuig:'T Weavers of figuig;A Springs and canals',akka:'A Palm groves',
-tuat:'A Foggaras of Tamentit;M Mosque;S0 Jewish quarter',timimoun:'A Foggaras',tasabit:'A Foggaras',
+tuat:'A Faqqaras of Tamentit;M Mosque;S0 Jewish quarter',timimoun:'A Faqqaras',tasabit:'A Faqqaras',
 zarhun:'Z Shrine of Mulay Idris I',almamura:'',ksarseghir:'K1-2 Couraça, the sea gate;M1-2 Church',safru:'M Mosque;A Orchards',mazdagha:'T Potters',
-tlemcen:'M Great Mosque of Tlemcen;P Mechouar;M Mosque and shrine of Sidi Boumediene;D Tashfiniya Madrasa;S Kissariya;T Weavers;X Mint',
+tlemcen:'M Great Mosque of Tlemcen;P Mashwar;M Mosque and shrine of Sidi Bu Madyan;D Tashfiniya Madrasa;S Qaysariya;T Weavers;X Mint',
 nedroma:'M Great Mosque of Nadruma;T Cotton weavers',hunayn:'H Walled harbor;M Mosque;S Venetian landing',tabahrit:'T Weavers',
-oran:'K1-4 Castle of Rosalcázar;K4 Castle of Santa Cruz;M0 Mosque of Al-Baya;M1-4 Church of Santa María;H Harbor;S0 Genoese lodge',mersalkabir:'K Castle;H Great harbor',
-mostaganem:'K Fort of the camels;M Great Mosque;H Harbor',mazuna:'M Mosque;D3-4 Madrasa of Mazuna',mascara:'S Market;K3-4 Turkish garrison',qalaabr:'T Carpet weavers',tenes:'M Mosque of Sidi Ahmed;H Harbor',barashk:'T Weavers;H Harbor',cherchell:'H Harbor;T1-4 Silk growers',miliana:'T Wood turners;M Mosque',medea:'M Mosque;S Market;P3-4 House of the Bey of Titteri',oujda:'M Great Mosque;K Kasbah',
-algiers:'M Great Mosque;H2-4 The mole of Hayreddin;K2-4 Casbah;P2-4 Jenina Palace;K3-4 Bordj Moulay Hassan;B2-4 Janissary barracks;F3-4 Gun foundry of Bab el-Oued;S Market',
-blida:'A Orange groves;M Mosque',kolea:'M Mosque',ghardaia:'M Mosque of Ghardaia;S Market;A Dams of the Mzab',laghouat:'A Palm groves',goleah:'K The old ksar',
-lisbon:'M Lisbon Cathedral;K São Jorge Castle;H Ribeira shipyards;P1-4 Ribeira Palace;I1-4 All Saints Hospital;S India House;M2-4 Jerónimos Monastery;F Arsenal',
-sintra:'P Palace of Sintra;K Castle of the Moors',setubal:'H Harbor;A Salt pans;M1-4 Monastery of Jesus',alcacersal:'K Castle;A Salt pans',leiria:'K Castle;M2-4 Cathedral',tomar:'M Convent of Christ;K Templar castle',coimbra:'M Old Cathedral;D2-4 University of Coimbra;M Monastery of Santa Cruz;S Market',aveiro:'H Harbor;A Salt pans',viseu:'M Cathedral',guarda:'M Cathedral;K Castle',covilha:'T Wool weavers',abrantes:'K Castle',portalegre:'M3-4 Cathedral;T Cloth makers',estremoz:'K Castle;T Potters',elvas:'K Castle;A3-4 Amoreira Aqueduct;M1-4 Church of the Assumption',olivenca:'K Castle',obidos:'K Castle',santarem:'M Convent of São Francisco;K Alcáçova;S Market',evora:'M Cathedral;P Royal palace of São Francisco;D3-4 University of Évora;A2-4 Silver Water aqueduct;S Market',beja:'K Castle;M Convent of the Conception',lagos:'H Harbor;S Slave market;K Governor’s castle',silves:'M Cathedral;K Castle',faro:'M Church of Santa Maria;H Harbor',tavira:'H Harbor;K Castle',mertola:'K Castle;M Church, once the mosque',moura:'K Castle',serpa:'K Castle',castromarim:'K Castle of the Order of Christ',sines:'K Castle',loule:'K Castle;S Market',
-sevilla:'M Seville Cathedral;P Alcázar;S1-4 House of Trade;H Shipyards of Seville;F3-4 Gun foundry of San Bernardo;I Hospital of the Five Wounds;D1-4 College of Santa María de Jesús;X Royal mint',
-carmona:'K Alcázar of Pedro I;M Church of Santa María',ecija:'M Church of Santa María;S Market',osuna:'D3-4 University of Osuna;M2-4 Collegiate church',jerez:'K Alcázar;M Church of San Miguel;A Vineyards',sanlucar:'P Palace of the Guzmán;H Harbor of the fleets',elpuerto:'K Castle of San Marcos;H Galley base',cadiz:'M Cathedral;H Harbor of the Indies;K Walls and bastions',arcos:'K Castle',medinasidonia:'K Castle',vejer:'K Castle',tarifa:'K Castle of Guzmán the Good;H Harbor',gibraltar:'K Moorish Castle;H Harbor',niebla:'K Castle of the Guzmán',huelva:'H Harbor;M Church of San Jorge',
-cordoba:'M Mosque-Cathedral;K Alcázar of the Christian Monarchs;A Water mills of the Guadalquivir;T Leather workers;B Royal stables',lucena:'K Castle of the Moral',jaen:'M Cathedral;K Castle of Santa Catalina',ubeda:'M Collegiate church;P2-4 Vázquez de Molina Palace;I3-4 Hospital of Santiago',baeza:'M Cathedral;D2-4 University of Baeza',andujar:'T Potters',martos:'K Fortress of the Peña',alcalareal:'K Fortress of La Mota',cazorla:'K Castle of La Yedra',antequera:'K Alcazaba;M2-4 Collegiate church of Santa María',
+oran:'K1-4 Castle of Rosalcázar;K4 Castle of the Holy Cross;M0 Mosque of Al-Baya;M1-4 Church of Saint Mary;H Harbor;S0 Genoese lodge',mersalkabir:'K Castle;H Great harbor',
+mostaganem:'K Fort of the camels;M Great Mosque;H Harbor',mazuna:'M Mosque;D3-4 Madrasa of Mazuna',mascara:'S Market;K3-4 Turkish garrison',qalaabr:'T Carpet weavers',tenes:'M Mosque of Sidi Ahmad;H Harbor',barashk:'T Weavers;H Harbor',cherchell:'H Harbor;T1-4 Silk growers',miliana:'T Wood turners;M Mosque',medea:'M Mosque;S Market;P3-4 House of the Bey of Titteri',oujda:'M Great Mosque;K Kasbah',
+algiers:'M Great Mosque;H2-4 The mole of Hayreddin;K2-4 Casbah;P2-4 Janina Palace;K3-4 Burj Mulay Hassan;B2-4 Janissary barracks;F3-4 Gun foundry of Bab al-Wad;S Market',
+blida:'A Orange groves;M Mosque',kolea:'M Mosque',
+lisbon:'M Lisbon Cathedral;K Castle of Saint George;H Ribeira shipyards;P1-4 Ribeira Palace;I1-4 All Saints Hospital;S India House;M2-4 Jerónimos Monastery;F Arsenal',
+sintra:'P Palace of Sintra;K Castle of the Moors',setubal:'H Harbor;A Salt pans;M1-4 Monastery of Jesus',alcacersal:'K Castle;A Salt pans',leiria:'K Castle;M2-4 Cathedral',tomar:'M Convent of Christ;K Templar castle',coimbra:'M Old Cathedral;D2-4 University of Coimbra;M Monastery of the Holy Cross;S Market',aveiro:'H Harbor;A Salt pans',viseu:'M Cathedral',guarda:'M Cathedral;K Castle',covilha:'T Wool weavers',abrantes:'K Castle',portalegre:'M3-4 Cathedral;T Cloth makers',estremoz:'K Castle;T Potters',elvas:'K Castle;A3-4 Amoreira Aqueduct;M1-4 Church of the Assumption',olivenca:'K Castle',obidos:'K Castle',santarem:'M Convent of Saint Francis;K Alcáçova;S Market',evora:'M Cathedral;P Royal palace of Saint Francis;D3-4 University of Évora;A2-4 Silver Water aqueduct;S Market',beja:'K Castle;M Convent of the Conception',lagos:'H Harbor;S Slave market;K Governor’s castle',silves:'M Cathedral;K Castle',faro:'M Church of Saint Mary;H Harbor',tavira:'H Harbor;K Castle',mertola:'K Castle;M Church, once the mosque',moura:'K Castle',serpa:'K Castle',castromarim:'K Castle of the Order of Christ',sines:'K Castle',loule:'K Castle;S Market',
+sevilla:'M Seville Cathedral;P Alcázar;S1-4 House of Trade;H Shipyards of Seville;F3-4 Gun foundry of Saint Bernard;I Hospital of the Five Wounds;D1-4 College of Saint Mary of Jesus;X Royal mint',
+carmona:'K Alcázar of Pedro I;M Church of Saint Mary',ecija:'M Church of Saint Mary;S Market',osuna:'D3-4 University of Osuna;M2-4 Collegiate church',jerez:'K Alcázar;M Church of Saint Michael;A Vineyards',sanlucar:'P Palace of the Guzmán;H Harbor of the fleets',elpuerto:'K Castle of Saint Mark;H Galley base',cadiz:'M Cathedral;H Harbor of the Indies;K Walls and bastions',arcos:'K Castle',medinasidonia:'K Castle',vejer:'K Castle',tarifa:'K Castle of Guzmán the Good;H Harbor',gibraltar:'K Moorish Castle;H Harbor',niebla:'K Castle of the Guzmán',huelva:'H Harbor;M Church of Saint George',
+cordoba:'M Mosque-Cathedral;K Alcázar of the Christian Monarchs;A Water mills of the Guadalquivir;T Leather workers;B Royal stables',lucena:'K Castle of the Moral',jaen:'M Cathedral;K Castle of Saint Catherine',ubeda:'M Collegiate church;P2-4 Vázquez de Molina Palace;I3-4 Hospital of Santiago',baeza:'M Cathedral;D2-4 University of Baeza',andujar:'T Potters',martos:'K Fortress of the Peña',alcalareal:'K Fortress of La Mota',cazorla:'K Castle of La Yedra',antequera:'K Alcazaba;M2-4 Collegiate church of Saint Mary',
 granada:'P Alhambra;M0 Great Mosque;D0 Madrasa of Granada;M1-4 Granada Cathedral;I Maristan;S Alcaicería, the silk market;D2-4 University of Granada;K Alcazaba',
-malaga:'K Gibralfaro;P Alcazaba;H Ataranzas shipyard;M1-4 Cathedral;S Genoese quarter',almeria:'K Alcazaba;H Harbor;M1-4 Cathedral',ronda:'K Alcazaba;M Great Mosque or church',loja:'K Alcazaba',alhama:'A Hot baths',velezmalaga:'K Fortress;M Church of Santa María',marbella:'K Castle',almunecar:'K Castle of San Miguel;A Sugar canes',guadix:'K Alcazaba;M1-4 Cathedral',baza:'K Alcazaba;M1-4 Collegiate church',vera:'K Castle',
-murcia:'M Cathedral;A Water wheels of the Segura;T Silk weavers',cartagena:'H Harbor;K Castle of the Conception;F3-4 Arsenal of the galleys',lorca:'K Castle;M2-4 Collegiate church',caravaca:'K Castle;Z Shrine of the True Cross',orihuela:'M Cathedral;K Castle;D3-4 College of Santo Domingo',elche:'A Palm groves;P Altamira Palace',alicante:'K Castle of Santa Bárbara;H Harbor',villena:'K Atalaya Castle',almansa:'K Castle',chinchilla:'K Castle',albacete:'S Fair;T Cutlers',alcaraz:'M Church of the Trinity;T Carpet weavers',requena:'T Silk weavers',cuenca:'M Cathedral;T Cloth makers;X Royal mint',
-valencia:'M Valencia Cathedral;S Silk Exchange;D1-4 University of Valencia;I Hospital of the Innocents;H Drassanes shipyard;K Gates of Serranos;A Water Court and canals',xativa:'K Castle;M Collegiate church;T Paper mills',gandia:'P Palace of the Borgias;A Sugar mills',denia:'K Castle;H Harbor',sagunto:'K Castle',castellon:'M Church of Santa María',morella:'K Castle;M Church of Santa María',peniscola:'K Papal castle',tortosa:'M Cathedral;K Suda Castle;H River harbor',teruel:'M Cathedral of Santa María;A2-4 Aqueduct of the Arches',albarracin:'M Cathedral',molina:'K Castle',ibiza:'K3-4 Renaissance walls;M Cathedral;A Salt pans',
-toledo:'M Toledo Cathedral;K Alcázar;T Sword smiths;D College of Santa Catalina;I1-4 Hospital of Santa Cruz;S Zocodover;A3-4 Waterworks of Turriano',madrid:'K Royal Alcázar;P3-4 Court of the Monarchy;M Church of San Pedro;S Market',alcalahenares:'D1-4 University of Alcalá;P Archbishop’s palace',guadalajara:'P Palace of the Infantado',segovia:'K Alcázar;A Aqueduct;T Cloth makers;X Mint;M3-4 Cathedral',avila:'M Cathedral;K Walls of Ávila',salamanca:'D University of Salamanca;M Cathedral;L Old Library;S Market',ciudadrodrigo:'M Cathedral;K Castle of Henry II',plasencia:'M Cathedral',coria:'M Cathedral;K Castle of the Dukes of Alba',alcantara:'M Convent of San Benito;K Roman bridge',caceres:'M Church of Santa María;P Palaces of the old town',trujillo:'K Castle',merida:'K Alcazaba;A Roman bridge',badajoz:'M Cathedral;K Alcazaba',zafra:'P Alcázar of the Dukes of Feria;S Fair of Zafra',llerena:'M Church of the Granada;P Tribunal of the Inquisition',jerezcab:'K Templar castle',talavera:'T Tile makers;M Collegiate church',ocana:'P Palace of the Cárdenas',almagro:'P Palace of the masters of Calatrava;S2-4 House of the Fuggers',ciudadreal:'M Church of Santa María del Prado;K Alcázar',
-funchal:'M1-4 Cathedral;A Sugar mills;H Harbor;K3-4 Fort of São Lourenço',laspalmas:'M1-4 Cathedral;A1-4 Sugar mills;H1-4 Harbor',tenerife:'M1-4 Church of the Conception;H1-4 Harbor',lanzarote:'M Church of Teguise',
-timbuktu:'M Djinguereber Mosque;D Sankore Mosque and its schools;M Mosque of Sidi Yahya;L Private libraries;S Salt and gold market;H Port of Kabara;P Madugu Palace',
+malaga:'K Gibralfaro;P Alcazaba;H Ataranzas shipyard;M1-4 Cathedral;S Genoese quarter',almeria:'K Alcazaba;H Harbor;M1-4 Cathedral',ronda:'K Alcazaba;M Great Mosque or church',loja:'K Alcazaba',alhama:'A Hot baths',velezmalaga:'K Fortress;M Church of Saint Mary',marbella:'K Castle',almunecar:'K Castle of Saint Michael;A Sugar canes',guadix:'K Alcazaba;M1-4 Cathedral',baza:'K Alcazaba;M1-4 Collegiate church',vera:'K Castle',
+murcia:'M Cathedral;A Water wheels of the Segura;T Silk weavers',cartagena:'H Harbor;K Castle of the Conception;F3-4 Arsenal of the galleys',lorca:'K Castle;M2-4 Collegiate church',caravaca:'K Castle;Z Shrine of the True Cross',orihuela:'M Cathedral;K Castle;D3-4 College of Saint Dominic',elche:'A Palm groves;P Altamira Palace',alicante:'K Castle of Saint Barbara;H Harbor',villena:'K Atalaya Castle',almansa:'K Castle',chinchilla:'K Castle',albacete:'S Fair;T Cutlers',alcaraz:'M Church of the Trinity;T Carpet weavers',requena:'T Silk weavers',cuenca:'M Cathedral;T Cloth makers;X Royal mint',
+valencia:'M Valencia Cathedral;S Silk Exchange;D1-4 University of Valencia;I Hospital of the Innocents;H Drassanes shipyard;K Gates of Serranos;A Water Court and canals',xativa:'K Castle;M Collegiate church;T Paper mills',gandia:'P Palace of the Borgias;A Sugar mills',denia:'K Castle;H Harbor',sagunto:'K Castle',castellon:'M Church of Saint Mary',morella:'K Castle;M Church of Saint Mary',peniscola:'K Papal castle',tortosa:'M Cathedral;K Suda Castle;H River harbor',teruel:'M Cathedral of Saint Mary;A2-4 Aqueduct of the Arches',albarracin:'M Cathedral',molina:'K Castle',ibiza:'K3-4 Renaissance walls;M Cathedral;A Salt pans',
+toledo:'M Toledo Cathedral;K Alcázar;T Sword smiths;D College of Saint Catherine;I1-4 Hospital of the Holy Cross;S Zocodover;A3-4 Waterworks of Turriano',madrid:'K Royal Alcázar;P3-4 Court of the Monarchy;M Church of Saint Peter;S Market',alcalahenares:'D1-4 University of Alcalá;P Archbishop’s palace',guadalajara:'P Palace of the Infantado',segovia:'K Alcázar;A Aqueduct;T Cloth makers;X Mint;M3-4 Cathedral',avila:'M Cathedral;K Walls of Ávila',salamanca:'D University of Salamanca;M Cathedral;L Old Library;S Market',ciudadrodrigo:'M Cathedral;K Castle of Henry II',plasencia:'M Cathedral',coria:'M Cathedral;K Castle of the Dukes of Alba',alcantara:'M Convent of Saint Benedict;K Roman bridge',caceres:'M Church of Saint Mary;P Palaces of the old town',trujillo:'K Castle',merida:'K Alcazaba;A Roman bridge',badajoz:'M Cathedral;K Alcazaba',zafra:'P Alcázar of the Dukes of Feria;S Fair of Zafra',llerena:'M Church of the Granada;P Tribunal of the Inquisition',jerezcab:'K Templar castle',talavera:'T Tile makers;M Collegiate church',ocana:'P Palace of the Cárdenas',almagro:'P Palace of the masters of Calatrava;S2-4 House of the Fuggers',ciudadreal:'M Church of Saint Mary of the Meadow;K Alcázar',
+funchal:'M1-4 Cathedral;A Sugar mills;H Harbor;K3-4 Fort of Saint Lawrence',laspalmas:'M1-4 Cathedral;A1-4 Sugar mills;H1-4 Harbor',tenerife:'M1-4 Church of the Conception;H1-4 Harbor',lanzarote:'M Church of Teguise',
+timbuktu:'M Jingereber Mosque;D Sankore Mosque and its schools;M Mosque of Sidi Yahya;L Private libraries;S Salt and gold market;H Port of Kabara;P Madugu Palace',
 gao:'P Palace of the Askia;M1-4 Mosque and tomb of Askia Muhammad;S Great market;H Fleet of the Hi-koi;B Royal guard',jenne:'M Great Mosque of Jenne;S Market;H River landing;D Schools of Jenne',kukiya:'P Old palace of the Sonni',tendirma:'P Palace of the Kurmina-fari',dia:'M Mosque;D Schools of Dia',walata:'S Caravan market;D Schools of Walata',taghaza:'A Salt mines',taghaza:'A Salt mines',tadmakka:'S Market',arawan:'A Wells of Arawan',bamba:'H River landing',
 wadan:'S Caravan market;M Mosque;D Street of the forty scholars',chinguetti:'M Friday Mosque of Chinguetti;L Libraries of Chinguetti',tishit:'M Mosque of Tishit;A Salt flats',argin:'K Castle of Arguin;S Trading post',
 niani:'P Court of the mansa;S Gold market',kangaba:'Z Kamablon, the sacred hut',sutukoba:'S Gold and salt fair',diara:'M Mosque',thieng:'P Court of the Buurba',mboul:'P2-4 Court of the Damel',jakhao:'P2-4 Court of the Buur Sine',kahone:'P Court of the Buur Saloum',kansala:'K Fortress of Kansala',gede:'P1-4 Court of the Satigi',tuabu:'S Gold trade',
@@ -311,7 +308,7 @@ tishit diara
 chinguetti argin
 tuat tadmakka gao
 tuat arawan
-tuat timimoun goleah ghardaia laghouat medea
+tuat timimoun
 sijilmasa figuig banigumi tabelbala tuat
 timbuktu bamba gao kukiya ayoru gaya
 timbuktu tendirma jenne sansanding kangaba niani
@@ -385,4 +382,6 @@ const lv5=(c,k)=>c.lv5?c.lv5[k]:LVX[c.id]?+LVX[c.id][k]:LV5(c.id,c.lv,k),own5=(c
 const bld5=(id,k)=>(BLD5[id]||'').split(';').filter(Boolean).map(s=>{const m=s.match(/^([A-Z])(\d)?(?:-(\d))? (.+)$/);if(!m)throw Error('building '+id+': '+s);const a=m[2]==null?0:+m[2],b=m[3]!=null?+m[3]:m[2]==null?4:a;return k>=a&&k<=b?{k:m[1],n:m[4]}:null}).filter(Boolean).slice(0,8);
 // on which map a town stands
 const SUDT=c=>c.lat<24.7;
-const onMap=(c,kind,k)=>{const s=SUDT(c);if(kind==='s')return s;if(kind==='m')return !s&&!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0&&c.lat<41&&c.id!=='ceuta')&&c.lon>-11.5&&(k===4||!SOUTH.has(c.id));if(kind==='i')return !s&&(k===4||!SOUTH.has(c.id)||['laspalmas','tenerife','lanzarote'].includes(c.id));return c.lat>10.6&&c.lon<5.4&&(c.own5?c.own5[k]:OWN5(c,k))!=='OTT'&&!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0)&&!['funchal','laspalmas','tenerife','lanzarote'].includes(c.id)};
+// the coast across the strait: seen from Morocco and Algiers, and raided from the sea
+const isAnd=c=>c.lat>35.97&&c.lat<37.13&&c.lon>-7.05&&c.lon<-1.6;
+const onMap=(c,kind,k)=>{const s=SUDT(c);if(kind==='s')return s;if(isAnd(c)&&(kind==='m'||kind==='m4'))return true;if(kind==='m')return !s&&!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0&&c.lat<41&&c.id!=='ceuta')&&c.lon>-11.5&&(k===4||!SOUTH.has(c.id));if(kind==='i')return !s&&(k===4||!SOUTH.has(c.id)||['laspalmas','tenerife','lanzarote'].includes(c.id));return c.lat>10.2&&(s||c.lon<5.4)&&(c.own5?c.own5[k]:OWN5(c,k))!=='OTT'&&!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0)&&!['funchal','laspalmas','tenerife','lanzarote'].includes(c.id)};

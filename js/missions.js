@@ -36,7 +36,7 @@ E|Great towns|A sultan is known by his cities.|size:4:5|g+300 gl+10
 E|The richest king in Barbary|So Leo says.|net:260|m+10:200 gl+25`,
 WAT2:`P|The uncle in Badis|Abu Hassun has not forgotten 1526.|gov:50|a+8
 P|The lady of Tetouan|A marriage would bring you a fleet.|rel:TET:50|unit:xebec:1:tetouan
-P|A second friend|Istanbul, Lisbon or Madrid. Choose your poison.|ally:1|g+150
+P|A second friend|Constantinople, Lisbon or Madrid. Choose your poison.|ally:1|g+150
 P|Hold the kingdom together|The sharifs have friends in Tadla.|auth:70|gl+15 u-8
 P|Outlive them|The Saadian brothers are gone or bowing.|gone:SAA|a+15 gl+60
 T|The border of 1527|Tadla is yours by treaty.|own:tafza,afza|a+5
@@ -66,7 +66,7 @@ E|Guns for sugar|The merchants in the harbors ask no questions.|tech:5|ar+100
 E|A kingdom that pays for itself|The south can be richer than Fez.|net:180|m+10:200 gl+25`,
 SAA2:`P|Two brothers|Taroudant has the cannon and Marrakesh has the title.|gov:55|a+10 gl+15
 P|The scholars ask for proof|A sharif must also be just.|pie:70|u-10 l+30
-P|No name but ours|Istanbul would like to be mentioned in the prayer.|free&auth:75|gl+20 p+8
+P|No name but ours|Constantinople would like to be mentioned in the prayer.|free&auth:75|gl+20 p+8
 P|A Moroccan guard|Nobody who comes from Algiers should stand behind you.|gov:60|unit:elite:1
 P|One Morocco|From the Sous to the Rif, one word.|count:70|a+15 gl+60
 T|The border of 1527|A line on paper runs through Tadla.|own:tafza,afza|a+10 gl+20
@@ -89,7 +89,7 @@ T|The palace of the Askia|Judar finds it disappointing.|own:gao|gl+25 g+300
 T|Jenne|Where the gold is weighed.|own:jenne|m+10:120 gl+20
 T|The last Portuguese|Mazagan, after a hundred years.|own:mazagan|p+20 gl+30
 T|The strait|Tangier and Ceuta.|own:tangier,ceuta|p+30 gl+60
-E|The Incomparable|El Badi eats marble, sugar and gold.|won:badi|a+10 gl+30
+E|The Incomparable|Al-Badi eats marble, sugar and gold.|won:badi|a+10 gl+30
 E|Forts against the Turk and the Christian|Two bastions at Fez, two at Larache.|won:borj|a+5 u-6
 E|Gold enough to embarrass Spain|Thirty camels a year.|gold:5000|gl+30
 E|The Barbary trade|Sugar out, timber and iron in.|bld:AH:14|m+8:200
@@ -117,7 +117,7 @@ P|The Golden|After you comes a brother who will be called that.|auth:85|m+10:200
 T|Marrakesh|The nephew is still there.|gone:MUT|a+15 gl+30
 T|The gate he will open|Asilah has a weak qaid and a good beach.|own:asilah&gov:45|gl+10
 T|The south|Sous, Draa and Tafilalt.|own:taroudant,tagmadert,sijilmasa|a+8 m+6:80
-T|Tuat and Gourara|The road to everything.|own:tangier|p+15 gl+20
+T|Tuat and Gurara|The road to everything.|own:tangier|p+15 gl+20
 T|The last fortress|Mazagan.|own:mazagan,ceuta|p+25 gl+50
 E|An army in the new way|Drill, pay, and pay on time.|tech:6|unit:arq:2
 E|Sugar and saltpeter|Master Hogan is waiting.|bld:A:6|ar+100

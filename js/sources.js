@@ -7,8 +7,11 @@ const SOURCES=[
 ['Written at the time','Chronicles, letters and travels by people who were there, or who spoke with them.',[
 ['Leo Africanus, A Geographical Historie of Africa, London 1600','The main source for the towns of Morocco, the kingdom of Tlemcen and the Sudan: their walls, size, trades, buildings and masters around 1510',''],
 ['Luis del Mármol Carvajal, Descripción general de África, 1573 to 1599','Towns and campaigns in Morocco, mostly as later studies quote him',''],
-['Damião de Góis, chronicle of King Manuel I','The Portuguese campaigns of 1495 to 1515, through later studies',''],
-['Bernardo Rodrigues, Anais de Arzila','Asilah and its raids, through later studies',''],
+['Damião de Góis, chronicle of King Manuel I','The Portuguese campaigns of 1495 to 1515, through later studies, and the death of Nuno de Ataíde in 1516 from the edition of 1926','https://www.macaudata.mo/showbook?bno=b001886'],
+['Bernardo Rodrigues, Anais de Arzila, edited by David Lopes, 1915','Mamora in 1515 and the siege of Asilah in 1516, by a man who grew up in the town','https://archive.org/stream/anaisdearzilacrn01rodr/anaisdearzilacrn01rodr_djvu.txt'],
+['Heritage of Portuguese Influence, São João da Mamora','Where the fort of 1515 stood and how far it was built','https://hpip.org/pt/Heritage/Details/1637'],
+['Stephen Cory, on Ahmad al-Mansur’s claim to the caliphate','The oath of allegiance of Idris Alooma of Bornu, after al-Fishtali, and why it came to nothing','https://webdoc.sub.gwdg.de/ebook/p/2005/history_cooperative/www.historycooperative.org/proceedings/interactions/cory.html'],
+['A struggle for Sahara: Idrīs ibn ‘Alī’s embassy to Aḥmad al-Manṣūr','The embassies from Bornu to Morocco between 1581 and 1583','https://www.academia.edu/16116909/A_struggle_for_Sahara_Idr%C4%ABs_ibn_Al%C4%AB_s_embassy_to_A%E1%B8%A5mad_al_Man%E1%B9%A3%C5%ABr_in_the_context_of_Borno_Morocco_Ottoman_relations_1577_1583'],
 ['André Álvares de Almada, Tratado breve dos rios de Guiné, 1594','The horsemen, archers and canoes of the Senegal and the Gambia','https://archive.org/details/tratadobrevedosr00alma'],['Al-Sadi, Tarikh al-Sudan, seventeenth century','Songhai, Timbuktu, Jenne and the Moroccan conquest, through modern works',''],
 ['Ahmad ibn Fartua, on the wars of Idris Alooma, 1576 to 1583','The gunners of Bornu and the wars of the 1570s, through modern works',''],
 ['The Kano Chronicle','The kings of Kano, their walls, wars and arms, through modern works','']]],

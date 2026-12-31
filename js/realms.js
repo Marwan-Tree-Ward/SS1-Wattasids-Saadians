@@ -1,4 +1,4 @@
-// ---------- The realms of the Sudan and the Sahara, the Mzab and the corsairs ----------
+// ---------- The realms of the Sudan and the Sahara and the corsairs ----------
 Object.assign(RELN,{G:'Ancestral faiths'});
 [['MAL','Empire of Mali','Mali','#c4571f','so','M','niani','The oldest crown on the Niger. The gold fields, the road to the Gambia and the name are left. The north is gone.'],
 ['JNN','Jenne','Jenne','#3f9d8a','so','M','jenne','A merchant city between two arms of the river. It boasts that it has never been taken.'],
@@ -28,8 +28,7 @@ Object.assign(RELN,{G:'Ancestral faiths'});
 ['BUL','Bulala of Kanem','Bulala','#a04a5a','so','M','njimi','They drove the Sayfawa out of Njimi in the fourteenth century.'],
 ['MDR','Mandara','Mandara','#6a8a3a','so','G','kerawa','Horse breeders and iron workers under the mountains.'],
 ['KOT','Kotoko towns','Kotoko','#c8b45a','so','G','logone','Walled towns of the lower Logone, each with its own prince.'],
-['AGA','Sultanate of Agadez','Agadez','#3a5f7d','de','M','agadez','The Tuareg of Air chose themselves a sultan so that nobody would have to obey another clan.'],
-['MZB','Ibadis of the Mzab','Mzab','#e0d3a0','de','M','ghardaia','Five walled towns in a desert valley, governed by a council of scholars.']
+['AGA','Sultanate of Agadez','Agadez','#3a5f7d','de','M','agadez','The Tuareg of Air chose themselves a sultan so that nobody would have to obey another clan.']
 ].forEach(a=>{FAC[a[0]]={n:a[1],s:a[2],c:a[3],cult:a[4],r:a[5],cap:a[6],d:a[7]}});
 FAC.PIR={n:'Corsairs',s:'Corsairs',c:'#1d1d22',cult:'ma',r:'M',cap:'',d:'Captains without a king.'};
 FAC.MAQ.cap='wadan';FAC.TUA.cap='arawan';FAC.TUA.d='Veiled lords of the central Sahara, who live by guiding caravans and by not guiding them.';
@@ -74,13 +73,11 @@ bulalak|Sultan of the Bulala|so|BUL|1460|1603|2,4,0,0,1|ambush|Unnamed here
 mandk|Tliksé of Mandara|so|MDR|1460|1603|2,3,0,0,1|stone|Unnamed in the sources
 kotok|Mai of Logone|so|KOT|1460|1603|2,2,0,1,1|stone|Unnamed in the sources
 agadk|Sultan of Agadez|de|AGA|1460|1603|2,4,0,0,1|guide|Unnamed here
-halqa|Sheikh of the Halqa|de|MZB|1460|1603|2,1,0,0,1|rally|Speaker of the council of scholars
 ishaq1|Askia Ishaq I|so|SON|1539|1549|4,4,0,2,3|van|Refused al-Araj the salt mines of Taghaza and sent two thousand Tuareg to plunder the Draa instead
 mgao|Muhammad Gao|so|SON|1583|1592|3,3,0,1,1|gold|Made Askia by the army after Bamba, and killed by Mahmud ibn Zarqun soon afterwards
 nuh|Askia Nuh|so|SON|1583|1599|4,3,0,1,3|ambush|Seven years of war from the swamps of Dendi
 mansp|Mansur ibn Abd al-Rahman|ma|SAA|1594|1596|4,4,2,0,3|van|Third pasha of the Sudan. He beat Nuh in 1595 and died the next year, some said of poison
 musaa|Askia Musa|so|SON|1529|1531|3,3,0,1,1|ambush|Overthrew his blind old father and killed most of his brothers`.split('\n').forEach(l=>{const a=l.split('|');GEN[a[0]]={k:a[0],n:a[1],cu:a[2],f:a[3].split(','),y0:+a[4],y1:+a[5],st:a[6].split(',').map(Number),sk:a[7],note:a[8]}});
-capPool.so=['Captain Sadiq','Captain Uthman','Captain Musa','Captain Bukar','Captain Ali'];
 Object.assign(WIKI,{koli:'Koli Tenguella',damel:"Amari Ngoone Sobel Fall",kanta:'Kanta Kotal',korau:'Muhammad Korau',rumfa:'Muhammad Rumfa',kisoki:'Muhammad Kisoki',amina:'Amina of Zazzau',katakar:'Idris III Katagarmabe',alooma:'Idris Alooma',ishaq1:'Askia Ishaq I',nuh:'Askia Nuh',mgao:'Muhammad Gao',musaa:'Askia Musa'});
 Object.assign(WREL,{nasere:'Yatenga',mahmud2:'Mali Empire',aligaji:'Ngazargamu',jennekoi:'Djenné',bulalak:'Bilala people',mandk:'Mandara Kingdom',buurba:'Jolof Empire',buurba2:'Jolof Empire'});
 const SLEAD={SON:['sonni','askia','ishaq1','askiad','ishaq'],MAL:['burama','mahmud2','mahmud2','mahmud4','mahmud4'],JNN:['jennekoi'],KAN:['aligaji','katakar','mainame','alooma','alooma'],KNO:['rumfa','kisoki','kisoki','kanok','kanok'],KTS:['korau','katk','katk','katk','katk'],ZAZ:['zazk','zazk','amina','amina','amina'],KEB:['kebk','kanta','kanta','kebk','kebk'],FUT:[0,'koli','satigi','satigi','satigi'],JOL:['buurba','buurba','buurba','buurba2','buurba2'],CAY:[0,0,0,'damel','damel'],YAT:['nasere','yatnaba','yatnaba','yatnaba','yatnaba']};
@@ -92,7 +89,7 @@ const SBOND=[
 {war:[['SON','AGA'],['KAN','BUL']],vas:[['MSN','SON'],['DIA','SON'],['KEB','SON'],['KTS','SON'],['GOB','SON'],['ZAM','SON'],['DAU','KTS'],['YAU','KEB'],['KNO','SON']],truce:[],tr:[['KNO','KAN'],['KTS','AGA']],rel:[['SON','MAL',-30],['SON','KEB',-20],['SON','BRG',-40],['FUT','JOL',-45],['FUT','SON',-40],['KNO','ZAZ',-25],['SON','MOS',-30],['MAL','POR',15],['JOL','POR',20],['KNO','SON',-20]]},
 {war:[['SON','MAL'],['KEB','KAN']],vas:[['MSN','SON'],['DIA','SON'],['DAU','KTS'],['YAU','KEB'],['GOB','KEB'],['ZAM','KEB'],['AGA','SON'],['BUL','KAN']].slice(0,7),truce:[],tr:[['KNO','KAN']],rel:[['SON','KEB',-45],['KNO','KTS',-45],['FUT','JOL',-40],['MAL','POR',15],['SON','BRG',-35],['KAN','AGA',-30],['KNO','KEB',-30]]},
 {war:[['KAN','KOT'],['KNO','KTS']],vas:[['MSN','SON'],['DIA','SON'],['DAU','KTS'],['YAU','KEB'],['BUL','KAN']].slice(0,4),truce:[],tr:[['KNO','ZAZ']],rel:[['KAN','OSM',10],['SON','KEB',-25],['CAY','JOL',-50],['KAN','AGA',-40],['KAN','MDR',-30],['SON','MOS',-25],['MAL','SON',-30],['ZAZ','KNO',-40]]},
-{war:[['SAA','SON'],['KNO','KTS']],vas:[['DAU','KTS'],['YAU','KEB'],['MDR','KAN']],truce:[],tr:[],rel:[['MSN','SON',-30],['MAL','SON',-15],['MAL','SAA',-20],['TUA','SON',-35],['TUA','SAA',15],['MAQ','SAA',10],['CAY','JOL',-50],['KEB','SON',-25],['KEB','SAA',5],['KAN','SAA',5]]}];
+{war:[['SAA','SON'],['KNO','KTS']],vas:[['DAU','KTS'],['YAU','KEB'],['MDR','KAN'],['KAN','SAA',20]],truce:[],tr:[],rel:[['MSN','SON',-30],['MAL','SON',-15],['MAL','SAA',-20],['TUA','SON',-35],['TUA','SAA',15],['MAQ','SAA',10],['CAY','JOL',-50],['KEB','SON',-25],['KEB','SAA',5],['KAN','SAA',5]]}];
 SBOND.forEach((b,k)=>{for(const x of['war','vas','truce','tr','rel']){const L=BOND[k][x];for(const e of b[x])if(!L.some(q=>q[0]===e[0]&&q[1]===e[1]||q[0]===e[1]&&q[1]===e[0]))L.push(e)}});
 Object.assign(PURSE[0],{SON:[120,60,20,5,-10],MAL:[-20,20,0,-15,0],KAN:[-60,0,0,-5,10],KNO:[120,40,10,8,15]});
 Object.assign(PURSE[1],{SON:[260,80,30,15,30],KAN:[60,20,10,10,10]});Object.assign(PURSE[2],{SON:[180,60,20,-5,-10],KEB:[80,20,20,15,0]});Object.assign(PURSE[3],{SON:[260,90,20,8,15],KAN:[180,40,60,15,20]});Object.assign(PURSE[4],{KAN:[120,30,50,12,20],SON:[60,60,0,-15,-10],MAL:[20,30,0,-5,10]});
@@ -107,7 +104,7 @@ const SON_D='The great power of the Niger bend. Salt, gold, scholars, a river fl
 // the realms of the Sudan proper, and those of the west. Their troops are in the West African tree of utree.js
 const SUDX='AGA BRG BRM BUL DAU GOB GUR KAN KEB KNO KOT KTS MDR MOS MSN YAT YAU ZAM ZAZ'.split(' '),MALX='CAY DIA FUT GAL JNN JOL KAA SRR WLO'.split(' ');
 LOCALS.so.push('slight');
-SUDF.clear();for(const f of [...SUDX,...MALX,'SON','MAL','TUA','MAQ'])SUDF.add(f);SUDF.delete('MZB');
+SUDF.clear();for(const f of [...SUDX,...MALX,'SON','MAL','TUA','MAQ'])SUDF.add(f);
 
 // harbors that lived from raiding, with the years in which they did, how bold they were, and a line on the evidence
 const DENS=[
@@ -117,7 +114,7 @@ const DENS=[
 {c:'larache',lo:-6.22,la:35.22,n:'Larache',y:[1500,1610],q:1,x:'Its bar kept the big ships out.'},
 {c:'sale',lo:-6.9,la:34.08,n:'Salé',y:[1600,1700],q:3,x:'The exiles of Hornachos made it the terror of the Channel. From 1627 it called itself a republic.'},
 {c:'algiers',lo:3.0,la:36.85,n:'Algiers',y:[1516,1700],q:3,x:'The largest fleet of all.'},
-{c:'cherchell',lo:2.15,la:36.68,n:'Cherchell',y:[1500,1700],q:1,x:'Settled by exiles from Spain who knew the coast they were raiding.'},
+{c:'cherchell',lo:2.15,la:36.68,n:'Sharshal',y:[1500,1700],q:1,x:'Settled by exiles from Spain who knew the coast they were raiding.'},
 {c:'hunayn',lo:-1.68,la:35.24,n:'Hunayn',y:[1500,1534],q:1,x:'Spain destroyed it in 1534 for this reason.'}];
 const hidePir=()=>{const f=S.facs;const v=S.pir||(S.pir={gold:200,grain:200,arms:50,baraka:30,auth:50,learn:0,tech:{},cd:{},won:{},wfx:{},mods:[],alive:1,jihad:0,pol:0,tax:1,fl:2});Object.defineProperty(f,'PIR',{value:v,enumerable:false,configurable:true,writable:true})};
 const pirLoss=c=>{if(!S.pirAt||!FAC[c.own]||FAC[c.own].r!=='C')return 0;return Math.min(.6,(S.pirAt[c.id]||0)*.25)};
@@ -138,4 +135,4 @@ const SIT5=[
 [['Who rules','Songhai is at its widest. Agadez pays it, and Leo, who passes through in these years, says that Kano, Katsina and Zazzau have been humbled too. Modern historians doubt some of this.'],['War and peace','The Askia’s brother holds the west against Mali and against Tengella the Fulani. Bornu has just won Njimi back, or is about to.'],['Arms','Songhai has a standing army now. Everyone else still calls up the villages.'],['Money','A horse worth ten ducats in Europe sells for forty or fifty in Gao. Books, says Leo, bring more than any other goods.'],['What is uncertain','The date of the conquest of Hausaland rests on Leo and on later chronicles that do not agree.']],
 [['Who rules','Ishaq rules Songhai, Kanta rules Kebbi and collects from the Hausa towns, and Koli’s heirs rule Futa Toro. The Jolof still have their empire, for a few more years.'],['War and peace','Marrakesh claims Taghaza. Dawud, the Askia’s brother, will soon be in the palace of Mali.'],['Arms','Horse and bow. Kebbi has learned to fight behind walls.'],['Money','The Portuguese have drawn some of the gold to the coast, but the caravans still go north every year.'],['What is uncertain','Whether Kebbi held Kano and Katsina, or only taxed them now and then.']],
 [['Who rules','Dawud in Gao, Idris Alooma in Bornu, Amina in Zazzau if the tradition has her dates right, and the Damel in Cayor.'],['War and peace','Kano and Katsina fight nearly every year. Bornu is subduing the walled towns around the lake one at a time.'],['Arms','Bornu has musketeers, trained by Turks. Nobody else has more than a few guns.'],['Money','The royal farms of Songhai feed the army. Bilma’s salt feeds Bornu’s treasury.'],['What is uncertain','The reign of Idris Alooma is dated from 1564 or from about 1570, depending on the historian.']],
-[['Who rules','Ishaq II has won a civil war and lost half his army in it. Mansa Mahmud waits on the upper Niger. Bornu is at the height of its power.'],['War and peace','Judar Pasha is a month away from the river with some 4,000 men, eight cannon and a great many camels.'],['Arms','Guns on one side only.'],['Money','Taghaza is lost. The miners will open a new pit further south, at Taoudenni.'],['What is uncertain','How large the army of Songhai was. The chronicles say anything from 30,000 to over 100,000.']]];
+[['Who rules','Ishaq II has won a civil war and lost half his army in it. Mansa Mahmud waits on the upper Niger. Bornu is at the height of its power, and its mai has sworn allegiance to the sultan of Morocco, who is very far away.'],['War and peace','Judar Pasha is a month away from the river with some 4,000 men, eight cannon and a great many camels.'],['Arms','Guns on one side only.'],['Money','Taghaza is lost. The miners will open a new pit further south, at Taoudenni.'],['What is uncertain','How large the army of Songhai was. The chronicles say anything from 30,000 to over 100,000.']]];

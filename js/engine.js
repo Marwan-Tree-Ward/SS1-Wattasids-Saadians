@@ -9,16 +9,16 @@ const fezIn=id=>{const y=parseInt((SCN[id]||{}).y);return y>=1472&&y<=1549||id==
 // the Saadians go by what they rule: the Sous, then Marrakesh, then Morocco once both capitals are theirs. -1 = just the Saadians
 const saaIn=id=>{const y=parseInt((SCN[id]||{}).y);return id==='tadla1554'||y<1549&&y>=1525?1:y<1525?0:2};
 const saaK=f=>{if(f!=='SAA'&&f!=='SAB'||!S)return-1;if(S.mode==='battle')return f==='SAA'?saaIn(S.scid):-1;if(!S.cities)return-1;if(S.kind==='s'&&f==='SAA')return S.date===4?2:-1;if(f==='SAB')return-1;const h=id=>S.cities.some(c=>c.id===id&&c.own===f),z=h('fez'),m=h('marrakesh');return m?1:z?-1:['taroudant','agadir','tidsi','tiyut'].some(h)?0:-1};
-const sideN=(f,id)=>f==='WAT'&&id&&fezIn(id)?'Fez':f==='SAA'&&id?FAC.SAA.s3[saaIn(id)]:FAC[f].s;
-const NOART=/^(Fez|Tlemcen|Tadla|Safi|Mazgita|Tansita|Tagmadart|Bani |Algiers|Castile|Spain|Aragon|Portugal|Granada|Songhai|Dendi|Marrakesh|Morocco|Figuig|Majjuja|Mali|Tetouan|Chefchaouen|Dubdu|Badis|Azammur|Tafilalt|Tuat|Dila|Al-|Abd|Mulay|Oulad|Banu|Ait)/;
+const sideN=(f,id)=>id&&rulName(f,1,id)||(f==='WAT'&&id&&fezIn(id)?'Fez':f==='SAA'&&id?FAC.SAA.s3[saaIn(id)]:FAC[f].s);
+const NOART=/^(Fez|Tlemcen|Tadla|Animay|Haskura|Safi|Mazgita|Tansita|Tagmadart|Bani |Algiers|Castile|Spain|Aragon|Portugal|Granada|Songhai|Dendi|Marrakesh|Morocco|Figuig|Majjuja|Mali|Tetouan|Chefchaouen|Dubdu|Badis|Azammur|Tafilalt|Tuat|Dila|Al-|Abd|Mulay|Oulad|Banu|Ait)/;
 // realms that carry a province's name, or were born in a revolt, bring their own article
 const artOf=f=>{if(!S||S.mode!=='conquest')return null;const x=FAC[f];if(x&&x.pend)return'the ';const t=ttlOf(f);if(t)return t[0]==='%'?P16[t.slice(1)].a:'';if(x&&x.born)return x.kind==='tribe'?'the ':x.kind==='prov'?(Object.values(P16).find(p=>p.n===x.s)||{a:''}).a:'';return null};
 const thef=(f,cap)=>{const n=fname(f,1),a=artOf(f);if(a!=null)return(cap&&a?'The ':a)+n;return(NOART.test(n)?'':cap?'The ':'the ')+n};
-const vb=(f,v)=>v+(artOf(f)!=null?(FAC[f].pend||FAC[f].kind==='tribe'&&!ttlOf(f)?'':'s'):/^(Sous|Iberian Union)$/.test(fname(f,1))||NOART.test(fname(f,1))&&!/^(Oulad|Banu|Bani|Ait)/.test(fname(f,1))?'s':'');
-const fname=(f,short)=>{const x=FAC[f];if(S&&S.mode==='conquest'){if(x&&x.pend)return'Rebels of '+(x.kind==='tribe'?'the '+x.s:x.kind==='prov'?thef0(x.s):x.s);const t=tName(f,short);if(t)return t}{const k=saaK(f);if(k>=0)return short?FAC.SAA.s3[k]:FAC.SAA.n3[k]}if(S&&S.mode==='conquest'&&S.date===4){if(f==='CAS')return'Iberian Union';if(f==='SON'&&S.cities&&!S.cities.some(c=>c.own==='SON'&&(c.id==='gao'||c.id==='timbuktu'))&&S.cities.some(c=>c.own==='SON'))return short?'Dendi':'Songhai of Dendi'}if(S&&S.mode==='conquest'&&S.alias&&S.alias[f])return S.alias[f][short?1:0];if(overFez(f))return short?x.s2:x.n2;return S&&S.mode==='conquest'&&f==='CAS'&&S.year>=1500?(short?x.s2:x.n2):S&&S.mode==='conquest'&&f==='OTT'&&short?'Algiers':f==='SAB'&&S&&S.sabName?S.sabName:(short?x.s:x.n)};
+const vb=(f,v)=>v+(artOf(f)!=null?(FAC[f].pend||FAC[f].kind==='tribe'&&!ttlOf(f)?'':'s'):/^(Sous|Iberian Union)$/.test(fname(f,1))||NOART.test(fname(f,1))&&!/^(Oulad|Awlad|Banu|Bani|Ait)/.test(fname(f,1))?'s':'');
+const fname=(f,short)=>{const x=FAC[f];if(S){const r=rulName(f,short);if(r)return r}if(S&&S.mode==='conquest'){if(x&&x.pend)return'Rebels of '+(x.kind==='tribe'?'the '+x.s:x.kind==='prov'?thef0(x.s):x.s);const t=tName(f,short);if(t)return t}{const k=saaK(f);if(k>=0)return short?FAC.SAA.s3[k]:FAC.SAA.n3[k]}if(S&&S.mode==='conquest'&&S.date===4){if(f==='CAS')return'Iberian Union';if(f==='SON'&&S.cities&&!S.cities.some(c=>c.own==='SON'&&(c.id==='gao'||c.id==='timbuktu'))&&S.cities.some(c=>c.own==='SON'))return short?'Dendi':'Songhai of Dendi'}if(S&&S.mode==='conquest'&&S.alias&&S.alias[f])return S.alias[f][short?1:0];if(overFez(f))return short?x.s2:x.n2;return S&&S.mode==='conquest'&&f==='CAS'&&S.year>=1500?(short?x.s2:x.n2):S&&S.mode==='conquest'&&f==='OTT'&&short?'Algiers':f==='SAB'&&S&&S.sabName?S.sabName:(short?x.s:x.n)};
 const thef0=s=>{const p=Object.values(P16).find(p=>p.n===s);return(p?p.a:'')+s};
 const key2=(a,b)=>a<b?a+b:b+a;
-function atWar(a,b){if(a===b)return false;if(S.mode==='battle')return S.side[a]!==S.side[b];if(a==='REB'||b==='REB')return true;if(a==='PIR'||b==='PIR'){const o=a==='PIR'?b:a;return!!FAC[o]&&FAC[o].r==='C'}return S.dip[key2(a,b)]==='war'}
+function atWar(a,b){if(a===b)return false;if(S.mode==='battle')return S.side[a]!==S.side[b]&&!(S.idle&&(S.idle===a||S.idle===b));if(a==='REB'||b==='REB')return true;if(a==='PIR'||b==='PIR'){const o=a==='PIR'?b:a;return!!FAC[o]&&FAC[o].r==='C'}return S.dip[key2(a,b)]==='war'}
 function friendly(a,b){if(a===b)return true;if(S.mode==='battle')return S.side[a]===S.side[b];return S.dip[key2(a,b)]==='ally'||S.ov[a]===b||S.ov[b]===a}
 const isNav=u=>UT[u.t].cat==='nav';
 const parts=u=>u.sub?[u,...u.sub]:[u]; // up to three units may march and fight as one group
@@ -34,6 +34,8 @@ function split(u){if(!u.sub)return 0;const k=u.hp/maxhp(u);let n=0;for(let j=u.s
 function mk(f,t,i,o={}){t=cast(t,f,i,o.as);const u={id:S.uid++,f,t,i,hp:0,lv:o.lv||0,xp:0,mv:0,act:1,g:o.g||null,hold:o.hold?1:0,still:0};u.hp=Math.round(maxhp(u)*(o.hp||1));S.units.push(u);OCC[i]=u;return u}
 // a city stands on one center hex and, for the great ones, several quarters behind the same wall
 function siteCity(lo,la,port){const i=M.place(lo,la,{port,no:i=>CAT[i]||M.riv[i]>1});if(M.ter[i]===T.MOUNT||M.ter[i]===T.MARSH)M.ter[i]=T.HILL;CAT[i]=1;return i}
+// the hex beside a town that lies nearest to a given direction: castles and kasbahs stand against the wall of their city
+function sideFort(m,dx,dy){let b=-1,bs=-9;const L=Math.hypot(dx,dy)||1;for(const h of m.hx)for(const k of M.nb[h]){if(CAT[k]||m.hx.includes(k)||!M.ter[k]||M.riv[k]>1)continue;const x=M.cx(k)-M.cx(m.i),y=M.cy(k)-M.cy(m.i),s=(x*dx+y*dy)/L/(Math.hypot(x,y)||1);if(s>bs+1e-6){bs=s;b=k}}if(b>=0&&(M.ter[b]===T.MOUNT||M.ter[b]===T.MARSH||M.ter[b]===T.PEAK))M.ter[b]=T.HILL;return b}
 function quarters(i,n,have){const hx=have?have.slice():[i];while(hx.length<=n){let b=-1,bs=1e9;for(const h of hx)for(const k of M.nb[h]){if(hx.includes(k)||!M.ter[k]||M.riv[k]>1||CAT[k])continue;const s=M.dist(k,i)*10-M.nb[k].filter(q=>hx.includes(q)).length*4+((k*7)%5);if(s<bs){bs=s;b=k}}if(b<0)break;hx.push(b);M.ter[b]=T.URBAN;CAT[b]=1}return hx}
 // the heart of a town: the hex with the most town around it, so that no wall or beach is a single step from it when it can be helped
 function heart(hx){if(hx.length<3)return hx;const v=h=>hx.reduce((s,k)=>s+M.dist(h,k),0)-M.nb[h].filter(k=>hx.includes(k)).length*.7,c=hx.slice().sort((a,b)=>v(a)-v(b))[0];return[c,...hx.filter(h=>h!==c)]}
@@ -65,7 +67,10 @@ const awake=()=>S.mode!=='battle'||S.turn>=(SCN[S.scid].alarm||0);
 function packCamp(u){if(u.folk)return;u.pk=u.pk?0:1;u.still=0;u.mv=u.pk&&!u.act?2:0;if(!u.pk)u.act=1;UI.fx('text',{i:u.i,s:u.pk?'Tents struck':'Tents pitched',c:'#fff'})}
 // the encampment as a place where riders gather
 function campPlace(u){return u._cp||(u._cp={id:'camp'+u.id,n:campName(u),own:u.f,tier:1,port:false,camp:u,b:{},get i(){return u.i},get hx(){return[u.i]},get rec(){return u.rec||u.pk},set rec(v){u.rec=v}})}
-const campName=u=>u.nm||(FAC[u.f].cult==='ma'&&['WAT','SAA','SAB','MUY'].includes(u.f)?'Royal camp':'Encampment');
+const royalCamp=f=>['WAT','SAA','SAB','MUY'].includes(f);
+const campName=u=>u.nm||(royalCamp(u.f)?'Royal camp':'Encampment');
+// the picture of a camp: only a sultan’s own camp has the great pavilion
+const campT=u=>u.t==='douar'&&u.nm?'tents':u.t;
 // people taken in a raid count only once they are aboard
 const drops=f=>S.scn&&S.scn.haul&&S.side[f]===S.scn.haul.side?S.scn.haul.at:null;
 function land(u){if(!u.cap||!drops(u.f)||!M.ter[u.i])return;const held=S.scn.haul.c.some(id=>{const c=S.cities.find(c=>c.id===id);return c&&friendly(c.own,u.f)&&c.hx.some(h=>M.dist(h,u.i)<=1)}),ship=M.nb[u.i].some(n=>OCC[n]&&isNav(OCC[n])&&friendly(OCC[n].f,u.f));if(!held&&!ship)return;S.haul=(S.haul||0)+u.cap;UI.log(`${u.cap} captives are taken ${ship?'aboard':'behind the walls'}`,u.i,[u.f],1);UI.fx('text',{i:u.i,s:u.cap+' carried off',c:'#ffd0b0'});u.cap=0;talkAt('haul')}
@@ -83,7 +88,7 @@ const kn=(u,k)=>{const p=F(u.f);return!!(p&&p.tech&&p.tech[k])},climbs=u=>parts(
 const thirst=(u,i)=>{const n=Math.min(4,prep(u));if(kn(u,'camels')&&UT[u.t].cat==='art'&&M.road&&M.road[i])return 0;return M.road&&M.road[i]?[.09,.05,.02,.01,0][n]:[.4,.3,.2,.08,.02][n]};
 const canStep=(u,b)=>{const t=M.ter[b];if(t===T.PEAK)return climbs(u);if(t===T.WASTE)return!!(M.road&&M.road[b])||prep(u)>1;return true};
 function entry(u,a,b,first){ // returns [cost, terminal] or null
- const sb=!M.ter[b],sa=!M.ter[a],c=CAT[b];if(M.riv[b]===2)return null;if(M.off&&M.off[b])return null;if(!isNav(u)&&!canStep(u,b))return null;
+ const sb=!M.ter[b],sa=!M.ter[a],c=CAT[b];if(M.riv[b]===2)return null;if(M.off&&M.off[b])return null;if(!isNav(u)&&!canStep(u,b))return null;if(M.d.and&&!isNav(u)&&andDeep(M)[b]>2&&u.f!=='CAS'&&u.f!=='POR'&&u.f!=='GRA')return null;
  if(isNav(u))return sb&&!barred(b)?[1,0]:null;
  if(sb){if(sa)return[1,0];const h=CAT[a];if(u.kit||h&&h.port&&friendly(h.own,u.f))return[2,0];return null}
  if(c&&!friendly(c.own,u.f)){if(!atWar(c.own,u.f)||c.w>0||locked(c,u.f))return null;return[tcost(u,b),b===c.i||zoc(u,b)?1:0]}
@@ -185,7 +190,9 @@ const wallHx=c=>c.bld||c.grp&&rootOf(c)!==c?c.hx:c.hx.concat(S.cities.filter(b=>
 // who holds the countryside of a town with buildings and a castle
 function landOf(c){const r=rootOf(c),all=S.cities.filter(q=>q===r||q.grp===r.id),city=all.filter(q=>!q.bld&&q.k!=='fort'),fort=all.filter(q=>!q.bld&&q.k==='fort'),b=all.filter(q=>q.bld);const ok=f=>{const has=q=>friendly(q.own,f),n=b.filter(has).length;return city.every(has)&&n>=b.length/2||fort.length&&fort.every(has)&&b.length&&n>=b.length*2/3||b.length>=5&&n===b.length};if(r.land&&all.some(q=>friendly(q.own,r.land))&&ok(r.land))return r.land;const t=[...new Set(all.map(q=>q.own))].find(ok);if(t)return r.land=t;if(!r.land||!all.some(q=>q.own===r.land))r.land=r.own;return r.land}
 // whose land a hex is. A foothold holds only the ground around it; the rest of the field belongs to the people who live there
-const landAt=i=>{const k=TERR?TERR[i]:-1;return k>=0?landOf(S.cities[k]):S.scn&&S.scn.land&&M.ter[i]?S.scn.land:null};
+// land that belongs to a people even where the nearest town on the map does not: sc.lands=[[owner,polygon],…]
+const landX=i=>{const L=S.scn&&S.scn.lands;if(!L||!M.ter[i])return null;const lo=M.lon(M.cx(i)),la=M.lat(M.cy(i));for(const[f,p]of L)if(inPoly(p,lo,la)){const c=TERR&&TERR[i]>=0?S.cities[TERR[i]]:null;if(!c||!inPoly(p,M.lon(M.cx(c.i)),M.lat(M.cy(c.i))))return f}return null};
+const landAt=i=>{const k=TERR?TERR[i]:-1,x=landX(i);return x?x:k>=0?landOf(S.cities[k]):S.scn&&S.scn.land&&M.ter[i]?S.scn.land:null};
 const stormy=()=>{const m=S.mode==='battle'&&SCN[S.scid].storm;return m&&S.turn<=m.t?m:null};
 const canHit=(u,i,ti)=>{const r=UT[u.t].r;if(isCamp(u))return false;if(locked(wallAt(ti),u.f)||isNav(u)&&stormy())return false;if(M.dist(i,ti)>r)return false;if(tq(u,'deploy')&&(i!==u.i||u.moved))return false;if(!isNav(u)&&!M.ter[i])return false;return true};
 function guns(c){const f=F(c.own);return(11+6*c.tier+6*((c.b&&c.b.walls)||0)+(f&&f.wfx&&f.wfx.wall?10:0))*clamp(c.w/c.wm,0,1)}
@@ -250,7 +257,11 @@ function field(src,nav,f){const D=new Float64Array(M.N).fill(1e9),B=[];const put
 const aside=i=>S.mode==='battle'&&(SCN[S.scid].aside||[]).some(id=>{const c=S.cities.find(c=>c.id===id);return c&&M.dist(c.i,i)<=4});
 // after 1590 no Askia had the camels or the wells to carry the war north over the Sahara
 const far5=(f,i)=>f==='SON'&&S.mode==='conquest'&&S.date===4&&M.lat(M.cy(i))>20;
-function* aiUnits(f){let mine=S.units.filter(u=>u.f===f);if(!mine.length)return;const k3=k3on();if(k3){const L=mine.filter(u=>u.k3);if(L.length){yield*k3move(f,L);mine=mine.filter(u=>!u.k3);if(!mine.length)return}}const foesU=S.units.filter(u=>atWar(u.f,f)&&!aside(u.i)&&!(k3&&u.k3)&&!far5(f,u.i)),foesC=S.cities.filter(c=>atWar(c.own,f)&&!locked(c,f)&&!aside(c.i)&&!far5(f,c.i)&&!(S.mode==='conquest'&&FAC[f].cult==='ib'&&S.kind[0]==='m'&&!c.port&&c.orig!==f)&&!(f==='PIR'&&!c.port));if(!foesU.length&&!foesC.length){if(S.mode==='conquest')garrison(f,mine);return}
+// wars that had gone on for years without a decision when the game begins: two computer realms do not settle them in the first months
+const STALE=['ANMHIN','HAHSOU','CHEPOR','CASMJJ'],stale=(a,b)=>S.mode==='conquest'&&S.date<2&&S.turn<40&&a!==S.player&&b!==S.player&&STALE.includes(key2(a,b));
+// no Moroccan army sets out to conquer the peninsula
+const acrossS=(f,i)=>{if(S.mode!=='conquest'||S.kind!=='i'||f==='GRA'||!['ma','de'].includes(FAC[f].cult))return false;const la=M.lat(M.cy(i)),lo=M.lon(M.cx(i));return la>35.97&&(lo<-1.6||la>37.4)};
+function* aiUnits(f){let mine=S.units.filter(u=>u.f===f&&!u.gz);if(!mine.length)return;const k3=k3on();if(k3){const L=mine.filter(u=>u.k3);if(L.length){yield*k3move(f,L);mine=mine.filter(u=>!u.k3);if(!mine.length)return}}const foesU=S.units.filter(u=>atWar(u.f,f)&&!u.gz&&!stale(f,u.f)&&!acrossS(f,u.i)&&!aside(u.i)&&!(k3&&u.k3)&&!far5(f,u.i)),foesC=S.cities.filter(c=>atWar(c.own,f)&&!c.raid&&!stale(f,c.own)&&!acrossS(f,c.i)&&!locked(c,f)&&!aside(c.i)&&!far5(f,c.i)&&!(S.mode==='conquest'&&FAC[f].cult==='ib'&&S.kind[0]==='m'&&!c.port&&c.orig!==f)&&!(f==='PIR'&&!c.port));if(!foesU.length&&!foesC.length){if(S.mode==='conquest')garrison(f,mine);return}
  const own=S.cities.filter(c=>c.own===f&&!c.bld);const prio=S.mode==='battle'&&S.scn.focus&&S.scn.focus[S.side[f]]||[];
  const src=[],nsrc=[];const ib=S.mode==='conquest'&&FAC[f].cult==='ib';for(const c of foesC){let w=S.mode==='battle'?(prio.includes(c.id)||prio.includes(c.grp)?0:9):2+c.tier;if(ib&&!c.port&&M.lat(M.cy(c.i))<35.95&&c.orig!==f&&S.kind&&S.kind[0]!=='i')continue;for(const h of wallHx(c)){src.push([h,w+(h===c.i?0:1)]);for(const n of M.nb[h])if(!M.ter[n])nsrc.push([n,w+4])}}
  const campsLeft=drops(f)&&foesU.some(isCamp);for(const u of foesU){let w=S.mode==='battle'?(prio.length?5:1):5;if(S.mode==='conquest'&&own.some(c=>M.dist(c.i,u.i)<9*(M.d.mz||1)))w=0;if(isCamp(u)||u.cap)w=0;else if(drops(f)&&campsLeft)w=9;if(!isNav(u)&&M.ter[u.i])src.push([u.i,w]);if(!M.ter[u.i])nsrc.push([u.i,w])}
@@ -301,22 +312,22 @@ function* aiUnits(f){let mine=S.units.filter(u=>u.f===f);if(!mine.length)return;
      // shoot after arriving
      let bt=-1,bb=5;for(const e of foesU)if(e.hp>0&&OCC[e.i]===e&&canHit(u,u.i,e.i)){const o=forecast(u,u.i,e.i),s=o.d-o.r*.6;if(s>bb){bb=s;bt=e.i}}if(bt>=0){attack(u,bt);yield u}}
    break}}}
-function garrison(f,mine){const own=S.cities.filter(c=>c.own===f&&!OCC[c.i]);for(const u of mine){if(isNav(u)||CAT[u.i]||!own.length)continue;own.sort((a,b)=>M.dist(a.i,u.i)-M.dist(b.i,u.i));if(M.dist(own[0].i,u.i)>40*(M.d.mz||1))continue;const R=reach(u);let b=u.i,bd=M.dist(u.i,own[0].i);for(const[h,e]of R){if(e.x)continue;const d=M.dist(h,own[0].i);if(d<bd){bd=d;b=h}}if(b!==u.i)moveUnit(u,b,R);if(b===own[0].i)own.shift()}}
+function garrison(f,mine){const own=S.cities.filter(c=>c.own===f&&!c.raid&&!OCC[c.i]);for(const u of mine){if(isNav(u)||CAT[u.i]||!own.length)continue;own.sort((a,b)=>M.dist(a.i,u.i)-M.dist(b.i,u.i));if(M.dist(own[0].i,u.i)>40*(M.d.mz||1))continue;const R=reach(u);let b=u.i,bd=M.dist(u.i,own[0].i);for(const[h,e]of R){if(e.x)continue;const d=M.dist(h,own[0].i);if(d<bd){bd=d;b=h}}if(b!==u.i)moveUnit(u,b,R);if(b===own[0].i)own.shift()}}
 // ---------- Battles (Campaign and Kings & Generals) ----------
 const mapDef=sc=>({box:sc.box,step:sc.step,rivers:sc.rivers,nav:sc.nav,navw:sc.navw,major:sc.major,minor:sc.minor,bridges:sc.bridges,fewBridges:sc.fewBridges,inland:sc.inland,isles:sc.isles,woods:sc.woods,hills:sc.hills});
 function startBattle(id,side,opt={}){const sc=SCN[id];M=new HexMap(mapDef(sc));CAT=new Array(M.N).fill(null);
- S={v:5,mp:sc.mp||0,mode:'battle',scid:id,pside:side,turn:1,uid:1,units:[],cities:[],facs:{},side:{},order:[],xg:{},gd:{},fallen:[],logs:[],opt,scn:{max:sc.max,obj:sc.obj,focus:sc.focus,dflt:sc.dflt,blockSide:sc.blockSide,land:sc.land||null},done:null};
+ S={v:5,mp:sc.mp||0,mode:'battle',scid:id,pside:side,turn:1,uid:1,units:[],cities:[],facs:{},side:{},order:[],xg:{},gd:{},fallen:[],logs:[],opt,scn:{max:sc.max,obj:sc.obj,focus:sc.focus,dflt:sc.dflt,blockSide:sc.blockSide,land:sc.land||null,...(sc.lands?{lands:sc.lands}:{})},done:null};
  sc.sides.forEach((s,k)=>s.forEach(f=>{S.side[f]=k;S.order.push(f);S.facs[f]={gold:sc.gold?sc.gold[k]:120,lost:0,sunk:0}}));
  // you command one army. Allies fight beside you on their own, except troops in your own pay (sc.pay)
  const lead=opt.hero&&sc.units.concat(...(sc.reinf||[]).map(r=>r.u)).map(l=>l.split(' ')).find(a=>a.includes(opt.hero)&&sc.sides[side].includes(a[0]));
  S.player=lead?lead[0]:sc.sides[side][0];S.players=[S.player,...((sc.pay||{})[side]||[]).filter(f=>f!==S.player)];S.order.sort((a,b)=>(S.side[a]!==side)-(S.side[b]!==side)||S.players.includes(b)-S.players.includes(a));
  for(const g in(opt.gup||{}))if(GEN[g])S.xg[g]={...GEN[g],st:GEN[g].st.map((v,i)=>v+(opt.gup[g][i]||0))};
- for(const l of sc.cities.flatMap(l=>{const a=l.split(':');return a[0]==='fez'&&!sc.cities.some(x=>x.startsWith('fasjadid'))?[l,`fasjadid:${a[1]}:${Math.max(80,(a[2]||200)-20)}`]:[l]})){const a=l.split(':'),c=sc.extra[a[0]]||CBY[a[0]];const port=c.port;const pl=sc.kind&&sc.kind[a[0]]?{k:sc.kind[a[0]]}:PLACE(a[0]);if(pl.k==='mark'&&!sc.obj.some(o=>o.some(x=>x.c&&x.c.includes(a[0]))))continue;const i=siteCity(c.lon,c.lat,port);if(i<0){console.warn('no room for',a[0]);continue}const w=pl.k==='open'?0:pl.w||(a[2]?+a[2]:WMAX[c.tier]);const HX=heart(quarters(i,(sc.bld&&sc.bld[a[0]]?0:bldOf(a[0],sc,a[1]).length)+(c.q!=null?c.q:quartersOf(a[0],a[1]))));S.cities.push({id:a[0],n:sc.names&&sc.names[a[0]]||c.n,k:pl.k,i:HX[0],hx:HX,grp:c.grp||GRP[a[0]]||null,tier:c.tier,port:!!port,des:c.des,own:a[1],w,wm:w,fa:c.r||'M',...(sc.ruin&&sc.ruin.includes(a[0])?{ruin:1}:{}),...(sc.foot&&sc.foot[a[0]]?{foot:sc.foot[a[0]]}:{})})}
+ for(const l of sc.cities.flatMap(l=>{const a=l.split(':');return a[0]==='fez'&&!sc.cities.some(x=>x.startsWith('fasjadid'))?[l,`fasjadid:${a[1]}:${Math.max(80,(a[2]||200)-20)}`]:[l]})){const a=l.split(':'),c=sc.extra[a[0]]||CBY[a[0]];const port=c.port;const pl=sc.kind&&sc.kind[a[0]]?{k:sc.kind[a[0]]}:PLACE(a[0]);if(pl.k==='mark'&&!sc.obj.some(o=>o.some(x=>x.c&&x.c.includes(a[0]))))continue;let i=siteCity(c.lon,c.lat,port);if(i<0){console.warn('no room for',a[0]);continue}{const m=c.grp&&pl.k==='fort'&&S.cities.find(q=>q.id===c.grp);if(m&&Math.min(...m.hx.map(h=>M.dist(h,i)))===2){CAT[i]=null;const j=sideFort(m,M.cx(i)-M.cx(m.i),M.cy(i)-M.cy(m.i));if(j>=0)i=j;CAT[i]=1}}const w=pl.k==='open'?0:pl.w||(a[2]?+a[2]:WMAX[c.tier]);const HX=heart(quarters(i,(sc.bld&&sc.bld[a[0]]?0:bldOf(a[0],sc,a[1]).length)+(c.q!=null?c.q:quartersOf(a[0],a[1]))));S.cities.push({id:a[0],n:sc.names&&sc.names[a[0]]||c.n,k:pl.k,i:HX[0],hx:HX,grp:c.grp||GRP[a[0]]||null,tier:c.tier,port:!!port,des:c.des,own:a[1],w,wm:w,fa:c.r||'M',...(sc.ruin&&sc.ruin.includes(a[0])?{ruin:1}:{}),...(sc.foot&&sc.foot[a[0]]?{foot:sc.foot[a[0]]}:{})})}
  const BL={...(sc.bld||{})};for(const c of S.cities)if(!BL[c.id]){const l=bldOf(c.id,sc,c.own);if(l.length)BL[c.id]=l}
  for(const id in BL){const t=S.cities.find(c=>c.id===id),l=BL[id];if(!t||!l.length)continue;const hs=t.hx.slice(1).slice(-l.length);t.hx=t.hx.filter(h=>!hs.includes(h));l.forEach((b,n)=>{if(hs[n]!=null)S.cities.push({id:id+b[0],n:b[1],k:'open',bld:b[0],i:hs[n],hx:[hs[n]],grp:id,tier:1,port:false,own:t.own,w:0,wm:0,fa:t.fa})})}
  M.setCoast();rebuild();
  S.scn.block=(sc.block||[]).map(b=>({c:b.c,dmg:b.dmg,at:b.at.map(p=>M.place(p[0],p[1]))}));
- S.scn.reinf=sc.reinf||[];
+ S.scn.reinf=sc.reinf||[];if(sc.turn)S.idle=sc.turn.f; // allies who will not lift a hand for either side, until they do
  if(sc.dam){const q=sc.dam;S.scn.dam={c:q.c,side:q.side,need:q.need,starve:q.starve,...damAt(q.h)}}
  if(sc.works){const q=sc.works,c=S.cities.find(c=>c.id===q.c);S.scn.works=q;if(q.max)c.wm=q.max;c.w=q.start}
  if(sc.gate)S.scn.gate=sc.gate;
@@ -345,6 +356,7 @@ function objState(o,k){const part=id=>S.cities.filter(c=>c.id===id||!o.x&&!c.bld
  case'guard':return{ok:S.turn>S.scn.max&&(S.haul||0)<o.n,fail:(S.haul||0)>=o.n,t:`Lose fewer than ${o.n} people to the ships before turn ${S.scn.max} ends (${S.haul||0} lost)`};
  case'starve':{const d=damOf(),c=S.cities.find(c=>c.id===d.c),mine=S.side[c.own]===k;return{ok:mine||(S.shut||0)>=d.starve,t:`Keep ${c.n} cut off for ${d.starve} turns (${S.shut||0}/${d.starve}), or storm it`}}
  case'outlast':{const d=damOf(),c=S.cities.find(c=>c.id===d.c),lost=S.side[c.own]!==k||(S.shut||0)>=d.starve;return{ok:!lost&&S.turn>S.scn.max,fail:lost,t:`Hold ${c.n} until turn ${S.scn.max}, and never be cut off for ${d.starve} turns (${S.shut||0}/${d.starve})`}}
+ case'endure':{const p=lostPct(k);return{ok:S.turn>S.scn.max&&p<o.p,fail:p>=o.p,t:`Keep the column together until ${o.u||'turn '+S.scn.max+' ends'}, and lose less than ${o.p*100|0}% of it (${Math.min(99,p*100|0)}% lost)`}}
  case'keep':return{ok:true,fail:S.fallen.includes(o.g),t:`${GEN[o.g].n} must survive`}}}
 const cn=id=>id==='fez'?'Fez':(S.cities.find(c=>c.id===id)||{n:id}).n;
 function checkBattle(){if(S.done)return;const win=[0,1].map(k=>{const o=S.scn.obj[k].map(x=>objState(x,k));return{ok:o.every(x=>x.ok),fail:o.some(x=>x.fail&&x.t.includes('survive')),hf:o.some(x=>x.fail&&!x.t.includes('survive'))}});let w=null;for(const k of[0,1]){if(win[k].ok)w=k;if(win[k].fail)w=1-k}
@@ -354,7 +366,9 @@ function checkBattle(){if(S.done)return;const win=[0,1].map(k=>{const o=S.scn.ob
 function beginFaction(){const f=S.order[S.cur];startTurn(f)}
 // a town divided against itself: from a given turn, friends inside open the gates to a besieger who stands under them
 function treason(){for(const q of SCN[S.scid].treason||[]){const c=S.cities.find(c=>c.id===q.c);if(!c||S.turn<q.t||S.side[c.own]===q.side||!(c.w>0))continue;const n=S.units.filter(u=>S.side[u.f]===q.side&&!isNav(u)&&!isCamp(u)&&wallHx(c).some(h=>M.dist(h,u.i)<=1)).length;if(n<(q.n||2))continue;c.w=0;S.flag=S.flag||{};UI.log(`${q.msg||'Townsmen open the gates of '+c.n}`,c.i,null,1);UI.fx('focus',{i:c.i});flag('treason')}}
-function newRound(){S.turn++;talkAt('t'+S.turn);if(SCN[S.scid].treason)treason();S.scn.reinf.forEach((r,ri)=>{if(r.on){S.flag=S.flag||{};if(S.flag['r'+ri]||!S.flag[r.on]&&S.turn<r.t)return;S.flag['r'+ri]=1}else if(r.t!==S.turn)return;const n=S.units.length;addUnits(r.u);let h=0;for(const u of S.units.slice(n)){h+=maxhp(u);if(F(u.f)&&F(u.f).food!=null)F(u.f).food+=eats(u)*6}S.start[r.side]+=h;UI.log(r.msg,S.units[n]&&S.units[n].i,null,1);UI.fx('focus',{i:S.units[n]&&S.units[n].i})});checkBattle()}
+// allies who change sides: sc.turn={f,to,g the captain whose fall decides it,msg}. Their numbers count for their new friends from then on
+function turncoats(){const q=SCN[S.scid].turn;if(!q||!S.idle||!S.fallen.includes(q.g))return;S.idle=null;let h=0;for(const u of S.units)if(u.f===q.f){h+=maxhp(u);u.f=q.to;u.hold=0;u.mv=0;u.act=1}const k=S.side[q.f];S.start[k]=Math.max(1,S.start[k]-h);S.start[S.side[q.to]]+=h;UI.log(q.msg,null,null,1);flag('turn');UI.dirty()}
+function newRound(){turncoats();S.turn++;talkAt('t'+S.turn);if(SCN[S.scid].treason)treason();S.scn.reinf.forEach((r,ri)=>{if(r.on){S.flag=S.flag||{};if(S.flag['r'+ri]||!S.flag[r.on]&&S.turn<r.t)return;S.flag['r'+ri]=1}else if(r.t!==S.turn)return;const n=S.units.length;addUnits(r.u);let h=0;for(const u of S.units.slice(n)){h+=maxhp(u);if(F(u.f)&&F(u.f).food!=null)F(u.f).food+=eats(u)*6}S.start[r.side]+=h;UI.log(r.msg,S.units[n]&&S.units[n].i,null,1);UI.fx('focus',{i:S.units[n]&&S.units[n].i})});checkBattle()}
 function nextFaction(){endUnits(S.order[S.cur]);S.cur++;if(S.cur>=S.order.length){S.cur=0;newRound()}if(!S.done)beginFaction()}
 function battleShop(f){for(const c of S.cities.concat(S.units.filter(u=>isCamp(u)&&u.f===f&&!u.pk).map(campPlace)))if(c.own===f&&!c.rec&&F(f).gold>=75&&!aside(c.i)){const o=canRecruit(c).filter(t=>UT[t].cat!=='nav'&&UT[t].ro!=='sap'&&F(f).gold>=UT[t].g).sort((a,b)=>UT[a].g-UT[b].g);if(o.length)recruit(c,o[o.length-1-(rnd()*Math.min(3,o.length)|0)])}}
 

@@ -20,15 +20,15 @@ TAF:{n:'Ksour of Tafilalt',s:'Tafilalt',c:'#c9743d',cult:'de',r:'M',cap:'sijilma
 FIG:{n:'Jamaa of Figuig',s:'Figuig',c:'#b5894a',cult:'de',r:'M',cap:'figuig',d:'A cluster of walled villages in the palms, governed by its own assembly. It belonged neither to Fez nor to Tlemcen, whatever either of them wrote in letters.'},
 MJJ:{n:'Majjuja of the Rif',s:'Majjuja',c:'#5b8f86',cult:'ma',r:'M',cap:'majjuja',d:'A small walled town on a high mountain with iron mines beside it. Its governor fights the Spanish of Ghassasa and Melilla with what he can find, and Fez lets him.'},
 DIL:{n:'Zawiya of Dila',s:'Dila',c:'#7b8f2a',cult:'ma',r:'M',cap:'dila',d:'A young Sufi lodge in the Middle Atlas, loved for its hospitality. A century later it would nearly take the throne.'},
-CHE:{n:'Emirate of Chefchaouen',s:'Chefchaouen',c:'#3f7fd0',cult:'ma',r:'M',cap:'chaouen',d:'The Banu Rashid founded their blue mountain town in 1471 as a base against Portuguese Ceuta.'},
+CHE:{n:'Emirate of Chefchaouen',s:'Chefchaouen',c:'#3f7fd0',cult:'ma',r:'M',cap:'chaouen',d:'The Banu Rashid founded their mountain town in 1471 as a base against Portuguese Ceuta.'},
 ARJ:{n:'Saadian Emirate of Marrakesh',s:'Al-Araj',c:'#e0785a',cult:'ma',r:'M',cap:'marrakesh',d:'Ahmad al-Araj, elder son of Al-Qaim, took Marrakesh in 1525 and rules everything north of the High Atlas for his house. His younger brother rules the Sous under him, on paper.'},
 SAF:{n:'Safi of the Banu Farhun',s:'Safi',c:'#7aa0a8',cult:'ma',r:'M',cap:'safi',d:'The trading town of Safi left the sultans about 1460. One family rules it, and Portuguese merchants are its best customers.'},
 TET:{n:'Tetouan of the Al-Mandri',s:'Tetouan',c:'#2b5fb5',cult:'ma',r:'M',cap:'tetouan',d:'Granadan exiles rebuilt Tetouan. Under Sayyida al Hurra its galleys rule the western Mediterranean.'},
 DEB:{n:'Emirate of Dubdu',s:'Dubdu',c:'#93b8a4',cult:'ma',r:'M',cap:'debdou',d:'A last Marinid branch in the eastern hills, balancing Fez against Tlemcen.'},
 ZAY:{n:'Zayyanid Sultanate of Tlemcen',s:'Tlemcen',c:'#6a4fb0',cult:'ma',r:'M',cap:'tlemcen',d:'The old rival of Fez. A graceful court on the trade road, squeezed between Spain and the Turks.'},
 THA:{n:"Thaaliba of Algiers",s:"Thaaliba",c:'#9a86c9',cult:'ma',r:'M',cap:'algiers',d:'Arab emirs of a small corsair port with a great future, if someone else does not seize it first.'},
-OSM:{n:'Ottoman Empire',s:'Ottomans',c:'#b3132b',cult:'ot',r:'M',cap:'',d:'The sultan in Istanbul, far beyond this map. He rules here through his Regency of Algiers: a war with one is a war with both, and a word from him holds its janissaries back.'},
-OTT:{n:'Regency of Algiers',s:'Ottomans',c:'#8f1d3f',cult:'ot',r:'M',cap:'algiers',d:'Janissaries, corsairs and cannon in the name of the sultan in Istanbul. Fez would complete the North African coast.'},
+OSM:{n:'Ottoman Empire',s:'Ottomans',c:'#b3132b',cult:'ot',r:'M',cap:'',d:'The sultan in Constantinople, far beyond this map. He rules here through his Regency of Algiers: a war with one is a war with both, and a word from him holds its janissaries back.'},
+OTT:{n:'Regency of Algiers',s:'Ottomans',c:'#8f1d3f',cult:'ot',r:'M',cap:'algiers',d:'Janissaries, corsairs and cannon in the name of the sultan in Constantinople. Fez would complete the North African coast.'},
 GRA:{n:'Emirate of Granada',s:'Granada',c:'#3fae8c',cult:'ma',r:'M',cap:'granada',d:'The last Muslim realm in Iberia, brilliant, crowded and alone. Hold the mountains and call for help across the strait.'},
 CAS:{n:'Crown of Castile',n2:'Spanish Monarchy',s:'Castile',s2:'Spain',c:'#e0b400',cult:'ib',r:'C',cap:'sevilla',d:'From the Guadalquivir to the African presidios, with the best infantry in Europe and enemies on every coast.'},
 ARA:{n:'Crown of Aragon',s:'Aragon',c:'#d9603b',cult:'ib',r:'C',cap:'valencia',d:'A maritime crown on the edge of this map, soon to be joined to Castile by marriage.'},
@@ -40,11 +40,13 @@ GUA:{n:'Guanche Kingdoms',s:'Guanches',c:'#7d9a7f',cult:'gu',r:'G',cap:'laspalma
 // campaign-only powers
 BAD:{n:'Emirate of Badis',s:'Badis',c:'#2f9c8f',cult:'ma',r:'M',cap:'badis',d:'Lords of the Rif harbor facing the Peñón.'},
 AZM:{n:'Azammur under Mulay Zayyan',s:'Azammur',c:'#a4823a',cult:'ma',r:'M',cap:'azammur',d:'The river city of the Dukkala coast.'},
-TFZ:{n:'Towns of Tadla',s:'Tadla',c:'#8f6b2a',cult:'ma',r:'M',cap:'tafza',d:'Rich merchant towns under the Atlas, led by Tafza, with the Banu Jabir for friends. When Tafza fell to Fez, Ayt Attab fought on alone until about 1515.'},
+TFZ:{n:'Tribes of Tadla',s:'Tadla',c:'#8f6b2a',cult:'ma',r:'M',cap:'tafza',d:'The Banu Jabir of the plain and the rich merchant towns under the Atlas, led by Tafza. When Tafza fell to Fez, Ayt Attab fought on alone until about 1515.'},
+HSK:{n:'Tribes of Haskura',s:'Haskura',c:'#a4502f',cult:'ma',r:'M',cap:'demnate',d:'Tanners, olive growers and Jewish merchants in mountain towns between the Tansift and the River of Slaves. Each town has its own judges, and each quarrels with the next one. No source gives them a common ruler. The game groups them because Leo Africanus describes Haskura as one land. He also tells how a merchant of Fez took the two largest towns with the sultan’s soldiers and sent him 7,000 ducats a year. That was probably a few years after 1510, so the vassalage of 1510 starts a little early.'},
+ANM:{n:'Lords of Animay',s:'Animay',c:'#6e7f3a',cult:'ma',r:'M',cap:'animay',d:'One walled town on the road from Marrakesh to Fez, with the mountain above it. Its lords wage unceasing war on the emirs of Marrakesh. Leo Africanus describes them in the 1510s. That they already stood alone in 1472 is a guess.'},
 MUY:{n:'Wattasid host of Mulay Yusuf',s:'Mulay Yusuf',c:'#2f8f6a',cult:'ma',r:'M',cap:'anfa',d:'A close kinsman of the Wattasid sultan. The Shawiya rose against him, and he asked Portugal to help punish them.'},
-MOT:{n:'Oulad Motaa',s:'Oulad Motaa',c:'#d0b25a',cult:'ma',r:'M',cap:'boulaouane',d:'Dukkala allies of Safi.'},
+MOT:{n:'Gharbiya and Abda, allies of Safi',s:'Gharbiya and Abda',c:'#d0b25a',cult:'ma',r:'M',cap:'boulaouane',d:'Tribes of Dukkala that made peace with Portugal, paid it wheat and rode with its captain for a share of the plunder.'},
 AMI:{n:'Banu Amir',s:'Banu Amir',c:'#c98f3a',cult:'ma',r:'M',cap:'mascara',d:'Arab confederation of the plain of Oran.'},
-KAB:{n:'Kabyles of the Ait Abbas',s:'Ait Abbas',c:'#7a5230',cult:'ma',r:'M',cap:'',d:'The mountain kingdom of Abd al-Aziz.'},
+KAB:{n:'Kabyles of the Ayt Abbas',s:'Ayt Abbas',c:'#7a5230',cult:'ma',r:'M',cap:'',d:'The mountain kingdom of Abd al-Aziz.'},
 TUT:{n:'People of Tuat',s:'Tuat',c:'#4a5a86',cult:'de',r:'M',cap:'tamentit',d:'The self-governing oases of Tuat.'},
 GHU:{n:'Ghumara tribes',s:'Ghumara',c:'#8c6a3f',cult:'ma',r:'M',cap:'targa',d:'Highlanders of the western Rif.'},
 MAL:{n:'Empire of Mali',s:'Mali',c:'#c4571f',cult:'so',r:'M',cap:'',d:'The last strength of an old empire.'},
@@ -137,7 +139,7 @@ gao|Gao|-0.05|16.4|3|d|M|SON|SON|SON|SON
 kidal|Tadmekka|1.0|19|1|d|M|TUA|TUA|TUA|TUA
 arguin|Arguin|-16.3|20.6|1|p|M|POR|POR|POR|POR
 ouadane|Ouadane|-11.6|20.9|1|d|M|MAQ|MAQ|MAQ|MAQ
-saguia|Saguia el-Hamra|-11.6|26.74|1|d|M|MAQ|MAQ|MAQ|MAQ`.split('\n').map(l=>{const a=l.split('|');return{id:a[0],n:a[1],lon:+a[2],lat:+a[3],tier:+a[4],port:a[5].includes('p'),des:a[5].includes('d'),r:a[6],own:a.slice(7)}});
+saguia|Saqiya al-Hamra|-11.6|26.74|1|d|M|MAQ|MAQ|MAQ|MAQ`.split('\n').map(l=>{const a=l.split('|');return{id:a[0],n:a[1],lon:+a[2],lat:+a[3],tier:+a[4],port:a[5].includes('p'),des:a[5].includes('d'),r:a[6],own:a.slice(7)}});
 const CBY=Object.fromEntries(CITIES.map(c=>[c.id,c]));
 const GRP={fasjadid:'fez'}; // walled cities that belong to a larger one: both must fall
 // extra hexes covered by the great cities (besides the center). Algiers grows once the Regency is established
@@ -231,7 +233,7 @@ mansurb|Al-Mansur of Badis|ma|BAD|1490|1520|3,2,2,2,1|stone|Lord of Badis
 zayyana|Mulay Zayyan|ma|AZM|1505|1514|2,4,1,0,1|ghazi|Lord of Azammur
 regraga|Muqaddam of the Ragraga|ma|HAH|1500|1530|3,2,1,0,3|rally|Unnamed in the sources
 attar|Qaid al-Attar|ma|WAT|1505|1515|3,4,1,0,1|van|Commander for Fez in Dukkala
-amrane|Sheikh of the Oulad Amrane|ma|DUK|1510|1520|2,5,0,0,1|ambush|Unnamed in the sources
+amrane|Sheikh of the Awlad Amran|ma|DUK|1510|1520|2,5,0,0,1|ambush|Unnamed in the sources
 abdhadi|Saadian field commander|ma|SAA|1555|1560|3,3,3,0,3|siege|Name to be confirmed
 zaydan1|Mulay Zaydan ibn al-Araj|ma|SAA,ARJ|1540|1555|2,4,1,0,1|guide|Son of the deposed Al-Araj
 arusi|Abd al-Wahid Al-Arusi|ma|WAT|1505|1545|2,4,1,0,1|van|Lord of Ksar el-Kebir
@@ -240,13 +242,13 @@ silveira|António da Silveira|ib|POR|1524|1530|3,4,2,1,1|ambush|Captain of Asila
 nasirz|Al-Nasir ibn al-Araj|ma|SAA,ARJ|1540|1555|2,3,1,0,1|van|Son of the deposed Al-Araj
 filaliq|Governor of Sijilmasa|ma|SAA|1550|1560|3,3,2,0,2|guide|Unnamed in the sources
 tamentiti|Ahmad al-Tamentiti|de|TUT|1545|1560|3,4,0,0,1|guide|Elected leader of Tuat
-amokrane|Abd al-Aziz of the Ait Abbas|ma|KAB|1550|1559|5,3,2,0,1|ambush|Sultan of the Kabyle mountains
-selim|Selim I|ot|OSM|1512|1520|4,4,5,2,4|moon|Sultan in Istanbul
-suleiman|Suleiman the Magnificent|ot|OSM|1520|1566|5,4,5,4,5|moon|Sultan in Istanbul
-murad|Murad III|ot|OSM|1574|1595|3,2,4,3,3|moon|Sultan in Istanbul
+amokrane|Abd al-Aziz of the Ayt Abbas|ma|KAB|1550|1559|5,3,2,0,1|ambush|Sultan of the Kabyle mountains
+selim|Selim I|ot|OSM|1512|1520|4,4,5,2,4|moon|Sultan in Constantinople
+suleiman|Suleiman the Magnificent|ot|OSM|1520|1566|5,4,5,4,5|moon|Sultan in Constantinople
+murad|Murad III|ot|OSM|1574|1595|3,2,4,3,3|moon|Sultan in Constantinople
 hcorso|Hasan Corso|ot|OTT|1548|1556|5,3,4,1,2|moon|Corsican-born commander of the janissaries
-saffa|Qaid Saffa|ot|OTT|1552|1560|4,1,3,0,1|stone|Defender of the Mechouar
-raist|Raïs of Tetouan|ma|SAA|1560|1570|2,1,2,5,2|corsair|Unnamed in the sources
+saffa|Qaid Saffa|ot|OTT|1552|1560|4,1,3,0,1|stone|Defender of the Mashwar
+raist|Rais of Tetouan|ma|SAA|1560|1570|2,1,2,5,2|corsair|Unnamed in the sources
 mustafaf|Al-Mustafa al-Fil|ma|SAA|1595|1603|4,3,3,0,1|van|Led the relief of Jenne
 kinba|Muhammad Kinba|so|SAA|1590|1603|3,2,0,1,1|stone|King of Jenne
 mahmud4|Mahmud IV|so|MAL|1590|1610|4,4,0,1,2|rally|Last great mansa of Mali
@@ -278,13 +280,15 @@ berrio|Rodrigues Berrio|ib|POR|1500|1510|1,1,2,4,1|van|Pilot of Tavira who knew 
 jmasc|João Mascarenhas|ib|POR|1505|1515|3,4,1,1,2|van|Captain of the light horse and son-in-law of the Count of Borba
 rmelo|Rodrigo de Melo|ib|POR|1500|1515|3,3,1,1,2|stone|Count of Tentúgal
 zaranghi|Qaid Zaranghi|ma|WAT|1509|1512|4,4,2,0,3|moon|The captain whom the king of Fez sent to take Tafza
-tafzaq|Elder of Tafza|ma|TFZ|1509|1509|3,1,1,0,1|stone|Head of the party that ruled Tafza. Unnamed in the sources
-jabir|Sheikh of the Banu Jabir|ma|TFZ|1509|1509|1,4,0,0,0|van|Leader of the Arabs who came to help Tafza. Unnamed in the sources
+tafzaq|Elder of Tafza|ma|TFZ|1460|1509|3,1,1,0,1|stone|Head of the party that ruled Tafza. Unnamed in the sources
+jabir|Sheikh of the Banu Jabir|ma|TFZ|1509|1540|1,4,0,0,0|van|Leader of the Arabs who came to help Tafza. Unnamed in the sources
 barriga|Lopo Barriga|ib|POR|1508|1520|3,5,1,0,2|ambush|Adail of Safi, the officer who led its raids, feared all over the south
 sequeira|João Lopes de Sequeira|ib|POR|1505|1513|3,2,3,3,1|gold|Built the castle of Santa Cruz at Agadir at his own cost and later sold it to the crown
-lutete|Qaid Lutete|ma|WAT|1514|1514|2,4,1,0,1|van|One of the two qaids beaten on Good Friday of 1514. The Portuguese spelling hides his real name
+lutete|Qaid Lutete|ma|WAT|1514|1514|2,4,1,0,1|van|One of the two qaids beaten on Good Friday of 1514. Lutete is only what the Portuguese wrote. We found no source that gives his name in Arabic
 mafonso|Martim Afonso de Melo|ib|POR|1513|1520|3,4,2,1,1|van|Captain of the new castle at Mazagan
 psousa|Pedro de Sousa|ib|POR|1514|1520|3,4,2,1,1|van|Captain of Azammur after João de Meneses
+rahhu|Rahhu ibn Shamut|ma|DUK|1510|1530|4,5,0,0,1|ambush|Warrior of the Awlad Amran, whom the Portuguese called Raho Benxamut. He killed Nuno de Ataíde with a javelin and took back his wife. How his name was written in Arabic is a guess
+afonsoat|Afonso de Ataíde|ib|POR|1514|1516|2,3,1,0,1|van|Son-in-law of Nuno de Ataíde, killed beside him in May 1516
 abdas|Sheikh of the Abda|ma|DUK|1510|1520|2,4,0,0,1|van|Led 600 riders beside the Portuguese in 1515. Unnamed in the sources
 maymun|Sidi Maymun|ma|DUK|1510|1520|2,4,0,0,1|van|Sheikh of the Sharqiya, called Cid Meimam by the Portuguese
 gharbs|Sheikh of the Gharbiya|ma|DUK|1510|1520|2,4,0,0,1|ambush|Led 1,000 riders beside the Portuguese in 1515. Unnamed in the sources
@@ -293,6 +297,10 @@ tagmadk|Sharif of Tagmadart|de|TGM|1460|1509|2,3,1,0,2|guide|Head of the Banu Za
 amzwar|Amzwar of Mazgita|de|MZG|1460|1540|2,3,0,0,1|stone|Hereditary headman of the upper Draa. Unnamed here
 tansitk|Amzwar of Tansita|de|TNS|1460|1540|2,3,0,0,1|stone|Head of the second line of the upper Draa. Unnamed here
 sabihk|Sheikh of the Bani Sabih|de|BSB|1460|1540|1,4,0,0,2|van|Unnamed in the sources
+merchd|Merchant-lord of Damnat|ma|HSK|1510|1540|2,2,0,0,3|gold|A rich merchant of Fez who lost his bride to the governor of the town, came back with the sultan’s soldiers and stayed as its lord. Leo knew him and gives no name
+haskk|Elder of Damnat|ma|HSK|1460|1509|3,1,1,0,2|stone|Speaks for the towns of Haskura when they agree. Unnamed in the sources
+animk|Captain of Animay|ma|ANM|1460|1515|3,4,1,0,1|ambush|Leo tells of a young captain who took the town from his uncle at sixteen, beat the Arabs and 300 Portuguese horse with barely a hundred riders, and was shot dead in the war with Fez. He gives no name
+sayyaf|Amr al-Sayyaf|ma|HAH|1465|1486|3,2,0,0,3|rally|Amr ibn Sulayman, called the man of the sword. He avenged al-Jazuli and carried the saint’s coffin before his followers for twenty years
 attabk|Elder of Ayt Attab|ma|TFZ|1509|1540|3,2,1,0,2|ambush|He kept his town out of the hands of Fez for three years. Unnamed in the sources
 thaalibi|Sheikh of the Thaaliba|ma|THA|1460|1499|2,3,0,1,0|rally|Unnamed in the sources
 musad|Musa ibn Hammu|ma|DEB|1460|1480|2,3,0,0,1|ambush|Lord of Dubdu who kept the Arabs out of the town after the fall of the Marinids, as Leo Africanus tells it
@@ -317,7 +325,8 @@ barreto|Jorge Barreto|ib|POR|1505|1515|3,4,3,1,1|van|Captain of the light horse,
 asqaid|Qaid of Asilah|ma|WAT|1471|1471|4,2,4,0,1|stone|Held the town for Abu Abd Allah al-Sheikh. His identity is unknown
 bencomo|Bencomo|gu|GUA|1482|1495|4,0,0,0,1|ambush|Mencey of Taoro`.split('\n').forEach(l=>{const a=l.split('|');GEN[a[0]]={k:a[0],n:a[1],cu:a[2],f:a[3].split(','),y0:+a[4],y1:+a[5],st:a[6].split(',').map(Number),sk:a[7],note:a[8]}});
 const CATI={inf:0,cav:1,art:2,nav:3}; const STN=['Infantry','Cavalry','Artillery','Naval','Siege'];
-const capPool={ma:['Qaid Umar','Qaid Masud','Qaid Ibrahim','Qaid Mansur','Qaid Yusuf','Qaid Musa'],ib:['Capitão Dom Pedro','Don Alonso','Dom Duarte','Don Luis','Dom Henrique','Don Íñigo'],ot:['Agha Kara Hasan','Agha Yusuf','Reis Murad','Agha Mustafa'],de:['Sheikh Ali','Sheikh Barka','Sheikh Salim'],so:['Balama Sadiq','Kurmina-fari Uthman','Hi-koi Musa'],gu:['Maninidra','Tinguaro','Adargoma']};
+// officers for realms whose captains nobody wrote down: offices, never invented names
+const capPool={ma:['Qaid of the horse','Qaid of the foot','Qaid of the guard'],ib:['Captain of the horse','Captain of the foot','Captain of the ordnance'],ot:['Agha of the sipahis','Agha of the janissaries','Reis of the galleys'],de:['Sheikh of the camel riders','Sheikh of the lancers','Guide of the wells'],so:['Captain of the horse','Captain of the spears','Captain of the boats'],gu:['Lord of the slopes','Lord of the ravines','Lord of the shore']};
 // Buildings
 const BD={
 walls:{n:'Kasbah & walls',g:90,ar:15,d:'+70 wall strength and stronger city guns per level'},
@@ -331,8 +340,8 @@ shri:{n:'Mosque & zawiya',g:70,ar:0,d:'Less unrest, more piety, spreads your fai
 // Wonders
 const WON={
 karaouine:{n:'Pavilions of the Qarawiyin',c:'fez',r:'M',g:420,t:4,fx:{baraka:15,learn:8},d:'+8 learning each turn'},
-badi:{n:'El Badi Palace',c:'marrakesh',r:'M',g:700,t:6,fx:{auth:12},d:'Vassals and rivals think better of you (+1 relations each turn)'},
-benyoussef:{n:'Ben Youssef Madrasa',c:'marrakesh',r:'M',g:420,t:4,fx:{baraka:10,learn:8},d:'+8 learning each turn'},
+badi:{n:'Al-Badi Palace',c:'marrakesh',r:'M',g:700,t:6,fx:{auth:12},d:'Vassals and rivals think better of you (+1 relations each turn)'},
+benyoussef:{n:'Ibn Yusuf Madrasa',c:'marrakesh',r:'M',g:420,t:4,fx:{baraka:10,learn:8},d:'+8 learning each turn'},
 sugar:{n:'Sugar mills of the Sous',c:'taroudant',r:'M',g:360,t:3,fx:{gold:45},d:'+45 gold each turn'},
 borj:{n:'Bastions of Fez and Larache',c:'larache',r:'M',g:380,t:4,fx:{wall:1},d:'City guns of the whole realm fire harder'},
 alhambra:{n:'Nasrid halls of the Alhambra',c:'granada',r:'M',g:450,t:4,fx:{baraka:12,auth:8},d:'Authority and piety'},

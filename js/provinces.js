@@ -16,7 +16,7 @@ Gart:'melilla:Melilla:3 majjuja:Majjuja:2 ghassasa:Ghassasa:2 tazuta:Tazuta:1',
 Hawz:'taza:Taza:3 debdou:Dubdu:3 guercif:Guercif:3 safru:Safru:2 tawrirt:Tawrirt:2 mazdagha:Mazdagha:1 garsalwin:Garsalwin:1',
 'Jazula & Draa':'tagmadert:Tagmadart:2 banisabih:Beni_Sabih:2 ifrane:Ifran:2 akka:Akka:2',
 Tafilalt:'sijilmasa:Sijilmasa:2F khanig:Khanig:1 matghara:Matghara:1 ratab:Ratab:1 tabelbala:Tabelbala:2 dades:Tudgha:1 farkala:Farkala:1 tazarin:Tazarin:1 banigumi:Bani_Gumi:1 wakda:Wakda:1 figuig:Figuig:2',
-Tuat:'tuat:Tamentit:2F tasabit:Tasabit:2 timimoun:Timimoun:1'};
+Tuat:'tuat:Tamentit:2F tasabit:Tasabit:2 timimoun:Timimun:1'};
 // levels that depend on the start date (1471, 1515, 1541, 1578)
 const LVD={mazagan:[1,2,3,3],agadir:[1,3,2,3],tetouan:[1,3,3,3],chaouen:[1,2,3,3],tadnast:[3,1,1,2],larache:[3,2,3,3],melilla:[3,2,2,3],ghassasa:[2,1,1,1],tit:[2,1,1,1],azammur:[3,3,2,2],safi:[3,3,2,3]};
 const FFROM={agadir:1}; // the fort is only there from this start date on
@@ -24,7 +24,7 @@ const FFROM={agadir:1}; // the fort is only there from this start date on
 const RUINS=[['Tazuta',-3.02,35.2,'Destroyed long ago in a war of the Marinids. A captain born in Granada will rebuild it after 1506.'],['Aghmat',-7.8,31.42,'Once a rival of Marrakesh. Now wolves, foxes and a hermit with his followers.'],['Al-Mansuriya',-7.25,33.75,'Its people fled when the Portuguese destroyed Anfa. The walls still stand.'],['Nukhayla',-7.1,33.3,'Pieces of town wall and one tall minaret, where farmers leave their tools under a saint’s protection.'],['Adandun',-6.95,32.95,'Overturned pillars and a few broken houses by an iron-red stream.'],['Fanzara',-6.55,33.98,'An Almohad town emptied by the war of Said. Its springs still run.'],['Al-Mazamma',-3.85,35.2,'Capital of the Rif in the days of Nakur. Only the walls remain.'],
 ['Walili',-5.55,34.07,'The Roman city of the first Idris, which people call Pharaoh’s Palace. Latin letters are cut in the walls.'],['Al-Basra',-5.75,34.8,'Summer seat of the Idrisids. Walls and wild gardens.'],['Ayn al-Hallu',-7.05,33.62,'A small dead town among marshes and cherry trees. Leo thought the Romans built it.'],['Bani Tawda',-5.2,34.5,'Only the wall is left, with marble tombs of forgotten nobles.'],['Agla',-4.95,34.55,'Broken houses on the Ouergha, still a weekly market.'],['Mergo',-5.4,34.62,'A hilltop with Latin inscriptions among the stones.'],['Humar',-5.93,35.37,'A weavers’ town, empty since the Portuguese took Asilah.']];
 // off the map for now: nothing standing, or not confirmed for the period
-const PENDING=['Al-Jumua (Marrakesh)','Al-Jumua (Azghar)','Conta','Zarfa','Bechar','Sharwin','In Salah'];
+const PENDING=['Al-Jumua (Marrakesh)','Al-Jumua (Azghar)','Conta','Zarfa','Bashar','Sharwin','In Salah'];
 // positions and owners in 1471, 1515, 1541, 1578 for the places that were not on the map before
 const NEWC=`tafadna|-9.821|31.096|p|HAH|HAH|SAA|SAA
 tagtasa|-9.45|30.95||HAH|HAH|SAA|SAA

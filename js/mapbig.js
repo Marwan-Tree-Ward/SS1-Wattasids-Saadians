@@ -8,7 +8,7 @@ const IBP2=LAND2.filter(p=>p.some(q=>q[1]>38&&q[0]>-9.5&&q[0]<4.4)&&!p.some(q=>q
 // lakes: Chad was far larger then than now
 const LAKES=[{n:'Lake Chad',c:[14.35,13.45],p:[[13.2,13.3],[13.45,13.85],[13.9,14.25],[14.5,14.4],[15.05,14.05],[15.3,13.5],[15.1,13.0],[14.8,12.72],[14.4,12.62],[13.9,12.75],[13.5,12.95]]},{n:'Lake Débo',c:[-4.15,15.35],p:[[-4.32,15.2],[-4.26,15.46],[-4.05,15.52],[-3.95,15.3],[-4.1,15.16]]},{n:'Lake Faguibine',c:[-4.1,16.75],p:[[-4.6,16.6],[-4.1,16.86],[-3.68,16.88],[-3.72,16.7],[-4.2,16.62]]}];
 // the names of rivers as the game writes them. "Wad" is the Maghrebi word for a river
-const RNAME={'Oued Sebou':'Sibu','Oum Er Rbia':'Umm Rabi','Loukkos':'Lukkus','Wadi al-Abid':'Al-Abid','Tensift':'Tansift','Noun':'Noon','Ouergha':'Wargha','Inaouen':'Innawen','Chelif':'Shalif','Bou Regreg':'Bu Regreg','Sénégal':'Senegal','Tajo':'Tagus','Tejo':'Tagus','Mouhoun':'Black Volta','Nakanbé':'White Volta','Júcar':'Júcar'};
+const RNAME={'Oued Sebou':'Sibu','Oum Er Rbia':'Umm Rabi','Loukkos':'Lukkus','Wadi al-Abid':'Al-Abid','Tensift':'Tansift','Noun':'Noon','Ouergha':'Wargha','Inaouen':'Innawin','Chelif':'Shalif','Bou Regreg':'Bu Ragrag','Sénégal':'Senegal','Tajo':'Tagus','Tejo':'Tagus','Mouhoun':'Black Volta','Nakanbé':'White Volta','Júcar':'Júcar'};
 const rivN=n=>{n=n.normalize('NFC');return RNAME[n]||n};
 const XRIV=[{n:'Draa',p:[[-6.9,30.92],[-6.4,30.72],[-5.95,30.5],[-5.84,30.33],[-5.62,29.98],[-5.72,29.82],[-6.1,29.7],[-6.6,29.65],[-7.6,29.42],[-8.5,29.03],[-9.2,28.76],[-10.2,28.6],[-11.1,28.68]]},{n:'Za',p:[[-1.75,33.7],[-2.03,34.0],[-2.4,34.22],[-2.9,34.42],[-3.0,34.55],[-2.98,34.68]]},{n:'Guir',p:[[-3.1,32.35],[-3.35,31.9],[-2.95,31.3],[-2.73,31.0],[-2.29,30.45]]},{n:'Zousfana',p:[[-1.2,32.08],[-1.75,31.5],[-2.03,30.92],[-2.29,30.45]]},{n:'Sawra',p:[[-2.29,30.45],[-2.17,30.13],[-1.8,29.75],[-1.42,29.45],[-1.05,29.1],[-.7,28.6],[-.45,28.1]]}];
 const flat=(s,n)=>{const o=[];for(let i=0;i<s.length;i+=n)o.push(s.slice(i,i+n));return o};
@@ -104,16 +104,20 @@ class BigMap extends HexMap{
 // One scale from the strait to the Niger: a degree of latitude is equally long everywhere on a map, and a degree of longitude is drawn at its true width in the middle of it.
 // step = degrees of longitude per hex. mz = how much finer the hexes are than on the first large maps, so that marches, sight and borders keep their length in miles
 const LOWR=WORLD.rivers,CUTE=1.95,EASTH=[[CUTE,45],[CUTE+.25,36.2],[CUTE-.1,35.2],[CUTE+.1,33.5],[CUTE,20],[30,20],[30,45]],NOUNH=NOUN.concat([[60,29.12],[60,0],[-13.9,0],[-13.9,27.2],[-13.2,28.0],[-11.6,28.85],[-10.6,29.2]]),
- // 1591: the lands of the Regency of Algiers, from the lower Moulouya to the Mzab and the empty desert behind Tuat
+ // 1591: the lands of the Regency of Algiers, from the lower Moulouya to the empty desert behind Tuat, and Fezzan
  ALGH=[[-2.2,45],[-2.2,35.4],[-2.02,34.95],[-1.62,34.35],[-1.42,33.4],[-.72,32.75],[-.62,31.6],[.95,30.5],[1.35,29.2],[1.3,27.1],[2.6,25.2],[30,25.2],[30,45]];
+const ALGV=[[-12,45],[-12,36.8],[-7.38,36.8],[-7.38,45]];
 const BW={
- m:{box:[-11.6,3.75,36.75,28.55],step:.038,mid:33,mz:2.2,noib:1,noisl:1,rivers:LOWR},
+ // Andalusia is on the map from Huelva to Almería, for raids by sea. Portugal stays gray
+ m:{box:[-11.6,3.75,37.16,28.55],step:.038,mid:33,mz:2.2,noisl:1,and:1,hide:[ALGV],rivers:LOWR},
  i:{box:[-18.1,3.75,41.1,27.6],step:.055,mid:35,mz:2.2,rivers:LOWR},
- m4:{box:[-17.6,5.6,36.75,10.4],step:.056,mid:25,mz:3,noib:1,noisl:1,rivers:LOWR,sud:2,hide:[ALGH]},
+ m4:{box:[-17.6,15.9,37.16,10.1],step:.056,mid:25,mz:3,noisl:1,and:1,rivers:LOWR,sud:2,hide:[ALGH,ALGV]},
  s:{box:[-17.7,15.9,24.9,10.1],step:.067,mid:16,mz:2.3,sud:1,rivers:[]}};
 for(const k in BW)Object.assign(BW[k],{world:1,big:1});
 const SUDF=new Set(['SON','MAL','KAN','AGA','HAU','KAT','ZAZ','GOB','ZAM','KEB','MOS','YAT','JOL','FUT','MAS','WAG','TUR','WAL','BUL','KWA','FAD','GUR','BOR','YAU','DEN','TUA2']);
+// how far inland each hex of Andalusia lies. Landing parties stay within two hexes of the beach
+const andDeep=m=>{if(m._ad)return m._ad;const A=m._ad=new Int8Array(m.N);if(!m.d.and)return A;let L=[];for(let i=0;i<m.N;i++){if(!m.ter[i])continue;const la=m.lat(m.cy(i)),lo=m.lon(m.cx(i));if(la>35.97&&lo>-7.6&&lo<-1.5){A[i]=99;if(m.nb[i].some(n=>!m.ter[n]))L.push(i)}}let d=1;while(L.length){const N=[];for(const i of L)if(A[i]===99){A[i]=d;for(const n of m.nb[i])if(A[n]===99)N.push(n)}L=N;d=Math.min(90,d+1)}return A};
 const isSud=f=>SUDF.has(f),mapKind=(f,k)=>isSud(f)?'s':k===4?'m4':isIb(f)?'i':'m';
-const worldBig=(f,k,east)=>{const w=mapKind(f,k),d={...BW[w],kind:w};if(k<4&&w!=='s')d.hide=[NOUNH].concat(k<3&&!east?[EASTH]:[]);return d};
+const worldBig=(f,k,east)=>{const w=mapKind(f,k),d={...BW[w],kind:w};if(k<4&&w!=='s')d.hide=[NOUNH].concat(k<3&&!east?[EASTH]:[],w==='m'?[ALGV]:[]);return d};
 // can a realm be played from this start?
 const inStart5=(f,k)=>{if(isSud(f)&&k<4||f==='OTT'&&k<3||k===4&&isIb(f)||f==='THA'||f==='REB'||f==='PIR')return false;const w=mapKind(f,k),d=worldBig(f,k);return CONQ5.some(c=>!c.grp&&lv5(c,k)&&own5(c,k)===f&&onMap(c,w,k)&&!(d.hide||[]).some(h=>inPoly(h,c.lon,c.lat)))};
