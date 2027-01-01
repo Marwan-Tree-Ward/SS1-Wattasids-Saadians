@@ -81,7 +81,10 @@ class BigMap extends HexMap{
   for(const pass of[0,1])for(const c of this.chains){if(c.big)continue;const P=c.h;q.beginPath();let pr=null;for(const p of c.p){const x=this.px(p[0]),y=this.py(p[1]);if(!pr)q.moveTo(x,y);else q.quadraticCurveTo(pr[0],pr[1],(pr[0]+x)/2,(pr[1]+y)/2);pr=[x,y]}q.strokeStyle=pass?'#5f9db5':'rgba(40,60,50,.4)';q.lineWidth=(pass?4:7)*lw;q.stroke()}
   const line=(H,j1)=>{const P=H.map(h=>[this.cx(h)+((h*13)%9-4),this.cy(h)+((h*7)%9-4)]);q.beginPath();q.moveTo(P[0][0],P[0][1]);for(let j=1;j<P.length-1;j++)q.quadraticCurveTo(P[j][0],P[j][1],(P[j][0]+P[j+1][0])/2,(P[j][1]+P[j+1][1])/2);q.lineTo(P[P.length-1][0],P[P.length-1][1])};
   for(const[w,col]of[[21,'rgba(48,44,26,.8)'],[14,'#3f7f9e'],[7,'#5a9ab6']])for(const c of this.chains)if(c.big){line(c.h);q.strokeStyle=col;q.lineWidth=w*(sc<.25?1.4:1);q.stroke()}
-  if(sc>=.25){q.setLineDash([]);for(const[w,col]of[[9,'rgba(62,44,20,.45)'],[6.5,'#cfae72'],[3.6,'#dcc08a']])for(const r of this.rds){line(r);q.strokeStyle=col;q.lineWidth=w;q.stroke()}}
+  // roads are drawn at every distance: as a thin line from far off, as a track up close. In the sand they are darker, or nobody would see them
+  const far=sc<.25,rk=far?.15/sc:sc<.4?1.7:sc<.7?1.25:1;q.setLineDash([]);
+  for(const r of this.rds){if(r.sd==null){let n=0;for(const h of r)if(this.ter[h]===T.WASTE||this.ter[h]===T.DESERT||this.ter[h]===T.STEPPE)n++;r.sd=n*2>r.length?1:0}}
+  for(const[w,a,b]of far?[[9,'rgba(74,44,18,.78)','rgba(74,44,18,.78)']]:[[9,'rgba(62,44,20,.5)','rgba(84,48,18,.72)'],[6.2,'#cfae72','#c08a4e'],[3.2,'#dcc08a','#e6c38a']])for(const r of this.rds){line(r);q.strokeStyle=r.sd?b:a;q.lineWidth=w*rk;q.stroke()}
   q.restore();
   q.strokeStyle='rgba(255,255,255,.3)';q.lineWidth=7*lw;q.stroke(this.lp);q.strokeStyle='rgba(38,34,24,.8)';q.lineWidth=1.6*lw;q.stroke(this.lp);q.stroke(this.kp);
   if(this.hp||this.ip){q.strokeStyle='rgba(70,68,62,.75)';q.lineWidth=2.5*lw;if(this.ip)q.stroke(this.ip);if(this.hp){q.save();q.clip(this.lp);for(const h of this.hp)q.stroke(h);q.restore()}}

@@ -22,7 +22,7 @@ hail:['Hail of shot','+30% attack against infantry'],
 hedge:['Wall of points','takes 30% less from cavalry and strikes it 35% harder'],
 hills:['Hill-born','not slowed or weakened by hills, forest or mountains'],
 hitrun:['Hit and ride','keeps half of its remaining moves after an attack'],
-holy:['Holy war','+15% attack against another religion'],
+holy:['Jihad','+15% attack against another religion'],cross:['Crusade','+15% attack against another religion'],
 laager:['Barricade','units beside it take 15% less from cavalry'],
 learn:['Quick to learn','gains experience twice as fast'],
 lob:['Over the wall','walls protect its targets only half as well'],
@@ -56,7 +56,7 @@ F('ot',{id:'musta',pic:2,n:'Fortress guards',nat:'Mustahfız',y:'from 1471',who:
 F('ot',{id:'kalet',b:'art',pic:25,n:'Gunners of the fortress',nat:'Kale topçuları',y:'from 1490',who:'The Ottoman Empire and Algiers',from:'Fortresses',a:39,d:6,hp:82,mv:2,r:3,g:130,ar:8,tr:['wallguard','deploy'],y0:1490,y1:1650,fx:['OTT','OSM'],s:['heg'],h:'Local gunners who served the pieces on the walls, separate from the field gunners of Constantinople.'})}
 const UT={};
 for(const cu in UTREE)for(const u of UTREE[cu])u.par=u.up||null;
-for(const cu in UTREE)for(const u of UTREE[cu]){u.cu=cu;u.cat=u.b;u.T={};for(const t of u.tr)u.T[t]=1;u.up=Math.max(1,Math.round((u.g/25+(u.cat==='cav'?.5:0))*(u.T.frugal?.5:u.T.merc?1.5:1)));u.vis=({inf:3,cav:4,art:2,nav:4}[u.cat])+(u.ro==='scout'?2:0)+(u.T.guide||u.T.hills?1:0);UT[u.id]=u}
+for(const cu in UTREE)for(const u of UTREE[cu]){u.cu=cu;u.cat=u.b;u.T={};if(cu==='ib')u.tr=u.tr.map(t=>t==='holy'?'cross':t);for(const t of u.tr)u.T[t]=1;if(u.T.cross)u.T.holy=1;u.up=Math.max(1,Math.round((u.g/25+(u.cat==='cav'?.5:0))*(u.T.frugal?.5:u.T.merc?1.5:1)));u.vis=({inf:3,cav:4,art:2,nav:4}[u.cat])+(u.ro==='scout'?2:0)+(u.T.guide||u.T.hills?1:0);UT[u.id]=u}
 // Units known from a single source are raised only where that source places them. mob = once raised they marched with armies, so battles may field them elsewhere
 const NIB=[[-5.5,38.6,480],[-1.5,38.4,330],[-16.95,32.72,90]];
 const ONLY={spearm:[[-5.2,34.0,70]],mkh:[[-5.2,34.0,75],[-6.15,35.19,40],[-7.99,31.63,70]],harat:[[-6,30.3,430]],biyak:[[-7.99,31.63,70]],squad:[[-7.99,31.63,70],[-4.95,34.06,60]],bombm:[[-4.95,34.06,70],[-7.99,31.63,70]],maym:[[-7.99,31.63,70]],mortar:[[-7.99,31.63,70]],mule:[[-7.99,31.63,70]],esping:[[-6.2,30.3,290]],galley:[[-6.8,34.04,45],[-6.15,35.19,45],[3.05,36.77,90]],brig:[[-.64,35.7,95]],

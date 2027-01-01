@@ -60,6 +60,20 @@ umarq|Qaid Umar|ma|SAA|1578|1600|4,2,2,0,1|rally|Commander of the army of the So
 mawludq|Mawlud al-Shawi|ma|SAA|1578|1600|3,2,2,0,1|stone|Chief of the gatekeepers of Ahmad al-Mansur
 parwiz|Qaid Parwiz|ma|SAA|1578|1600|3,2,3,0,1|stone|Renegade, one of the highest officers of the court, who walked just behind the sultan’s parasol
 alim|Ali ibn Ahmad al-Mansur|ma|SAA|1584|1594|2,3,1,0,1|rally|Son of Ahmad al-Mansur, who was given Meknes in the division of 1584 and later Tadla
+masudw|Masud ibn al-Nasir|ma|WAT|1515|1545|3,4,1,0,1|van|Cousin of the sultan and viceroy of Meknes from 1524. He rode with Ahmad against Marrakesh, and was suspected of wanting more
+ahmadbh|Ahmad ibn Abu Hassun|ma|WAT|1522|1535|2,3,1,0,1|ambush|Son of Abu Hassun. In 1529 he looked for Portuguese help with part of the Khlut behind him
+mafote|Qaid Mafote|ma|WAT|1508|1527|2,4,0,0,1|ambush|Qaid of Asjen, near Ouezzane, murdered before 1528 on suspicion of plotting with the viceroy of Meknes. The name is as the Portuguese wrote it
+benguiga|Qaid Benguiga|ma|WAT|1526|1548|3,4,1,0,2|van|Qaid of Asjen after Mafote. He drove the Khlut hard, attacked Asilah and Tangier in 1534, sold the Portuguese wheat all the same, and became the sultan’s strongest support. The name is as the Portuguese wrote it
+caroax|Sheikh Caroax|ma|WAT|1525|1545|1,4,0,0,0|van|Sheikh of Arabs, probably of the Khlut, who rode with Benguiga against Asilah in 1534. The name is as the Portuguese wrote it
+shaqrun|Shaqrun of Larache|ma|WAT|1512|1530|2,3,1,1,1|rally|Qaid of Larache, whom the Portuguese called Xacorão. He held a captive for ransom in 1514 and treated him well
+buhawla|Bu Jumaa ibn Hawla|ma|WAT|1512|1530|2,4,0,0,1|ambush|Half-brother of the qaid of Ksar el-Kebir, sent out with a hundred horse in 1520. The Portuguese wrote Cide Bujima Benhaulá
+arroaz|Arroaz of the Farrobo|ma|WAT|1505|1526|1,5,0,0,0|ambush|Muqaddam of the horsemen of the Farrobo hills, the best raider of them all by Portuguese account. The name is as they wrote it
+benaravia|Sheikh Benaravia|ma|WAT|1508|1526|1,4,0,0,0|ambush|The first muqaddam of Ksar el-Kebir. The name is as the Portuguese wrote it
+zanaga|Zanaga of Ksar|ma|WAT|1508|1526|3,2,0,0,1|ambush|Muqaddam of Ksar el-Kebir, who set the ambush on foot that took two lookouts of Asilah in 1520. The Portuguese wrote Zanaca
+amelix|Muqaddam Amelix|ma|WAT,CHE|1512|1526|2,4,0,0,0|ambush|He lay in wait around Asilah and Tangier, took one rider after another, and was given a chestnut horse for it by the king. The name is as the Portuguese wrote it
+umarsalma|Umar ibn Salma|ma|CHE|1515|1545|2,3,1,0,1|stone|Brother of Mulay Ibrahim and qaid of Chefchaouen from 1531. The Portuguese wrote Omar Bençalema
+martinilj|Martin al-Ilj|ma|CHE|1505|1526|2,4,1,0,1|van|Renegade and uncle of Mulay Ibrahim, who led 200 horse against Tangier in 1520
+hurrax|Muqaddam Hurrax|ma|CHE,WAT|1508|1526|2,3,0,0,0|ambush|A muqaddam of the Farrobo who rode with Arroaz. The name is as the Portuguese wrote it
 qasriw|Muhammad al-Qasri|ma|WAT|1536|1549|2,3,2,1,1|stone|Son of Ahmad. He was made sultan in Fez while the Saadians held his father, from 1545 to 1547
 saghirw|Ahmad Saghir|ma|WAT|1538|1548|2,4,0,0,1|ambush|Brought Wattasid and Banu Rashid horsemen to Tlemcen in 1543 and laid an ambush for the Spanish among the olive trees
 abd4|Abu Abdallah IV|ma|ZAY|1468|1504|2,3,1,1,1|stone|Sultan of Tlemcen from 1468 to 1504
@@ -165,16 +179,21 @@ mestrema|Mestrema of Bornu|so|KAN|1460|1603|3,2,0,0,1|stone|Warden of the east. 
 digma|Digma of Bornu|so|KAN|1460|1603|2,2,0,0,1|gold|Head of the mai’s house and keeper of his letters. Known by his office
 arjinoma|Arjinoma of Bornu|so|KAN|1460|1603|2,4,0,0,1|guide|One of the great slave officers of the court, a commander on the desert side. Known by his office`.split('\n').forEach(l=>{const a=l.split('|');GEN[a[0]]={k:a[0],n:a[1],cu:a[2],f:a[3].split(','),y0:+a[4],y1:+a[5],st:a[6].split(',').map(Number),sk:a[7],note:a[8]}});
 // men already in the battles who can serve for longer than one day
-for(const[k,a,b]of[['musaq',1485,1505],['yaqubq',1485,1505],['zaranghi',1502,1520],['lutete',1506,1522],['ziyan',1505,1514],['jazemq',1504,1526],['aminl',1504,1526],['amagorq',1508,1515],['hamina',1583,1603],['fezcap',1465,1549],['fezcap2',1465,1549],['sequeira',1505,1513],['kinba',1592,1603]])if(GEN[k]){GEN[k].y0=a;GEN[k].y1=b}
+for(const[k,a,b]of[['musaq',1485,1505],['yaqubq',1485,1505],['zaranghi',1502,1520],['lutete',1506,1522],['ziyan',1505,1514],['jazemq',1504,1526],['aminl',1504,1526],['amagorq',1508,1515],['hamina',1583,1603],['fezcap',1465,1549],['fezcap2',1465,1549],['sequeira',1505,1513],['kinba',1592,1603],['attar',1505,1536]])if(GEN[k]){GEN[k].y0=a;GEN[k].y1=b}
 // ---- who stands where on the first day ----
 // realm, town, men in order. They take the companies around that town that suit them best. Governors take the garrison of their own town first
 const POST=[
 ['POR tangier rmelo1','POR asilah hmeneses','WAT fez shaykhw fezcap2 fezcap','CAS jerez cadiz','CAS malaga aguilar'],
-['POR tangier dmen','POR asilah borba coutinho','POR safi ataide barriga azambuja','SAA tidsi qaim kabir','WAT fez burtuqali fezcap2 fezcap','CAS oran comares'],
-['WAT fez ahmadw qasriw fezcap2 saghirw','SAA marrakesh araj zaydan1 nasirz','SAA taroudant shaykhs muminr azikih ghumarj','OTT algiers hasanagha bashir sardo qmuh turgut','ZAY tlemcen zayyan3 ibrahimz ghanim','CAS cadiz bmendoza doria'],
+['POR tangier dmen','POR asilah borba coutinho','POR safi ataide barriga azambuja','SAA tidsi qaim kabir','WAT ksar ahmadar arroaz zanaga benaravia','CHE chaouen rashid martinilj hurrax','WAT fez burtuqali fezcap2 fezcap attar mafote','CAS oran comares'],
+['WAT fez ahmadw benguiga fezcap2 saghirw masudw','SAA marrakesh araj zaydan1 nasirz','SAA taroudant shaykhs muminr azikih ghumarj','OTT algiers hasanagha bashir sardo qmuh turgut','ZAY tlemcen zayyan3 ibrahimz ghanim','CAS cadiz bmendoza doria'],
 ['SAB fez malik radwan dughali garman azzuz ghazi dawud','MUT marrakesh mutawakkil shaqra wadda jundi musailj maluk kansusi','OTT algiers ramazan arnaut murat dali'],
 ['SAA taghaza judar friru waradawi harusi ammarf ahyusuf haddad mturki maskar atiya alimus','SAA marrakesh mansur mahmudz mbey parwiz umarq mawludq','SAA fez mamun ghazi','SON gao ishaq mgao laha yenba jawando sand nuh katom benshi','MAL niani mahmud4 faransura mson1','KAN ngazargamu alooma kaigama yerima alighar bukal digma arjinoma']];
-function placeMen(k){const free=(f,c,r)=>armies(f).filter(u=>!u.g&&!isCamp(u)&&M.dist(u.i,c.i)<=r),sc=(g,u)=>G(g).st[CATI[UT[u.t].cat]]*10+UT[u.t].a*.3*(u.hp/100),put=(f,g,c,r)=>{if(!GEN[g]||isDead(g)||S.units.some(u=>u.g===g))return false;const y=S.year;if(GEN[g].y0>y||GEN[g].y1<y)return false;const L=free(f,c,r).sort((a,b)=>sc(g,b)-sc(g,a));if(!L.length)return false;L[0].g=g;return true};
+// a conquest saved before these men were in the game gets them when it is opened
+function menUp(){if(!S||S.mode!=='conquest')return;if(S.men){if(S.men<2){S.men=2;govFill()}return}const k=S.date;S.gov=S.gov||{};for(const[id,g,loy,am,to,note]of GOVS[k]){const c=S.cities.find(c=>c.id===id),q=S.gov[id];if(!c||!GEN[g]||c.own!==c.orig||q&&(q.g||q.f!==c.own)||isDead(g)||GEN[g].y0>S.year||GEN[g].y1<S.year||Object.values(S.gov).some(x=>x.g===g)||!GEN[g].f.includes(c.own))continue;S.gov[id]={g,loy:q?q.loy:loy,am,to:to||'',note:note||'',f:c.own}}
+ // earlier versions put Judar with any company at all, as often as not in Agadir. His place is with the army of the desert
+ if(k===4&&F('SAA')&&!isDead('judar')){const la=u=>M.lat(M.cy(u.i)),j=S.units.find(u=>u.g==='judar'),L=armies('SAA').filter(u=>!isNav(u)&&!isCamp(u)&&la(u)<27).sort((a,b)=>!!a.g-!!b.g||UT[b.t].a*b.hp-UT[a.t].a*a.hp);if(L.length&&(!j||la(j)>27)){if(j){delete j.g;if(L[0].g)j.g=L[0].g}L[0].g='judar'}}
+ for(const f in TRBX)if(S.facs[f]&&S.facs[f].alive!==0)trbInit(f);govFill();placeMen(k);news('The roll of commanders has been copied out again. Captains, governors and sheikhs who were missing from it have taken their places on the map.',1)}
+function placeMen(k){S.men=2;const free=(f,c,r)=>armies(f).filter(u=>!u.g&&!isCamp(u)&&M.dist(u.i,c.i)<=r),sc=(g,u)=>G(g).st[CATI[UT[u.t].cat]]*10+UT[u.t].a*.3*(u.hp/100),put=(f,g,c,r)=>{if(!GEN[g]||isDead(g)||S.units.some(u=>u.g===g))return false;const y=S.year;if(GEN[g].y0>y||GEN[g].y1<y)return false;const L=free(f,c,r).sort((a,b)=>sc(g,b)-sc(g,a));if(!L.length)return false;L[0].g=g;return true};
  for(const l of POST[k]){const a=l.split(' '),c=S.cities.find(c=>c.id===a[1]);if(!c||c.own!==a[0]||!F(a[0]))continue;for(const g of a.slice(2))put(a[0],g,c,5)}
  for(const id in S.gov){const g=S.gov[id],c=S.cities.find(c=>c.id===id);if(g.g&&c)put(c.own,g.g,c,2)||put(c.own,g.g,c,4)}
  for(const f of S.order)if(f!=='REB'&&f!=='PIR'&&cities(f).length)autoGen(f,Math.max(1,Math.round(armies(f).length*.55)-armies(f).filter(u=>u.g).length))}

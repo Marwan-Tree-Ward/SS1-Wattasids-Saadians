@@ -3,7 +3,7 @@
 const FAC={
 WAT:{n:'Wattasid Sultanate',n2:'Wattasid Sultanate of Fez',s:'Wattasids',s2:'Fez',c:'#1f8a5b',cult:'ma',r:'M',cap:'fez',d:'Viziers turned sultans, heirs to the Marinid north. They hold the plains between the Rif and the Umm Rabi, and must face Iberian fleets with a brittle treasury.'},
 IDR:{n:'Idrisid Sharifs of Fez',s:'Idrisids',c:'#7cc36a',cult:'ma',r:'M',cap:'fez',d:'In 1465 the people of Fez killed the last Marinid and raised the sharif Muhammad al-Juti. Holy descent, a great city, and almost no army.'},
-SAA:{n:'Saadian Sharifs',s:'Saadians',n3:['Saadian Emirate of the Sous','Saadian Emirate of Marrakesh','Saadian Sultanate of Morocco'],s3:['Sous','Marrakesh','Morocco'],c:'#c8372d',cult:'ma',r:'M',cap:'marrakesh',d:'Sharifs from the Draa valley, lifted by the Jazuli brotherhoods to lead the holy war on the coast, and in time to rule from Marrakesh to the Niger.'},
+SAA:{n:'Saadian Sharifs',s:'Saadians',n3:['Saadian Emirate of the Sous','Saadian Emirate of Marrakesh','Saadian Sultanate of Morocco'],s3:['Sous','Marrakesh','Morocco'],c:'#c8372d',cult:'ma',r:'M',cap:'marrakesh',d:'Sharifs from the Draa valley, lifted by the Jazuli brotherhoods to lead the jihad on the coast, and in time to rule from Marrakesh to the Niger.'},
 SAB:{n:'Host of Abd al-Malik',s:'Abd al-Malik',c:'#d9822b',cult:'ma',r:'M',cap:'fez',d:'The exiled Saadian prince and the army he trained in the Ottoman manner.'},
 PRE:{n:'Partisans of Al-Nasir',s:'Al-Nasir',c:'#8b5a9e',cult:'ma',r:'M',cap:'taza',d:'A Saadian pretender landed from Spain.'},
 MUT:{n:'Partisans of Al-Mutawakkil',s:'Al-Mutawakkil',c:'#6f3f8c',cult:'ma',r:'M',cap:'ksar',d:'The deposed sultan and the few who followed him.'},

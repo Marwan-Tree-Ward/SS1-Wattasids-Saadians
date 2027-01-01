@@ -544,6 +544,7 @@ yendidabari:'P4 Court of the Ya Na',gambaga:'S4 Market',buipe:'M4 Mosque;S4 Kola
 hulluf:'K4 Great earth wall;P4 Palace of the Mra',wulki:'K4 Walls',maltam:'K4 Walls',mdaga:'K4 Walls',rann:'K4 Walls',saoc:'K4 Walls',kabe:'K4 Walls',
 gambaru:'P4 Brick palace of the mai',beri:'S4 Market of the Kanem road',ghatigha:'K4 Fort where the army gathers',siki:'P4 Place of the border oath',gharnikiyala:'K4 Town wall',aghafi:'K4 Bulala stockade',agho:'K4 Bulala stockade',ikerima:'P4 Residence of the Bulala king',leba:'A4 Watered gardens',delli:'A4 Date groves',binawa:'K4 Town wall',keyla:'D4 School of the griots',balama:'K4 Town wall',narena:'P4 Seat of the Keita',
 mane:'P4 Court of the Naba',rissiam:'P4 Court of the Naba of Ratenga',bimbilla:'P4 Court of the Naa',yagbum:'K4 Stockaded camp',daboya:'A4 Salt springs',ganjal:'P4 Palace of the king of Brocalo',culaoula:'S4 Salt stores',malor:'D4 School of the bexerins',jagrancura:'S4 Gold market',rufisque:'S4 Trade with the ships',guindim:'S4 Landing of the king of Sine',combo:'P4 Court of the Combo-mansa',biguba:'S4 Traders’ quarter',degola:'S4 Kola market',bida:'P4 Court of the chief of Bida',jugo:'S4 Cotton market',amsaka:'K4 Ditch and wall',maska:'K4 Town walls',gwangwan:'K4 Walls among the rocks',tariwa:'K4 Walls among the rocks'};
+// a pair of figures is a place on the way without a town: wells, the salt of Ijil and Taodeni, the Ahaggar, Ghat, the road to Murzuk and Cairo, the kola road to Begho
 // trade roads beyond the Atlas and in Iberia: the only ways through the empty desert that an ordinary army can hope to survive
 const ROADS2=(()=>{const C={};for(const l of TOWN5.split('\n')){const a=l.split('|');C[a[0]]=[+a[2],+a[3]]}for(const c of CITIES)C[c.id]=C[c.id]||[c.lon,c.lat];for(const l of NEWC.split('\n')){const a=l.split('|');C[a[0]]=[+a[1],+a[2]]}
  return `sijilmasa taghaza arawan timbuktu
@@ -736,12 +737,36 @@ sevilla llerena zafra merida caceres plasencia salamanca
 caceres alcantara castelobranco covilha guarda
 andujar baeza ubeda alcaraz chinchilla
 lisbon santarem tomar coimbra aveiro
+taghaza -6,21.3 -6.9,19.2 walata
+taghaza -3.98,22.67 arawan
+arawan -5,18.35 walata
+wadan -12.4,22.75 -11.2,26.4 tagawust
+chinguetti -12.9,18.4 jurbel
+timbuktu tadmakka
+bamba tadmakka
+tuat 1,26.6 2.5,24.9 4.9,23.1 5.6,20.6 ingal
+4.9,23.1 tadmakka
+assode 9.2,21.6 10.15,24.9 12.9,28
+10.15,24.9 13.9,25.9
+ingal katsina
+agadez machina nguru
+segedin 12.95,22.9 13.9,25.9
+bardai 21,23
+mao 18.6,15.5
+jenne -4.3,11.18 -2.49,7.9
+-4.3,11.18 dafolo
+-4.3,11.18 gursi
+yagbum -2.49,7.9
+yendidabari nikki
+simiri gao
+simiri birninkebbi
+logone masenya
 lisbon torresvedras obidos leiria coimbra
 santarem abrantes portalegre elvas
 lisbon setubal alcacersal santiagocacem lagos
 evora beja mertola tavira
 beja serpa moura olivenca
-lagos silves loule faro`.split('\n').map(l=>l.split(' ').map(k=>C[k]).filter(Boolean)).filter(l=>l.length>1)})();
+lagos silves loule faro`.split('\n').map(l=>l.split(' ').map(k=>C[k]||(k.includes(',')?k.split(',').map(Number):0)).filter(Boolean)).filter(l=>l.length>1)})();
 // everything together: the designer's Moroccan table first, then these
 const CONQ5=(()=>{const L=TOWN5.split('\n').map(l=>{const a=l.split('|'),o=a[7].split(',');return{id:a[0],n:a[1],lon:+a[2],lat:+a[3],port:a[4].includes('p'),des:a[4].includes('d'),open:a[4].includes('o'),rough:a[4].includes('~'),r:a[5],lv5:[...a[6]].map(Number),own5:o.length>1?o:[o[0],o[0],o[0],o[0],o[0]],prov:null}}),have=new Set(L.map(c=>c.id));
  return CONQ.filter(c=>!have.has(c.id)&&!GONE5.has(c.id)).map(c=>({...c,n:REN5[c.id]||c.n})).concat(L)})();
