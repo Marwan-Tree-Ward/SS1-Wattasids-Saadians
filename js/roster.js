@@ -93,7 +93,7 @@ const inYear=(u,y)=>u.y0<=y&&u.y1>=y;
 function nearHome(u,i){const l=u.loc;if(!l)return true;const la=M.lat(M.cy(i)),lo=M.lon(M.cx(i));if(l==='africa')return la<35.97&&lo>-12;if(l==='sudan')return la<21.5;const nr=l=>Math.hypot((lo-l[0])*111*Math.cos(la*Math.PI/180),(la-l[1])*111)<=l[2];if(l==='port'){const c=CAT[i];return NIB.some(nr)||!!(c&&(c.port||rootOf(c).port))}if(Array.isArray(l[0]))return l.some(nr);return Math.hypot((lo-l[0])*111*Math.cos(la*Math.PI/180),(la-l[1])*111)<=l[2]}
 const serving=(f,t)=>S.units.some(u=>u.f===f&&parts(u).some(p=>p.t===t));
 // choose the unit that fills a role for a realm at a place and date
-function cast(role,f,i,as){if(UT[role])return role;const g=as||f,y=yearNow(),B=S.mode==='battle';let r=role;const seen={};
+function cast(role,f,i,as){if(UT[role])return role;if(ROLE[role]==='nav'&&i>=0&&S.mode==='conquest'&&S.date===4&&M.ter[i]&&(navR(i)||CAT[i]&&CAT[i].rp)){const L=Object.values(UT).filter(u=>RCRAFT.has(u.id)&&fits(u,as||f));const w=L.find(u=>u.ro===(role==='boat'?'boat':'xebec'))||L[0];return w?w.id:role==='boat'?'ccarry':'cwar'}const g=as||f,y=yearNow(),B=S.mode==='battle';let r=role;const seen={};
  while(r&&!seen[r]){seen[r]=1;const all=Object.values(UT).filter(u=>u.ro===r&&fits(u,g)&&!(u.T.sole&&serving(f,u.id))&&!u.T.faithwar&&(nearHome(u,i)||B&&(u.mob||Array.isArray(u.loc)&&u.loc[3])||as&&!u.loc));
   let L=all.filter(u=>inYear(u,y));if(!L.length)L=all.filter(u=>Math.min(Math.abs(u.y0-y),Math.abs(u.y1-y))<=16);
   if(r==='ljin'&&L.length){const m=Object.values(UT).filter(u=>u.ro==='mgun'&&!u.T.sole&&u.g<200&&fits(u,g)&&inYear(u,y));if(m.length)L=[...L,...(L.length<3?L:[]),...m]}

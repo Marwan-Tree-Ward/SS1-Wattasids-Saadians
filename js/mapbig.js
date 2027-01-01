@@ -100,7 +100,7 @@ class BigMap extends HexMap{
   return F}
 }
 // ---- which map belongs to whom, and when ----
-// 1472, 1510 and 1541 end in the east with the kingdom of Tlemcen. Algiers comes in once the Turks stand behind the Wattasids.
+// 1472 and 1510 end in the east with the kingdom of Tlemcen. In 1541 the whole Regency of Algiers is on the map from the start.
 // One scale from the strait to the Niger: a degree of latitude is equally long everywhere on a map, and a degree of longitude is drawn at its true width in the middle of it.
 // step = degrees of longitude per hex. mz = how much finer the hexes are than on the first large maps, so that marches, sight and borders keep their length in miles
 const LOWR=WORLD.rivers,CUTE=1.95,EASTH=[[CUTE,45],[CUTE+.25,36.2],[CUTE-.1,35.2],[CUTE+.1,33.5],[CUTE,20],[30,20],[30,45]],NOUNH=NOUN.concat([[60,29.12],[60,0],[-13.9,0],[-13.9,27.2],[-13.2,28.0],[-11.6,28.85],[-10.6,29.2]]),
@@ -118,6 +118,6 @@ const SUDF=new Set(['SON','MAL','KAN','AGA','HAU','KAT','ZAZ','GOB','ZAM','KEB',
 // how far inland each hex of Andalusia lies. Landing parties stay within two hexes of the beach
 const andDeep=m=>{if(m._ad)return m._ad;const A=m._ad=new Int8Array(m.N);if(!m.d.and)return A;let L=[];for(let i=0;i<m.N;i++){if(!m.ter[i])continue;const la=m.lat(m.cy(i)),lo=m.lon(m.cx(i));if(la>35.97&&lo>-7.6&&lo<-1.5){A[i]=99;if(m.nb[i].some(n=>!m.ter[n]))L.push(i)}}let d=1;while(L.length){const N=[];for(const i of L)if(A[i]===99){A[i]=d;for(const n of m.nb[i])if(A[n]===99)N.push(n)}L=N;d=Math.min(90,d+1)}return A};
 const isSud=f=>SUDF.has(f),mapKind=(f,k)=>isSud(f)?'s':k===4?'m4':isIb(f)?'i':'m';
-const worldBig=(f,k,east)=>{const w=mapKind(f,k),d={...BW[w],kind:w};if(k<4&&w!=='s')d.hide=[NOUNH].concat(k<3&&!east?[EASTH]:[],w==='m'?[ALGV]:[]);return d};
+const worldBig=(f,k,east)=>{const w=mapKind(f,k);if(east===undefined)east=k===2&&w!=='s'?1:0;const d={...BW[w],kind:w};if(k<4&&w!=='s')d.hide=[NOUNH].concat(k<3&&!east?[EASTH]:[],w==='m'?[ALGV]:[]);return d};
 // can a realm be played from this start?
-const inStart5=(f,k)=>{if(isSud(f)&&k<4||f==='OTT'&&k<3||k===4&&isIb(f)||f==='THA'||f==='REB'||f==='PIR')return false;const w=mapKind(f,k),d=worldBig(f,k);return CONQ5.some(c=>!c.grp&&lv5(c,k)&&own5(c,k)===f&&onMap(c,w,k)&&!(d.hide||[]).some(h=>inPoly(h,c.lon,c.lat)))};
+const inStart5=(f,k)=>{if(isSud(f)&&k<4||f==='OTT'&&k<2||k===4&&isIb(f)||f==='THA'||f==='REB'||f==='PIR')return false;const w=mapKind(f,k),d=worldBig(f,k);return CONQ5.some(c=>!c.grp&&lv5(c,k)&&own5(c,k)===f&&onMap(c,w,k)&&!(d.hide||[]).some(h=>inPoly(h,c.lon,c.lat)))};

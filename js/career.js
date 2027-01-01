@@ -1,7 +1,7 @@
 // ---------- Commanders over the years ----------
 // The figures in the table are a man at his best. He starts below them, grows into them with service, and may lose some of it again.
 // k: [year he first served, year he is at his best, year he declines or 0, why he declines]
-const CAREER={shaykhs:[1510,1536,0],araj:[1510,1524,1544,'Beaten and held by his own brother'],mansur:[1571,1577,0],jmeneses:[1485,1493,0],hassun:[1520,1526,0],cordoba:[1482,1495,0],navarro:[1500,1508,0],bazan:[1535,1565,0],
+const CAREER={musaq:[1485,1493,0],yaqubq:[1485,1493,0],zaranghi:[1502,1508,0],lutete:[1506,1512,0],jazemq:[1504,1512,0],aminl:[1504,1512,0],shaykhs:[1510,1536,0],araj:[1510,1524,1544,'Beaten and held by his own brother'],mansur:[1571,1577,0],jmeneses:[1485,1493,0],hassun:[1520,1526,0],cordoba:[1482,1495,0],navarro:[1500,1508,0],bazan:[1535,1565,0],
 afonso:[1452,1458,1477,'The defeat in Castile broke him'],suleiman:[1520,1526,1560,'Old and often ill'],burtuqali:[1495,1504,0],qaim:[1505,1505,0],askia:[1484,1493,1525,'Going blind'],rashid:[1469,1480,1508,'An old man'],malik:[1571,1574,1578,'Mortally ill, carried in a litter'],
 ulujali:[1540,1565,0],judar:[1580,1589,0],shaykhw:[1459,1471,0],mamun:[1579,1588,1596,'Wine'],zaghal:[1465,1475,1488,'Beaten by the Castilians and by his nephew'],zidan:[1588,1600,0],loureiro:[1510,1525,0],mandari:[1475,1485,0],cadiz:[1460,1468,0],hurra:[1512,1520,0],talha:[1465,1471,0]};
 const careerOf=k=>{const g=GEN[k];if(CAREER[k])return CAREER[k];if(!g||/unnamed|not recorded|unknown/i.test(g.note||''))return null;const n=g.y1-g.y0;return n<12||n>70?null:[g.y0,g.y0+9,0]};

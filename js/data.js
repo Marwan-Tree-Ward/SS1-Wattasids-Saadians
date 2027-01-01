@@ -282,11 +282,28 @@ rmelo|Rodrigo de Melo|ib|POR|1500|1515|3,3,1,1,2|stone|Count of Tentúgal
 zaranghi|Qaid Zaranghi|ma|WAT|1509|1512|4,4,2,0,3|moon|The captain whom the king of Fez sent to take Tafza
 tafzaq|Elder of Tafza|ma|TFZ|1460|1509|3,1,1,0,1|stone|Head of the party that ruled Tafza. Unnamed in the sources
 jabir|Sheikh of the Banu Jabir|ma|TFZ|1509|1540|1,4,0,0,0|van|Leader of the Arabs who came to help Tafza. Unnamed in the sources
-barriga|Lopo Barriga|ib|POR|1508|1520|3,5,1,0,2|ambush|Adail of Safi, the officer who led its raids, feared all over the south
+barriga|Lopo Barriga|ib|POR|1508|1524|3,5,1,0,2|ambush|Adail of Safi, the officer who led its raids, feared all over the south
 sequeira|João Lopes de Sequeira|ib|POR|1505|1513|3,2,3,3,1|gold|Built the castle of Santa Cruz at Agadir at his own cost and later sold it to the crown
 lutete|Qaid Lutete|ma|WAT|1514|1514|2,4,1,0,1|van|One of the two qaids beaten on Good Friday of 1514. Lutete is only what the Portuguese wrote. We found no source that gives his name in Arabic
 mafonso|Martim Afonso de Melo|ib|POR|1513|1520|3,4,2,1,1|van|Captain of the new castle at Mazagan
 psousa|Pedro de Sousa|ib|POR|1514|1520|3,4,2,1,1|van|Captain of Azammur after João de Meneses
+ziyan|Sidi Ziyan|ma|WAT|1514|1514|2,5,0,0,0|van|Sheikh of the Banu Abi Zikr and kinsman of the qaid of Ksar el-Kebir. He fled to the Farrobo hills rather than give Mulay al-Nasir two famous colts
+ahmadar|Ahmad al-Arusi|ma|WAT|1510|1520|3,4,1,0,1|van|The young qaid of Ksar el-Kebir. The Portuguese called him Hamete Laroz
+jazemq|Qaid of Jazem|ma|WAT|1510|1520|2,4,0,0,1|van|The Portuguese called him Alharte
+aminl|Al-Amin of Larache|ma|WAT|1510|1520|2,3,1,0,1|guide|Qaid of Larache
+bcout|Bernardo Coutinho|ib|POR|1510|1520|2,5,1,0,1|van|Brother of João Coutinho, always the first into a fight
+gvaz|Gonçalo Vaz|ib|POR|1508|1516|2,4,1,0,1|ambush|Guide of raids from Asilah. He was caught at sea and killed in Tetouan in 1516
+galego|Fernão Galego|ib|POR|1508|1520|2,4,1,0,1|guide|Adail of Asilah, who rode at the head of the column
+pmenalm|Pêro de Meneses|ib|POR|1508|1520|2,5,0,0,1|guide|A guide who knew every ford on the road to Ksar el-Kebir. The people there called him Benarroz
+dmen|Duarte de Meneses|ib|POR|1508|1521|3,5,2,1,2|ghazi|Captain of Tangier and later governor of India
+burjs|Sheikh of Al-Burj|ma|HIN|1514|1514|3,3,0,0,1|ambush|Unnamed in the sources
+afmira|Afonso de Mira|ib|POR|1514|1514|2,3,1,0,1|van|Son of the Count of Mira
+kabir|Abd al-Kabir|ma|SAA|1510|1517|2,4,0,0,1|van|Eldest son of Abu Abdallah al-Qaim. He was later killed fighting the Portuguese
+pbarr|Pedro Barriga|ib|POR|1514|1520|2,4,0,0,1|van|Nephew of Lopo Barriga
+jmend|Jorge Mendes|ib|POR|1514|1520|2,4,1,0,1|van|Led one of Lopo Barriga’s squadrons
+bujuma|Sidi Bu Jumaa|ma|DUK|1512|1520|2,4,0,0,1|ambush|Sheikh who rode for Portugal. The Portuguese called him Cide Bugima
+amagorq|Qaid of Amagor|ma|SAA|1515|1515|4,2,1,0,1|stone|Uncle of Ahmad al-Araj, taken with his castle. His name is not recorded
+cerveira|Álvaro Mendes Cerveira|ib|POR|1510|1520|3,4,2,0,2|van|Brought 200 horse and 50 marksmen from Safi
 rahhu|Rahhu ibn Shamut|ma|DUK|1510|1530|4,5,0,0,1|ambush|Warrior of the Awlad Amran, whom the Portuguese called Raho Benxamut. He killed Nuno de Ataíde with a javelin and took back his wife. How his name was written in Arabic is a guess
 afonsoat|Afonso de Ataíde|ib|POR|1514|1516|2,3,1,0,1|van|Son-in-law of Nuno de Ataíde, killed beside him in May 1516
 abdas|Sheikh of the Abda|ma|DUK|1510|1520|2,4,0,0,1|van|Led 600 riders beside the Portuguese in 1515. Unnamed in the sources

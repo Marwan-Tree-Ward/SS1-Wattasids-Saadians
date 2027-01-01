@@ -4,6 +4,21 @@
 // conditions, joined with &: own:town,town  any:n:town,town  auth:n  pie:n  gold:n  net:n (gold a month)  vas:n  ally:n  rel:XXX:n  tech:n  gone:XXX  calm:XXX  free  count:n (towns)  size:l:n (n towns of level l)  bld:letters:n (n such buildings)  ships:n  army:n  won:key  gov:n (no governor below n)  lv:town:l  lord:XXX (they are our vassal)  still:n (no town above n unrest)
 const MSP={P:'Political',T:'Territorial',E:'Economic'};
 const MTREE={
+OTT:`P|The sultan’s deputies|Constantinople is three weeks away with a good wind.|auth:75|unit:elite:1
+P|A prince for Tlemcen|There is always one in exile, and he is always reasonable.|lord:ZAY|a+8 gl+20
+P|The brotherhood’s prayers|The Qadiri lodges of the west do not love the sharifs.|pie:60|g+80 p+5
+P|Friends beyond the Moulouya|Someone in Fez would rather have Turks than sharifs.|vas:2|a+8 gl+30
+P|The arm of the Porte|Three thrones, and one prayer on Friday.|vas:3|gl+50 a+10
+T|The road to Tlemcen|First the harbors on the way.|own:mostaganem,tenes|unit:fgun:1
+T|Marsa al-Kabir|The best harbor of the coast, and it flies the wrong flag.|own:mersalkabir|gl+30 g+150
+T|Oran|The Spaniards have been inside since 1509.|own:oran|gl+50 p+15
+T|The rock and the harbor of Badis|From here the galleys can see Málaga.|own:badis|gl+30 unit:xebec:2
+T|Fez|Salih Reis did it in 1554, for a few months.|own:fez|gl+70 a+10
+E|Shares of the sea|The captains’ guild counts first, the treasury second.|ships:5|g+150
+E|The captives’ rooms|Friars come from Spain with purses.|gold:900|g+100 l+10
+E|The pay of the janissaries|It comes every two months, or they come.|net:60|a+8
+E|Yards and ropewalks|Oak from the Kabyle hills.|bld:H:4|unit:xebec:2
+E|Algiers the well-guarded|White, steep, and full of other people’s goods.|lv:algiers:5|gl+30 m+10:120`,
 WAT0:`P|The lords of the north|Talha al-Arusi and the qaids of the plain obey when it suits them.|gov:55|a+8
 P|A friend on the mountain|Chefchaouen can be a shield or a second court.|lord:CHE|p+8 g+60
 P|The scholars of the Qarawiyin|They raised a sharif against the last dynasty.|pie:50|l+40 u-6
@@ -49,10 +64,10 @@ E|Better guns|The Saadians have renegades. So can you.|tech:5|ar+80 unit:fgun:1:
 E|The road through Taza|Hold the east open.|own:taza,guercif,tawrirt|m+5:60
 E|Great towns|A sultan is known by his cities.|size:4:5|g+300
 E|The richest king in Barbary|Whatever the poets of the Sous say.|net:280|m+10:200 gl+25`,
-SAA1:`P|Fifty chiefs|They swore on the Quran. Keep them.|auth:65|unit:ljin:1
+SAA1:`P|Fifty chiefs|They swore on the Quran. Keep them.|trb:5|unit:ljin:1
 P|A father’s blessing|The Jazuli brotherhoods open every door in the south.|pie:75|unit:spear:2
 P|The guest in Fez|Your sons ride with the sultan’s army.|rel:WAT:35|g+80 l+20
-P|Nobody’s vassal|A drum and a banner are not a leash.|free&count:12|a+10 gl+15
+P|Nobody’s vassal|A drum and a banner are not a leash.|free&count:18|a+10 gl+15
 P|The house of the sharifs|Three peoples follow your sons.|vas:3|a+10 p+10 gl+30
 T|Taroudant|The Sous has a capital, and it has been empty of princes for a century.|own:taroudant|a+8 m+6:60
 T|The castle at Agadir|Built by a merchant with his own money.|own:agadir|p+18 gl+25 unit:fgun:1:agadir
@@ -234,9 +249,9 @@ E|New crafts|Three things we did not know before.|tech:3|l+30 ar+20
 E|Markets|Somewhere to sell what we make.|bld:STX:${Math.max(3,Math.ceil(sz/3))}|m+6:80
 E|A name for wealth|Merchants come without being asked.|gold:${g0*4}|gl+30`}
 const isC2=f=>FAC[f].r==='C';
-const MC={own:(f,a)=>own(f,...a[1].split(',').filter(id=>S.cities.some(c=>c.id===id))),any:(f,a)=>a[2].split(',').filter(id=>own(f,id)).length>=+a[1],auth:(f,a)=>F(f).auth>=+a[1],pie:(f,a)=>F(f).baraka>=+a[1],gold:(f,a)=>F(f).gold>=+a[1],net:(f,a)=>income(f).net>=+a[1],vas:(f,a)=>vassals(f).length>=+a[1],ally:(f,a)=>Object.keys(S.facs).filter(g=>S.dip[key2(f,g)]==='ally').length+vassals(f).length>=+a[1],rel:(f,a)=>!F(a[1])||!alive(a[1])||(+a[2]<0?RELAT(f,a[1])<=+a[2]:RELAT(f,a[1])>=+a[2]||S.ov[a[1]]===f),tech:(f,a)=>Object.keys(F(f).tech).length>=+a[1],gone:(f,a)=>!F(a[1])||!alive(a[1])||S.ov[a[1]]===f,calm:(f,a)=>!F(a[1])||!alive(a[1])||!atWar(f,a[1]),free:f=>!S.ov[f],count:(f,a)=>cities(f).length>=+a[1],size:(f,a)=>cities(f).filter(c=>c.lv>=+a[1]).length>=+a[2],bld:(f,a)=>cities(f).reduce((s,c)=>s+(c.bl||[]).filter(b=>a[1].includes(b.k)).length,0)>=+a[2],ships:(f,a)=>armies(f).filter(isNav).reduce((s,u)=>s+parts(u).length,0)>=+a[1],army:(f,a)=>armies(f).reduce((s,u)=>s+parts(u).length,0)>=+a[1],won:(f,a)=>!!F(f).won[a[1]],gov:(f,a)=>Object.values(S.gov||{}).filter(g=>g.f===f).every(g=>g.loy>=+a[1]),lv:(f,a)=>{const c=S.cities.find(c=>c.id===a[1]);return!!c&&c.own===f&&c.lv>=+a[2]},lord:(f,a)=>!F(a[1])||!alive(a[1])||S.ov[a[1]]===f,still:(f,a)=>cities(f).every(c=>c.un<=+a[1])};
+const MC={trb:(f,a)=>trbA(f)?trbF(f).filter(t=>trbL(t)>=60).length>=+a[1]:F(f).auth>=65,own:(f,a)=>own(f,...a[1].split(',').filter(id=>S.cities.some(c=>c.id===id))),any:(f,a)=>a[2].split(',').filter(id=>own(f,id)).length>=+a[1],auth:(f,a)=>F(f).auth>=+a[1],pie:(f,a)=>F(f).baraka>=+a[1],gold:(f,a)=>F(f).gold>=+a[1],net:(f,a)=>income(f).net>=+a[1],vas:(f,a)=>vassals(f).length>=+a[1],ally:(f,a)=>Object.keys(S.facs).filter(g=>S.dip[key2(f,g)]==='ally').length+vassals(f).length>=+a[1],rel:(f,a)=>!F(a[1])||!alive(a[1])||(+a[2]<0?RELAT(f,a[1])<=+a[2]:RELAT(f,a[1])>=+a[2]||S.ov[a[1]]===f),tech:(f,a)=>Object.keys(F(f).tech).length>=+a[1],gone:(f,a)=>!F(a[1])||!alive(a[1])||S.ov[a[1]]===f,calm:(f,a)=>!F(a[1])||!alive(a[1])||!atWar(f,a[1]),free:f=>!S.ov[f],count:(f,a)=>cities(f).length>=+a[1],size:(f,a)=>cities(f).filter(c=>c.lv>=+a[1]).length>=+a[2],bld:(f,a)=>cities(f).reduce((s,c)=>s+(c.bl||[]).filter(b=>a[1].includes(b.k)).length,0)>=+a[2],ships:(f,a)=>armies(f).filter(isNav).reduce((s,u)=>s+parts(u).length,0)>=+a[1],army:(f,a)=>armies(f).reduce((s,u)=>s+parts(u).length,0)>=+a[1],won:(f,a)=>!!F(f).won[a[1]],gov:(f,a)=>Object.values(S.gov||{}).filter(g=>g.f===f).every(g=>g.loy>=+a[1]),lv:(f,a)=>{const c=S.cities.find(c=>c.id===a[1]);return!!c&&c.own===f&&c.lv>=+a[2]},lord:(f,a)=>!F(a[1])||!alive(a[1])||S.ov[a[1]]===f,still:(f,a)=>cities(f).every(c=>c.un<=+a[1])};
 const cN=id=>tn5(id);
-const MT={own:a=>`Hold ${a[1].split(',').map(cN).join(', ')}`,any:a=>`Hold ${a[1]} of ${a[2].split(',').map(cN).join(', ')}`,auth:a=>`Authority of ${a[1]}`,pie:a=>`Piety of ${a[1]}`,gold:a=>`${a[1]} gold in the treasury`,net:a=>`${a[1]} gold a month, after costs`,vas:a=>`${a[1]} vassal${a[1]>1?'s':''}`,ally:()=>'An ally or a vassal',rel:a=>`Relations with ${fname(a[1],1)} ${+a[2]<0?'at '+sgn(+a[2])+' or worse':'at '+a[2]+' or better'}`,tech:a=>`Know ${a[1]} subjects`,gone:a=>`${fname(a[1],1)} gone, or your vassal`,calm:a=>`No war with ${fname(a[1],1)}`,free:()=>'No overlord',count:a=>`Rule ${a[1]} towns`,size:a=>`${a[2]} towns of level ${['','I','II','III','IV','V','VI'][a[1]]}`,bld:a=>`${a[2]} ${{H:'harbor works',A:'mills, gardens or canals',DL:'schools and libraries',STX:'markets, craft quarters and mints',STXL:'markets, crafts and libraries',AH:'mills and harbor works'}[a[1]]||'buildings'}`,ships:a=>`${a[1]} ships`,army:a=>`${a[1]} companies`,won:a=>`Finish ${WON[a[1]].n}`,gov:a=>`No governor below ${a[1]} loyalty`,lv:a=>`${cN(a[1])} at level ${['','I','II','III','IV','V','VI'][a[2]]}`,lord:a=>`${fname(a[1],1)} as your vassal`,still:a=>`No town above ${a[1]} unrest`};
+const MT={trb:a=>`${a[1]} tribes of the Sous at 60 loyalty or more`,own:a=>`Hold ${a[1].split(',').map(cN).join(', ')}`,any:a=>`Hold ${a[1]} of ${a[2].split(',').map(cN).join(', ')}`,auth:a=>`Authority of ${a[1]}`,pie:a=>`Piety of ${a[1]}`,gold:a=>`${a[1]} gold in the treasury`,net:a=>`${a[1]} gold a month, after costs`,vas:a=>`${a[1]} vassal${a[1]>1?'s':''}`,ally:()=>'An ally or a vassal',rel:a=>`Relations with ${fname(a[1],1)} ${+a[2]<0?'at '+sgn(+a[2])+' or worse':'at '+a[2]+' or better'}`,tech:a=>`Know ${a[1]} subjects`,gone:a=>`${fname(a[1],1)} gone, or your vassal`,calm:a=>`No war with ${fname(a[1],1)}`,free:()=>'No overlord',count:a=>`Rule ${a[1]} towns`,size:a=>`${a[2]} towns of level ${['','I','II','III','IV','V','VI'][a[1]]}`,bld:a=>`${a[2]} ${{H:'harbor works',A:'mills, gardens or canals',DL:'schools and libraries',STX:'markets, craft quarters and mints',STXL:'markets, crafts and libraries',AH:'mills and harbor works'}[a[1]]||'buildings'}`,ships:a=>`${a[1]} ships`,army:a=>`${a[1]} companies`,won:a=>`Finish ${WON[a[1]].n}`,gov:a=>`No governor below ${a[1]} loyalty`,lv:a=>`${cN(a[1])} at level ${['','I','II','III','IV','V','VI'][a[2]]}`,lord:a=>`${fname(a[1],1)} as your vassal`,still:a=>`No town above ${a[1]} unrest`};
 const misOk=(q,f)=>q.c.split('&').every(s=>{const a=s.split(':');return MC[a[0]](f,a)}),misTxt=q=>q.c.split('&').map(s=>{const a=s.split(':');return MT[a[0]](a)}).join('. ');
 function makeMissions(f){const src=MTREE[f+S.date]||MTREE[f]||genericTree(f);const out={P:[],T:[],E:[]};for(const l of src.split('\n')){const a=l.split('|');if(a.length!==5)throw Error('mission '+l);out[a[0]].push({n:a[1],x:a[2],c:a[3],r:a[4],d:0})}
  // a mission about towns that are not on this map, or already met on the first day, is left out
