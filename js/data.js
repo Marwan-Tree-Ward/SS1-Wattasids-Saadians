@@ -34,7 +34,7 @@ CAS:{n:'Crown of Castile',n2:'Spanish Monarchy',s:'Castile',s2:'Spain',c:'#e0b40
 ARA:{n:'Crown of Aragon',s:'Aragon',c:'#d9603b',cult:'ib',r:'C',cap:'valencia',d:'A maritime crown on the edge of this map, soon to be joined to Castile by marriage.'},
 POR:{n:'Kingdom of Portugal',s:'Portugal',c:'#2f6f3e',c:'#5b7f9e',cult:'ib',r:'C',cap:'lisbon',d:'A small kingdom with a long reach. Its fortress towns ring the Moroccan coast and its kings dream of Fez.'},
 MAQ:{n:'Maqil Arabs',s:'Maqil',c:'#cfa36b',cult:'de',r:'M',cap:'saguia',d:'Hassani nomads ranging from the Atlantic wells to Walata, masters of the camel and the caravan toll.'},
-TUA:{n:'Tuareg and Tuat',s:'Tuareg',c:'#4a5a86',cult:'de',r:'M',cap:'araouane',d:'Veiled lords of the central Sahara and the oases of Tuat.'},
+TUA:{n:'Andasan Tuareg',s:'Andasan',c:'#4a5a86',cult:'de',r:'M',cap:'araouane',d:'Veiled lords of the central Sahara and the oases of Tuat.'},
 SON:{n:'Songhai Empire',s:'Songhai',c:'#a87b1e',cult:'so',r:'M',cap:'gao',d:'The great power of the Niger bend. Gold, salt, scholars and tens of thousands of horsemen, but no gunpowder.'},
 GUA:{n:'Guanche Kingdoms',s:'Guanches',c:'#7d9a7f',cult:'gu',r:'G',cap:'laspalmas',d:'The peoples of the Canary Islands, fighting steel with stone and terrain.'},
 // campaign-only powers
@@ -219,7 +219,7 @@ askia|Askia Muhammad I|so|SON|1493|1528|4,5,0,2,3|rally|Pilgrim king
 askiad|Askia Daoud|so|SON|1549|1582|4,4,1,2,2|gold|Builder of libraries
 ishaq|Askia Ishaq II|so|SON|1583|1591|3,4,0,1,1|rally|Defender at Tondibi
 hassan|Sheikh of the Bani Hassan|de|MAQ|1460|1603|2,4,0,0,1|guide|Lord of the wells
-amenokal|Amenokal of the Tuareg|de|TUA|1460|1603|2,5,0,0,1|guide|Veiled chief
+amenokal|Chief of the Andasan|de|TUA|1460|1564|2,5,0,0,1|guide|Veiled chief
 filali|Sheikh of Tafilalt|de|TAF|1460|1603|2,3,0,0,1|guide|Keeper of the palm groves
 figk|Sheikh of the Jamaa|de|FIG|1460|1603|2,2,0,0,1|rally|Speaker of the assembly of Figuig. Unnamed in the sources
 majjk|Lord of Majjuja|ma|MJJ|1460|1603|2,4,1,0,2|ambush|A young man of the royal house, says Leo, who beat a much larger force from Badis with fifty horsemen. He gives no name

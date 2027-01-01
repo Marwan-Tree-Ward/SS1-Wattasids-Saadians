@@ -17,7 +17,7 @@ const TRBH={SAA:{n:'Tribes of the Sous',x:'The land is yours. Its people decide 
  SOU:{n:'Peoples of the Sous',x:'You speak for the Sous when the Sous agrees to be spoken for.'},HAH:{n:'Peoples of the Haha',x:'Every mountain has its own council, and every council its own opinion of you.'},DUK:{n:'Tribes of Dukkala',x:'The plain is rich, the walls are few, and each tribe has been offered money by somebody.'},
  SHA:{n:'Tribes of the Shawiya',x:'Tamasna was emptied twice in two centuries. The people who graze it now came from everywhere and obey whom they like.'},TFZ:{n:'Peoples of Tadla',x:'Town and tent need each other here and do not admit it.'},HSK:{n:'Peoples of Haskura',x:'Small towns of leather workers, farmers and lawyers, with mountaineers above them.'},
  HIN:{n:'Tribes of the High Atlas',x:'Your grandfathers were the first among the companions of the Mahdi. The other mountains remember that they were companions too.'},BSB:{n:'Peoples of the lower Draa',x:'The palms belong to the villages and the roads belong to the Arabs.'},TAF:{n:'Ksour and Arabs of Tafilalt',x:'Since the great city fell, every ksar has its own lord, its own coin and its own grudge.'},
- FIG:{n:'Ksour of Figuig',x:'The jamaa decides, when the ksour let it.'},MAQ:{n:'Bani Hassan',x:'One people on the genealogists’ page and a good many in the desert.'},TUA:{n:'Tribes of the northern desert',x:'They share the wells and nothing else.'},AGA:{n:'Tribes of the Air',x:'The Tuareg of the Air chose a sultan so that none of them would have to obey another.'}};
+ FIG:{n:'Ksour of Figuig',x:'The jamaa decides, when the ksour let it.'},MAQ:{n:'Bani Hassan',x:'One people on the genealogists’ page and a good many in the desert.'},TUA:{n:'Peoples of the Azawad and the Adrar',x:'They share the wells and nothing else.'},AGA:{n:'Tribes of the Air',x:'The Tuareg of the Air chose a sultan so that none of them would have to obey another.'}};
 const TRBX={SAA:TRB,SOU:TRB.map(t=>({...t,x:t.x0||t.x,tw:t.tw.concat({plain:'tidsi',jazula:'akka',masat:'agadir'}[t.id]||[]),loy:t.id==='jazula'?72:t.loy})),
 HAH:[
  {id:'naknafa',n:'Naknafa',o:'the Naknafa',tw:['tadnast','ighilin'],loy:68,am:.15,m:'hahag',at:'tadnast',x:'They hold the chief town of the Haha and think of the rest as neighbors.'},
@@ -86,14 +86,13 @@ MAQ:[
  {id:'barabish',n:'Barabish',o:'the Barabish',ti:'s',tw:[],loy:40,am:.45,m:'lance',at:'wadan',x:'Camel riders who escort the caravans to Timbuktu, or rob them, depending on the terms.'},
  {id:'dulaym',n:'Awlad Dulaym',o:'the Awlad Dulaym',ti:'s',tw:[],loy:32,am:.5,m:'hcav',at:'wadan',feud:1,x:'They own little but courage and other people’s camels.'}],
 TUA:[
- {id:'adagh',n:'Tuareg of Tadmakkat',o:'Tadmakkat',ti:'s',tw:['tadmakka'],loy:62,am:.3,m:'lance',at:'tadmakka',x:'They keep the pastures around a dead city and the name of it.'},
- {id:'arawn',n:'People of Arawan',o:'Arawan',tw:['arawan'],loy:50,am:.2,m:'foot',at:'arawan',x:'A holy man’s village, a well, and every caravan from the salt mines.'},
- {id:'iwill',n:'Iwillimmidan',o:'the Iwillimmidan',ti:'s',tw:[],loy:38,am:.45,m:'lance',at:'tadmakka',x:'A younger people to the east, growing faster than the others like.'},
- {id:'kunta',n:'Arabs of the Azawad',o:'the Arabs of the Azawad',ti:'s',tw:[],loy:36,am:.45,m:'lance',at:'arawan',x:'Herders between the wells, who know what water is worth.'}],
+ {id:'adagh',n:'Tuareg of Tadmakkat',o:'Tadmakkat',ti:'s',tw:['tadmakka'],loy:62,am:.3,m:'lance',at:'tadmakka',x:'They camp beside a city that has been empty for some two hundred years, and keep its name.'},
+ {id:'arawn',n:'People of Arawan',o:'Arawan',tw:['arawan'],loy:50,am:.2,m:'foot',at:'arawan',x:'Ahmad ag Adda of the Kel es-Suq began this village after the Askias had destroyed his home in the Adrar. It has a well, a saint and every caravan from the salt mines.'},
+ {id:'kunta',n:'Barabish of the Azawad',o:'the Barabish',ti:'s',tw:[],loy:36,am:.45,m:'lance',at:'arawan',x:'Arabs who carry the salt. The Awlad Abd al-Rahman among them pitch their tents behind Taghaza, and their sheikh Isa ibn Sulayman shelters whom he likes.'}],
 AGA:[
  {id:'itisan',n:'Itesen',o:'the Itesen',ti:'s',tw:['agadez'],loy:62,am:.3,m:'lance',at:'agadez',feud:1,x:'They say that they brought the first sultan from far away, and that they can take him back.'},
- {id:'gress',n:'Kel Gress',o:'the Kel Gress',ti:'s',tw:['tadeliza'],loy:48,am:.4,m:'lance',at:'tadeliza',feud:1,x:'Riders of the western valleys.'},
- {id:'away',n:'Kel Away',o:'the Kel Away',ti:'s',tw:['assode'],loy:44,am:.4,m:'lance',at:'assode',x:'Newcomers in the mountains, who run the salt caravans to Bilma.'},
+ {id:'gress',n:'Kel Geres',o:'the Kel Geres',ti:'s',tw:['tadeliza'],loy:48,am:.4,m:'lance',at:'tadeliza',feud:1,x:'Riders of the western valleys.'},
+ {id:'away',n:'Isandalan',o:'the Isandalan',ti:'s',tw:['assode'],loy:44,am:.4,m:'lance',at:'assode',x:'One of the peoples who chose the first sultan about 1405. Which valleys they held in 1591 is a guess.'},
  {id:'ingal',n:'People of In-Gall',o:'In-Gall',tw:['ingal'],loy:52,am:.2,m:'foot',at:'ingal',x:'Date growers and salt boilers who speak a kind of Songhai.'}]};
 for(const f in TRBX)for(const t of TRBX[f]){t.f=f;t.k=f==='SAA'?t.id:f+'_'+t.id}
 const TBN=(v,f)=>v<15?'About to rise':v<30?'Goes its own way':v<60?'Keeps its own counsel':v<80?'Follows '+(TRBH[f]&&TRBH[f].ch||'the head of the realm'):'Sworn to '+(TRBH[f]&&TRBH[f].ch||'the head of the realm');

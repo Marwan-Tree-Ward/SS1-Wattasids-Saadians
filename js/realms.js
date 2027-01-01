@@ -3,11 +3,11 @@ Object.assign(RELN,{G:'Ancestral faiths'});
 [['MAL','Empire of Mali','Mali','#c4571f','so','M','niani','The oldest crown on the Niger. The gold fields, the road to the Gambia and the name are left. The north is gone.'],
 ['JNN','Jenne','Jenne','#3f9d8a','so','M','jenne','A merchant city between two arms of the river. It boasts that it has never been taken.'],
 ['MSN','Fulani of Masina','Masina','#8fae3c','so','M','masina','Herdsmen of the flood plain under their Ardos, who pay when they must.'],
-['DIA','Kingdom of Diara','Diara','#b98a5a','so','M','diara','The Diawara of Kingui, between Mali and the desert.'],
-['GAL','Soninke of Galam','Galam','#c06a7a','so','M','tuabu','River towns of the upper Senegal, close to the gold of Bambuk.'],
-['JOL','Jolof Empire','Jolof','#4f7fc0','so','M','thieng','The Buurba rules the lands between the Senegal and the Gambia, and his vassals on the coast have begun to trade for themselves.'],
+['DIA','Kingdom of Diara','Diara','#b98a5a','so','M','diara','The Diawara of Kingui, between Mali and the desert. Songhai saved them from Tengella in 1512, and they have called the Askia their lord ever since, from a safe distance.'],
+['GAL','Soninke of Galam','Galam','#c06a7a','so','M','tuabu','The kingdom of Gajaaga: river towns of the upper Senegal, close to the gold of Bambuk. The Satigi of Futa Toro calls its tunka his tributary, and the tunka lets him.'],
+['JOL','Kingdom of Jolof','Jolof','#4f7fc0','so','M','thieng','It was an empire until the day of Danki in 1549. The Buurba keeps the dry inland, the title and a symbolic tribute from Walo.'],
 ['FUT','Futa Toro','Futa Toro','#6fb04a','so','M','gede','Koli Tenguella and his Denianke hold the valley of the Senegal.'],
-['WLO','Walo','Walo','#7f9fd8','so','M','jurbel','The country at the mouth of the Senegal.'],
+['WLO','Walo','Walo','#7f9fd8','so','M','jurbel','The country at the mouth of the Senegal. Its brak still sends the Buurba of Jolof a symbolic tribute and governs as he likes.'],
 ['CAY','Cayor and Baol','Cayor','#d98fb0','so','M','mboul','The Damel broke the power of the Jolof at Danki in 1549 and keeps the coast.'],
 ['SRR','Saloum','Saloum','#a55fa0','so','G','kahone','A Serer kingdom of salt creeks whose Buur collects from half the north bank of the Gambia. The Portuguese call him Borçalo.'],
 ['KAA','Kaabu','Kaabu','#8c5a2c','so','G','kansala','Once the western province of Mali, now its own master.'],
@@ -28,14 +28,14 @@ Object.assign(RELN,{G:'Ancestral faiths'});
 ['BUL','Bulala of Kanem','Bulala','#a04a5a','so','M','njimi','They drove the Sayfawa out of Njimi in the fourteenth century. Idris Alooma beat them, drew a border with them and put a friend on their throne.'],
 ['MDR','Mandara','Mandara','#6a8a3a','so','G','kerawa','Horse breeders and iron workers under the mountains.'],
 ['KOT','Kotoko towns','Kotoko','#c8b45a','so','G','logone','Walled towns south of the lake, each with its own prince. Idris Alooma took some and frightened the rest.'],
-['AGA','Sultanate of Agadez','Agadez','#3a5f7d','de','M','agadez','The Tuareg of Air chose themselves a sultan so that nobody would have to obey another clan.'],
+['AGA','Sultanate of Agadez','Agadez','#3a5f7d','de','M','agadez','The Tuareg of Air chose themselves a sultan so that nobody would have to obey another clan. He paid the Askias from 1501, then Kebbi, and made his peace with Bornu in 1560. By 1591 he pays nobody, and writes politely to everybody.'],
 ['KLA','Chiefs of Kala','Kala','#9e775b','so','M','kala','The Tarikh al-Sudan counts twelve chiefs in Kala, a land that Mali lost and Songhai taxes. They quarrel among themselves and agree about tax collectors.'],
 ['BDG','Chiefs of Bendugu','Bendugu','#52b79a','so','G','dah','Twelve more chiefs south of the Bani. Al-Sa’di names seven of them and admits that he has forgotten the other five. Where most of them sat is uncertain.'],
 ['SBD','Chiefs of Sibiridugu','Sibiridugu','#845484','so','G','segu','The last of the three old provinces, on the border of Mali. The mansa’s envoys still call here. The sources name no capital, and the game uses Segu.'],
 ['BGN','Baghana','Baghana','#aec673','so','M','baghana','The grazing land on the edge of the desert, under a fari who answers to the Askia. The place of his court is a guess.'],
 ['DGN','Dogon of the cliffs','Dogon','#476b9e','so','G','kani','Villages in the face of a cliff. Sonni Ali and the Askias sent armies against the hills of Hombori and Bandiagara and never stayed.'],
 ['ZRM','Zarma','Zarma','#b7757d','so','M','simiri','Horsemen and farmers east of the river, who speak like Songhai and count their own ancestors. That they obeyed a single chief in 1591 is a guess.'],
-['MGS','Maghsharan Tuareg','Maghsharan','#4c8456','de','M','rasalma','Veiled men of the lake country west of Timbuktu, which they ruled for forty years before Sonni Ali. Their chief holds his title from the Askia.'],
+['MGS','Maghsharan Tuareg','Maghsharan','#4c8456','de','M','rasalma','Veiled men of the lake country west of Timbuktu, which they ruled for forty years before Sonni Ali. Their chief holds his title from the Askia. Ishaq II put the last one to death in 1588 and gave the drum to Akmadol.'],
 ['TED','Tubu of Tibesti','Tubu','#8c59c6','de','G','bardai','Mountain people of the eastern Sahara, who know every well between Kawar and Kufra. Idris Alooma marched against them and made them promise to behave.'],
 ['LOG','Logone','Logone','#9e9065','so','G','logone','The strongest of the Kotoko towns, behind its wall on the river. It was drawing its neighbors together into a kingdom in about these years.'],
 ['MRG','Margi chiefs','Margi','#6ab4b7','so','G','mulgwi','Hill people south of Bornu, raided by Idris Alooma every few years and never governed by him. Mulgwi is their old capital by tradition.'],
@@ -58,7 +58,7 @@ Object.assign(RELN,{G:'Ancestral faiths'});
 ['MMP','Mamprusi','Mamprusi','#845554','so','G','gambaga','The eldest of the Mossi and Dagomba kingdoms. The others still send a horse when a new king is made.'],
 ['GNJ','Gonja','Gonja','#73c68c','so','M','buipe','Horsemen from Mali who came south for gold and kola in the later sixteenth century and stayed to rule.'],
 ['TNK','Tenkodogo','Tenkodogo','#7a479e','so','G','tenkodogo','Called the oldest of the Mossi kingdoms. It recognizes nobody above it.'],
-['BSM','Busuma','Busuma','#b7af75','so','G','bussuma','A kingdom of Mossi princes who did not inherit Wagadugu. Its date is uncertain.'],
+['BSM','Busuma','Busuma','#b7af75','so','G','bussuma','One of the five great Mossi kingdoms. Its princes come from the house of Wagadugu and have been adding villages of their own since about 1515.'],
 ['BLS','Bulsa','Bulsa','#4c7a84','so','G','bulsa','Another branch of the Mossi house, toward Gurma. Its date is uncertain.'],
 ['LRM','Kurumba of Lurum','Lurum','#c65993','so','G','mengao','They farmed this land before the Mossi came and keep a king of their own at Mengao.'],
 ['SNK','Sankaran','Sankaran','#729e65','so','G','sankaran','The southern command of Mali. In 1599 its chief will be asked to come to Jenne, and will not. The place is approximate.'],
@@ -68,7 +68,7 @@ Object.assign(RELN,{G:'Ancestral faiths'});
 ['BDB','Badibu','Badibu','#995b9e','so','G','badibu','Rice, salt and a long river bank.'],
 ['NIN','Niani of the Gambia','Kasan','#a1b752','so','G','kasan','A river kingdom around the stockaded town of Kasan. It looks to Saloum.'],
 ['SIN','Sine','Sine','#546c84','so','G','jakhao','The older and smaller of the two Serer kingdoms. Joal is its harbor.'],
-['JAF','Jafunu','Jafunu','#c67384','so','M','tambakara','Soninke towns between Diara and Galam. Songhai took the land in 1502 and no longer holds it.'],
+['JAF','Jafunu','Jafunu','#c67384','so','M','tambakara','Soninke towns between Diara and Galam. Songhai took the land in 1501. By older custom it pays Diara.'],
 ['BMB','Malinke of Bambuk','Bambuk','#479e4f','so','G','tambaura','A hundred village chiefs on top of a gold field. They dig just enough to buy salt, and answer no king.'],
 ['KAS','Kasa','Kasa','#8e75b7','so','G','brikamak','The kingdom that gave the Casamance its name. Its late king, Mansa Tamba, was the best friend the Portuguese had on this coast.'],
 ['BNK','Bainuk of Bugendo','Bainuk','#84724c','so','G','bugendo','Traders and weavers of the São Domingos river, with a fair every eighth day. Kasa raids them.'],
@@ -83,10 +83,10 @@ Object.assign(RELN,{G:'Ancestral faiths'});
 ['LMS','Mossi of Mane and Ratenga','Mane (Mossi)','#a68a4c','so','G','mane','The small Mossi kingdoms between Wagadugu and Yatenga: Mane, Tema, Ratenga with its seat at Rissiam, and Zitenga. Each had its own naba and its own memory of how it began. The game groups them.'],
 ['NAN','Nanumba','Nanumba','#6f86b8','so','G','bimbilla','The third of the kingdoms that trace themselves to Naa Gbewa, beside Mamprusi and Dagomba.'],
 ['KMB','Kombo','Kombo','#5fa886','so','G','combo','The Mandinka chiefs on the southern shore at the mouth of the Gambia. Almada knew the land of the Combo-mansa for its rice and wax.'],
-['BBR','Babur of Biu','Babur','#8c7fb0','so','G','biu','The kingdom that Yamtarawalla made on the Biu hills. Ibn Furtu has him riding beside Idris Alooma against Amsaka in the 1570s.']
+['BBR','Babur of Biu','Babur','#8c7fb0','so','G','biu','The kingdom that Yamtarawalla made on the Biu hills about 1535. Ibn Furtu has him riding beside Idris Alooma against Amsaka in the 1570s.']
 ].forEach(a=>{FAC[a[0]]={n:a[1],s:a[2],c:a[3],cult:a[4],r:a[5],cap:a[6],d:a[7]}});
 FAC.PIR={n:'Corsairs',s:'Corsairs',c:'#1d1d22',cult:'ma',r:'M',cap:'',d:'Captains without a king.'};
-FAC.MAQ.cap='wadan';FAC.TUA.cap='arawan';FAC.TUA.d='Veiled lords of the central Sahara, who live by guiding caravans and by not guiding them.';
+FAC.MAQ.cap='wadan';FAC.TUA.cap='arawan';FAC.TUA.d='Veiled men of the desert north and east of Timbuktu. The Tarikh al-Sudan gives them a sultan of their own, the Andasan-koi. Like the chief of the Maghsharan, he owed the Askia twelve thousand riders when he was called. Where exactly they grazed is a guess. Arawan is a new village around a holy man, whose first home in the Adrar the Askias destroyed.';
 `burama|Uli of Mali|so|MAL|1460|1481|2,3,0,1,1|stone|Mansa Uli, called the second by historians
 mahmud2|Mansa Mahmud|so|MAL|1481|1559|2,3,0,1,1|stone|Mansa of Mali who sent letters to the king of Portugal asking for help
 jennekoi|Lord of Jenne|so|JNN|1460|1473|3,2,0,2,1|stone|The Jenne-koi. His name is not certain
@@ -127,7 +127,8 @@ alooma|Idris Alooma|so|KAN|1564|1603|5,4,3,0,4|siege|Pilgrim and reformer, who b
 bulalak|Sultan of the Bulala|so|BUL|1460|1603|2,4,0,0,1|ambush|Unnamed here
 mandk|Tliksé of Mandara|so|MDR|1460|1603|2,3,0,0,1|stone|Unnamed in the sources
 kotok|Mai of Logone|so|KOT|1460|1603|2,2,0,1,1|stone|Unnamed in the sources
-agadk|Sultan of Agadez|de|AGA|1460|1603|2,4,0,0,1|guide|Unnamed here
+agadk|Sultan of Agadez|de|AGA|1460|1555|2,4,0,0,1|guide|Unnamed here
+addal|Muhammad al-Addal|de|AGA|1556|1594|2,4,0,0,2|guide|Sultan of Agadez for 38 years. Ahmad al-Mansur wrote to him after the fall of Songhai and praised his petition
 ishaq1|Askia Ishaq I|so|SON|1539|1549|4,4,0,2,3|van|Refused al-Araj the salt mines of Taghaza and sent two thousand Tuareg to plunder the Draa instead
 mgao|Muhammad Gao|so|SON|1583|1592|3,3,0,1,1|gold|Made Askia by the army after Bamba, and killed by Mahmud ibn Zarqun soon afterwards
 nuh|Askia Nuh|so|SON|1583|1599|4,3,0,1,3|ambush|Seven years of war from the swamps of Dendi
@@ -139,6 +140,8 @@ sbdk|Chief of Sibiridugu|so|SBD|1580|1610|2,2,0,1,1|ambush|Known by his office. 
 bgnk|Baghana-fari|so|BGN|1580|1610|2,3,0,1,1|rally|Known by his office. The sources name nobody for 1591
 dgnk|Hogon of Kani|so|DGN|1580|1610|2,2,0,0,1|gold|Known by his office. The sources name nobody for 1591
 zrmk|Zarma-koi|so|ZRM|1580|1610|2,3,0,0,1|stone|Known by his office. The sources name nobody for 1591
+miski|Al-Miski|de|TUA|1565|1582|2,5,0,0,1|guide|The Andasan-koi who rode with Askia Dawud on his last campaign in Mali
+andask|The Andasan-koi|de|TUA|1583|1603|2,5,0,0,1|guide|Known by his office. Al-Miski held it under Askia Dawud, and nobody names the man of 1591
 mgsk|Maghsharan-koi|de|MGS|1580|1610|2,2,0,1,1|van|Known by his office. The sources name nobody for 1591
 tedk|Derde of the Tubu|de|TED|1580|1610|2,3,0,1,1|ambush|Known by his office. The sources name nobody for 1591
 logk|Miarre of Logone|so|LOG|1580|1610|2,2,0,0,1|rally|Known by his office. The sources name nobody for 1591
@@ -198,13 +201,13 @@ GEN.kebk.y0=1460;
 // who is bound to whom in the Sudan
 const SBOND=[
 {war:[['SON','JNN'],['SON','YAT'],['KAN','BUL']],vas:[['MSN','SON'],['YAU','KEB'],['DAU','KTS'],['GAL','MAL']],truce:[],tr:[['KNO','KAN'],['KTS','AGA'],['SON','JNN']],rel:[['SON','MAL',-25],['SON','TUA',-45],['SON','MOS',-40],['KNO','KTS',-35],['KNO','ZAZ',-20],['MAL','JOL',10],['MAL','POR',10],['JOL','POR',15],['MAQ','POR',5],['KAN','KNO',10],['MAQ','TUA',-10]]},
-{war:[['SON','AGA'],['KAN','BUL']],vas:[['MSN','SON'],['DIA','SON'],['KEB','SON'],['KTS','SON'],['GOB','SON'],['ZAM','SON'],['DAU','KTS'],['YAU','KEB'],['KNO','SON']],truce:[],tr:[['KNO','KAN'],['KTS','AGA']],rel:[['SON','MAL',-30],['SON','KEB',-20],['SON','BRG',-40],['FUT','JOL',-45],['FUT','SON',-40],['KNO','ZAZ',-25],['SON','MOS',-30],['MAL','POR',15],['JOL','POR',20],['KNO','SON',-20]]},
-{war:[['SON','MAL'],['KEB','KAN']],vas:[['MSN','SON'],['DIA','SON'],['DAU','KTS'],['YAU','KEB'],['GOB','KEB'],['ZAM','KEB'],['AGA','SON'],['BUL','KAN']].slice(0,7),truce:[],tr:[['KNO','KAN']],rel:[['SON','KEB',-45],['KNO','KTS',-45],['FUT','JOL',-40],['MAL','POR',15],['SON','BRG',-35],['KAN','AGA',-30],['KNO','KEB',-30]]},
-{war:[['KAN','KOT'],['KNO','KTS']],vas:[['MSN','SON'],['DIA','SON'],['DAU','KTS'],['YAU','KEB'],['BUL','KAN']].slice(0,4),truce:[],tr:[['KNO','ZAZ']],rel:[['KAN','OSM',10],['SON','KEB',-25],['CAY','JOL',-50],['KAN','AGA',-40],['KAN','MDR',-30],['SON','MOS',-25],['MAL','SON',-30],['ZAZ','KNO',-40]]},
-{war:[['SAA','SON'],['KNO','KTS'],['KAS','BNK']],vas:[['MSN','SON',25],['DIA','SON',35],['KLA','SON',40],['SNA','SON',40],['WRN','SON',40],['BDG','SON',35],['BGN','SON',50],['ZRM','SON',45],['MGS','SON',30],
- ['SBD','MAL',35],['SNK','MAL',25],['WUL','MAL',45],['KNT','KAA',55],['KAS','KAA',35],['NIU','SRR',55],['BDB','SRR',55],['NIN','SRR',50],['WLO','FUT',40],
- ['MDR','KAN',60],['BUL','KAN',50],['KOT','KAN',55],['NGZ','KAN',45],['BGM','KAN',32],['AUY','KAN',50],['SHR','KAN',50],['BRM','KAN',55],['DAU','KAN',30],['TED','KAN',25],['KAN','SAA',20],
- ['RAN','KNO',75],['DUT','KNO',65],['GYA','KNO',70],['KAU','ZAZ',60],['YAU','KEB',60],['NIK','BRG',12],['ILO','BRG',25],['BSM','MOS',20],['BLS','MOS',20]],truce:[],tr:[],rel:[['MSN','SON',-30],['MAL','SON',-15],['MAL','SAA',-20],['TUA','SON',-35],['TUA','SAA',15],['MAQ','SAA',10],['CAY','JOL',-50],['KEB','SON',-25],['KEB','SAA',5],['KAN','SAA',5],['KWF','KNO',-35],['OYO','NUP',-40],['BRG','SON',-35],['GNJ','DGB',-25],['KAN','AGA',-35],['KAN','LOG',-25],['KAN','MRG',-35],['LRM','YAT',-35],['DGN','SON',-30],['MMP','DGB',20],['MOS','SON',-30],['CAS','KAS',25],['CAS','PPL',15],['BDG','MAL',5],['KLA','MAL',5]]}];
+{war:[['KAN','BUL']],vas:[['AGA','SON',35],['MGS','SON',45],['TUA','SON',30],['MSN','SON'],['DIA','SON'],['KEB','SON'],['KTS','SON'],['GOB','SON'],['ZAM','SON'],['DAU','KTS'],['YAU','KEB'],['KNO','SON']],truce:[],tr:[['KNO','KAN'],['KTS','AGA']],rel:[['SON','MAL',-30],['SON','KEB',-20],['SON','BRG',-40],['FUT','JOL',-45],['FUT','SON',-40],['KNO','ZAZ',-25],['SON','MOS',-30],['MAL','POR',15],['JOL','POR',20],['KNO','SON',-20]]},
+{war:[['SON','MAL'],['KEB','KAN']],vas:[['MSN','SON'],['DIA','SON'],['DAU','KTS'],['YAU','KEB'],['GOB','KEB'],['ZAM','KEB'],['AGA','KEB',25],['MGS','SON',50],['TUA','SON',35]],truce:[],tr:[['KNO','KAN']],rel:[['SON','KEB',-45],['KNO','KTS',-45],['FUT','JOL',-40],['MAL','POR',15],['SON','BRG',-35],['KAN','AGA',-30],['KNO','KEB',-30]]},
+{war:[['KAN','KOT'],['KNO','KTS']],vas:[['MSN','SON'],['DIA','SON'],['DAU','KTS'],['YAU','KEB'],['MGS','SON',60],['TUA','SON',45]],truce:[],tr:[['KNO','ZAZ']],rel:[['KAN','OSM',10],['SON','KEB',-25],['CAY','JOL',-50],['KAN','AGA',-40],['KAN','MDR',-30],['SON','MOS',-25],['MAL','SON',-30],['ZAZ','KNO',-40]]},
+{war:[['SAA','SON'],['KNO','KTS'],['KAS','BNK']],vas:[['MSN','SON',25],['DIA','SON',18],['KLA','SON',40],['SNA','SON',40],['WRN','SON',40],['BDG','SON',35],['BGN','SON',62],['ZRM','SON',45],['MGS','SON',55],['TUA','SON',32],
+ ['SBD','MAL',35],['SNK','MAL',25],['WUL','MAL',30],['KNT','KAA',55],['KAS','KAA',35],['NIU','SRR',55],['BDB','SRR',55],['NIN','SRR',50],['WLO','JOL',12],['GAL','FUT',18],['JAF','DIA',30],
+ ['MDR','KAN',60],['BUL','KAN',50],['KOT','KAN',55],['NGZ','KAN',45],['BGM','KAN',32],['AUY','KAN',50],['SHR','KAN',40],['BRM','KAN',50],['DAU','KAN',30],['TED','KAN',25],['KAN','SAA',20],
+ ['RAN','KNO',75],['DUT','KNO',58],['GYA','KNO',70],['KAU','ZAZ',60],['YAU','KEB',45],['NIK','BRG',12],['ILO','BRG',25],['BSM','MOS',12],['BLS','MOS',18]],truce:[],tr:[],rel:[['MSN','SON',-30],['MAL','SON',-15],['MAL','SAA',-20],['TUA','SON',-10],['MGS','SON',20],['MGS','SAA',-20],['TUA','SAA',-5],['AGA','SAA',20],['AGA','KNO',15],['AGA','KTS',20],['AGA','KEB',-25],['MAQ','SAA',10],['CAY','JOL',-50],['KEB','SON',15],['KEB','SAA',-20],['KAN','SAA',5],['KWF','KNO',-35],['OYO','NUP',-40],['BRG','SON',-35],['GNJ','DGB',-25],['KAN','AGA',-35],['KAN','LOG',-25],['KAN','MRG',-35],['LRM','YAT',-35],['DGN','SON',-30],['MMP','DGB',20],['MOS','SON',-30],['CAS','KAS',25],['CAS','PPL',15],['BDG','MAL',5],['KLA','MAL',5]]}];
 SBOND.forEach((b,k)=>{for(const x of['war','vas','truce','tr','rel']){const L=BOND[k][x];for(const e of b[x])if(!L.some(q=>q[0]===e[0]&&q[1]===e[1]||q[0]===e[1]&&q[1]===e[0]))L.push(e)}});
 Object.assign(PURSE[0],{SON:[120,60,20,5,-10],MAL:[-20,20,0,-15,0],KAN:[-60,0,0,-5,10],KNO:[120,40,10,8,15]});
 Object.assign(PURSE[1],{SON:[260,80,30,15,30],KAN:[60,20,10,10,10]});Object.assign(PURSE[2],{SON:[180,60,20,-5,-10],KEB:[80,20,20,15,0]});Object.assign(PURSE[3],{SON:[260,90,20,8,15],KAN:[180,40,60,15,20]});Object.assign(PURSE[4],{KAN:[120,30,50,12,20],SON:[60,60,0,-15,-10],MAL:[20,30,0,-5,10]});
@@ -253,4 +256,4 @@ const SIT5=[
 [['Who rules','Songhai is at its widest. Agadez pays it, and Leo, who passes through in these years, says that Kano, Katsina and Zazzau have been humbled too. Modern historians doubt some of this.'],['War and peace','The Askia’s brother holds the west against Mali and against Tengella the Fulani. Bornu has just won Njimi back, or is about to.'],['Arms','Songhai has a standing army now. Everyone else still calls up the villages.'],['Money','A horse worth ten ducats in Europe sells for forty or fifty in Gao. Books, says Leo, bring more than any other goods.'],['What is uncertain','The date of the conquest of Hausaland rests on Leo and on later chronicles that do not agree.']],
 [['Who rules','Ishaq rules Songhai, Kanta rules Kebbi and collects from the Hausa towns, and Koli’s heirs rule Futa Toro. The Jolof still have their empire, for a few more years.'],['War and peace','Marrakesh claims Taghaza. Dawud, the Askia’s brother, will soon be in the palace of Mali.'],['Arms','Horse and bow. Kebbi has learned to fight behind walls.'],['Money','The Portuguese have drawn some of the gold to the coast, but the caravans still go north every year.'],['What is uncertain','Whether Kebbi held Kano and Katsina, or only taxed them now and then.']],
 [['Who rules','Dawud in Gao, Idris Alooma in Bornu, Amina in Zazzau if the tradition has her dates right, and the Damel in Cayor.'],['War and peace','Kano and Katsina fight nearly every year. Bornu is subduing the walled towns around the lake one at a time.'],['Arms','Bornu has musketeers, trained by Turks. Nobody else has more than a few guns.'],['Money','The royal farms of Songhai feed the army. Bilma’s salt feeds Bornu’s treasury.'],['What is uncertain','The reign of Idris Alooma is dated from 1564 or from about 1570, depending on the historian.']],
-[['Who rules','Ishaq II has won a civil war and lost half his army in it. Mansa Mahmud waits on the upper Niger. Bornu is at the height of its power, and its mai has sworn allegiance to the sultan of Morocco, who is very far away.'],['War and peace','Judar Pasha is a month away from the river with some 4,000 men, eight cannon and a great many camels.'],['Arms','Guns on one side only.'],['Money','Taghaza is lost. The miners will open a new pit further south, at Taoudenni.'],['What is uncertain','How large the army of Songhai was. The chronicles say anything from 30,000 to over 100,000.']]];
+[['Who rules','Ishaq II has won a civil war and lost half his army in it. Mansa Mahmud waits on the upper Niger. Bornu is at the height of its power, and its mai has sworn allegiance to the sultan of Morocco, who is very far away.'],['War and peace','Judar Pasha is a month away from the river with some 4,000 men, eight cannon and a great many camels.'],['Arms','Guns on one side only.'],['Money','Taghaza is lost. The miners will open a new pit further south, at Taudenni.'],['What is uncertain','How large the army of Songhai was. The chronicles say anything from 30,000 to over 100,000.']]];

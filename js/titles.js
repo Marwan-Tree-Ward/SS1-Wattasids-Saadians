@@ -52,7 +52,7 @@ arrears:{n:'Demand arrears',d:'A year of what he owes, at once. −14 obedience,
 annex:{n:'Send your own governor',d:'His towns become yours. Needs obedience of 80 for a vassal of five years, no more than four towns, and 20 authority. Your other vassals notice',cd:0,ok:(p,v,me)=>obOf(v)>=80&&cities(v).length<=4&&S.turn-((S.vt||{})[v]||0)>=60&&p.auth>=30,f:(p,v,me)=>{p.auth-=20;for(const w of vassals(me))if(w!==v)setOb(w,obOf(w)-15);for(const c of cities(v)){give(c.id,me);c.un=Math.max(c.un,35)}chkDead(v,me)}}};
 // ---- titles ----
 const BIGD=new Set(['WAT','SAA','SAB','MUT','IDR','PRE','ARJ']);
-const TNF=new Set(['TUA','AGA','ZAY','OTT','OSM','THA','GRA','REB','PIR','FIG','AMI','KAB']);
+const TNF=new Set(['TUA','AGA','ZAY','OTT','OSM','THA','GRA','REB','PIR','FIG','AMI','KAB',...NAFF]);
 const canTtl=f=>S.mode==='conquest'&&S.kind!=='s'&&FAC[f]&&FAC[f].r==='M'&&!TNF.has(f)&&(FAC[f].cult==='ma'||FAC[f].cult==='de');
 const DYN={WAT:'Wattasid',SAA:'Saadian',SAB:'Saadian',MUT:'Saadian',HIN:'Hintata',IDR:'Idrisid',DEB:'Wartajin'};
 const dynOf=f=>S.dyn&&S.dyn[f]!=null?S.dyn[f]:DYN[f]||'';

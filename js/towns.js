@@ -174,8 +174,8 @@ gaya|Gaya of Dendi|3.45|11.88||M|11111|SON
 walata|Walata|-7.03|17.3|do|M|33322|MAQ,SON,SON,SON,SON
 arawan|Arawan|-3.53|18.9|do|M|11111|TUA
 taghaza|Taghaza|-5.0|23.6|do|M|22221|SON,SON,SON,SON,SAA
-taoudenni|Taoudenni|-3.98|22.68|do~|M|00000|SAA
-tadmakka|Tadmakka|1.1|18.78|do|M|11111|TUA
+taoudenni|Taudenni|-3.98|22.68|do~|M|00000|SAA
+tadmakka|Camp at Tadmakka|1.1|18.78|do|M|11111|TUA
 wadan|Wadan|-11.62|20.93|d|M|33333|MAQ
 chinguetti|Chinguetti|-12.37|20.46|d|M|22222|MAQ
 tishit|Tishit|-9.5|18.44|d|M|22222|MAQ
@@ -776,4 +776,5 @@ const bld5=(id,k)=>(BLD5[id]||'').split(';').filter(Boolean).map(s=>{const m=s.m
 const SUDT=c=>c.lat<24.7;
 // the coast across the strait: seen from Morocco and Algiers, and raided from the sea
 const isAnd=c=>c.lat>35.97&&c.lat<37.13&&c.lon>-7.05&&c.lon<-1.6;
-const onMap=(c,kind,k)=>{const s=SUDT(c);if(kind==='s')return s;if(isAnd(c)&&(kind==='m'||kind==='m4'))return true;if(kind==='m')return !s&&!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0&&c.lat<41&&c.id!=='ceuta')&&c.lon>-11.5&&(k===4||!SOUTH.has(c.id));if(kind==='i')return !s&&(k===4||!SOUTH.has(c.id)||['laspalmas','tenerife','lanzarote'].includes(c.id));return c.lat>8.3&&(s||c.lon<5.4)&&(c.own5?c.own5[k]:OWN5(c,k))!=='OTT'&&!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0)&&!['funchal','laspalmas','tenerife','lanzarote'].includes(c.id)};
+const ISLW=new Set('funchal laspalmas tenerife lanzarote machico portosanto betancuria gomera lapalma galdar telde aguimes orotava garachico guimar adeje losllanos valverde vallehermoso laoliva haria arrecife pontadosol calheta saovicente santana'.split(' '));
+const onMap=(c,kind,k)=>{const s=SUDT(c)&&!c.hm;if(kind==='s')return s;if(kind==='i4')return !s&&!c.hm&&c.lon<11.3&&c.lat>27.6;if(kind==='o4')return !s&&c.lon>-11.5&&(c.naf||!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0&&c.id!=='ceuta'))&&!ISLW.has(c.id);if(isAnd(c)&&(kind==='m'||kind==='m4'))return true;if(kind==='m')return !s&&!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0&&c.lat<41&&c.id!=='ceuta')&&c.lon>-11.5&&(k===4||!SOUTH.has(c.id));if(kind==='i')return !s&&(k===4||!SOUTH.has(c.id)||ISLW.has(c.id));return c.lat>8.3&&!c.hm&&(c.naf||!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0))&&!ISLW.has(c.id)};

@@ -82,7 +82,8 @@ const CONQ=(()=>{const nw=Object.fromEntries(NEWC.split('\n').map(l=>{const a=l.
  // Iberia, Tlemcen and Algiers, the Sahara and the Sudan are provisional: the old four sizes stretched over six
  const drop=['dila','moulouya','tadla','fasjadid'];for(const c of CITIES)if(!seen.has(c.id)&&!drop.includes(c.id)){const lv=['lisbon','granada','tlemcen'].includes(c.id)?6:c.tier+1;out.push({...c,lv,tier:LVT[lv],prov:null})}return out})();
 const IBER=new Set('lisbon santarem evora beja lagos tavira sevilla cadiz huelva gibraltar cordoba jaen badajoz toledo ciudadreal murcia cartagena valencia alicante ibiza granada malaga almeria ronda'.split(' '));
-const UNPLAY=['GRA','ARA','OSM']; // on the map or at court, but not to be played
+const UNPLAY=['GRA','ARA','TBK']; // on the map or at court, but not to be played
+const unplay=(f,k)=>UNPLAY.includes(f)||k===4&&(f==='OSM'||f==='CAS'); // in 1591 the sultan and Philip II are left to the computer. Games begun as them still load
 
 // before the empire (1471, 1515, 1541) nothing south of the Noon and the Draa is on the map
 const SOUTH=new Set('tuat tasabit timimoun marpequena laspalmas tenerife lanzarote taghaza walata araouane timbuktu gao kidal arguin ouadane saguia'.split(' '));

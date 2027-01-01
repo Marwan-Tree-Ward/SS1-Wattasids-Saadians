@@ -11,7 +11,7 @@ const NZ=(()=>{const a=new Float32Array(65536);let s=1234567;for(let i=0;i<65536
 function noise(x,y){const i=Math.floor(x),j=Math.floor(y);let u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);const p=(a,b)=>NZ[((b&255)<<8)|(a&255)];return(p(i,j)*(1-u)+p(i+1,j)*u)*(1-v)+(p(i,j+1)*(1-u)+p(i+1,j+1)*u)*v}
 const fbm=(x,y)=>noise(x,y)*.55+noise(x*2.1+9,y*2.1+3)*.3+noise(x*4.3+1,y*4.3+7)*.15;
 // distance (deg, +south/dry) from the northern desert edge
-const DRY=[[-19,27.2],[-12,28.2],[-10,28.9],[-8,30.1],[-6.4,31.2],[-4.6,32.0],[-2.5,33.2],[0,34.0],[5,34.9]];
+const DRY=[[-19,27.2],[-12,28.2],[-10,28.9],[-8,30.1],[-6.4,31.2],[-4.6,32.0],[-2.5,33.2],[0,34.0],[5,34.9],[8,34.7],[10,34.1],[11,33.5],[13,32.5],[15.5,32.0],[17,30.9],[20,31.8],[22,32.2],[24,31.4],[29,30.8],[31,31.0],[34,31.2]];
 function dry(lo,la){let i=0;while(i<DRY.length-2&&DRY[i+1][0]<lo)i++;const a=DRY[i],b=DRY[i+1],t=(lo-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t-la}
 class HexMap{
  constructor(d){this.d=d;const mid=d.mid||(d.world?33:(d.box[2]+d.box[3])/2);[this.lo0,this.lo1,this.la0,this.la1]=d.box;

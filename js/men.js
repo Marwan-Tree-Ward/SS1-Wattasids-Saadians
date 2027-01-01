@@ -160,7 +160,7 @@ bukarna|Bukarna|so|SON|1586|1600|2,2,0,1,1|gold|Jenne-mondzo, the askia’s offi
 kalasha|Bukar of Kala|so|SON,KLA|1586|1610|2,4,0,1,1|ambush|Kala-sha’a. He had been in the askia’s prison, and in 1599 he rode beside the beaten mansa of Mali to see him safely away
 karay|Sayyid Karay Ije|so|SON|1596|1612|4,3,0,2,2|ambush|Commander in Dendi who carried the war back to the Moroccans
 barf|Dendi-fari Bar|so|SON|1600|1612|4,3,0,1,2|van|Led the army of Dendi to the gates of Jenne in 1609
-mgsk|Akmadol|de|MGS,TUA|1580|1610|2,4,0,0,1|ambush|Maghsharan-koi, chief of the Tuareg of Timbuktu. He refused the Moroccans until the day he died
+mgsk|Akmadol|de|MGS|1580|1610|2,4,0,0,1|ambush|Maghsharan-koi, chief of the Tuareg of Timbuktu. He refused the Moroccans until the day he died
 awsenba|Awsenba|de|MGS|1590|1597|2,4,0,0,1|van|Chief of the Tuareg of Ras al-Ma, who came to the relief of the Moroccans in Timbuktu
 fadoko|Fadoko-koi|so|WRN,MAL|1590|1610|3,2,0,1,1|ambush|One of the chiefs of Kala who marched with the mansa on Jenne in 1599. Known by his office
 amakoi|Ama-koi|so|SBD,MAL|1590|1610|3,2,0,1,2|stone|He joined the mansa in 1599, and the Moroccans sacked his town for it. Known by his office
