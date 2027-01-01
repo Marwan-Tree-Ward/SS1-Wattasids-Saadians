@@ -2,7 +2,7 @@
 // To add one: put a line in the right group. Each entry is [title, what it was used for, link or '' if there is none].
 // The lists for soldiers and flags are filled in by the game itself from utree.js, roster.js and flags.js.
 const W5=(t,n,l='en')=>[t,n,`https://${l}.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g,'_')).replace(/%2C/g,',')}`];
-const SRCINTRO='These are the books, chronicles, studies and data the game is built on. Wikipedia was used for names, dates and places and to find older works. Where only one source speaks, or none, the game says so on the spot. Speeches are written for the game and are not quotations.';
+const SRCINTRO='These are the books, chronicles, studies and data the game is built on. Wikipedia was used for names, dates and places and to find older works. Many older books were read only through later ones, and then it says so. Where only one source speaks, or none, the game says that on the spot. Below every battle and every starting date stands the list it rests on. Speeches are written for the game and are not quotations.';
 const SOURCES=[
 ['Written at the time','Chronicles, letters and travels by people who were there, or who spoke with them.',[
 ['Leo Africanus, A Geographical Historie of Africa, London 1600','The main source for the towns of Morocco, the kingdom of Tlemcen and the Sudan: their walls, size, trades, buildings and masters around 1510. Also for the peoples of Haha, the Sous, Tadla, Haskura, Dukkala, the Atlas, Tafilalt, Figuig and the desert, and what they thought of one another',''],
@@ -11,7 +11,7 @@ const SOURCES=[
 ['Bernardo Rodrigues, Anais de Arzila, edited by David Lopes, 1915','Porto das Pedras and Almazcar in 1514, Tintais and Mamora in 1515 and the siege of Asilah in 1516, by a man who grew up in the town. Also the qaids and muqaddams of Ksar, Larache and the Farrobo hills','https://archive.org/stream/anaisdearzilacrn01rodr/anaisdearzilacrn01rodr_djvu.txt'],
 ['Leo Africanus and the posts without names','Which towns had a governor around 1510. Where his name is lost he appears under his title, and only if a source knows the post. The list is in conquest.js under OFFICE',''],
 ['Chantal de la Véronne, Sources inédites, Spain, volume 3','The qaid of Tetouan in 1562, and the captains of Melilla and the Peñón de Vélez','https://cham.fcsh.unl.pt/portugalemarrocos/files/sources_inedites_espagne_t.III.pdf'],
-['Al-Ifrani, Nuzhat al-Hadi, translated by Octave Houdas, 1889','The viziers, qaids and chamberlains of the Saadian sultans, and who was given which province in 1584','https://ia904605.us.archive.org/7/items/nozhetelhadihist02ifra/nozhetelhadihist02ifra.pdf'],
+['Al-Ifrani, Nuzhat al-Hadi, translated by Octave Houdas, 1889','The viziers, qaids and chamberlains of the Saadian sultans, who was given which province in 1584, the battles of Animay and Abu Uqba, and the war between Abd al-Malik and his nephew in 1576','https://ia904605.us.archive.org/7/items/nozhetelhadihist02ifra/nozhetelhadihist02ifra.pdf'],
 ['Heritage of Portuguese Influence, São João da Mamora','Where the fort of 1515 stood and how far it was built','https://hpip.org/pt/Heritage/Details/1637'],
 ['Stephen Cory, on Ahmad al-Mansur’s claim to the caliphate','The oath of allegiance of Idris Alooma of Bornu, after al-Fishtali, and why it came to nothing','https://webdoc.sub.gwdg.de/ebook/p/2005/history_cooperative/www.historycooperative.org/proceedings/interactions/cory.html'],
 ['Al-Sa’di, Tarikh al-Sudan, translated by Octave Houdas, 1900','The twelve chiefs of Kala, Bendugu and Sibiridugu, the towns around Jenne, and the officers of both sides in the war of 1591','https://www.culture-islam.fr/contrees/sahel/as-sadi-tarikh-as-sudan-abderrahman-bn-abdallah-bn-imran-bn-amir-v-1660'],
@@ -37,6 +37,18 @@ W5('Sultanate of Bagirmi','Massenya, the mbangs and Bornu'),W5('Kasa kingdom','T
 ['The Kano Chronicle','The kings of Kano, their walls, wars and arms, through modern works','']]],
 ['Studies','Modern books and articles that were read or checked for the battles and the five starting dates.',[
 ['The Trans-Saharan Caravan Trade, Encyclopedia.com','The caravan roads: Ghat and Agadez to Hausaland, Fezzan and Bilma to Bornu, Tadmakka to the Niger, and the two roads to Egypt','https://encyclopedia.com/history/news-wires-white-papers-and-books/trans-saharan-caravan-trade'],
+W5('Peñón de Vélez de la Gomera expedition (1525)','October 1525, the force and its losses'),
+W5('Siege of Agadir (1533)','The siege, after Figanier and the chronicle of Santa Cruz'),
+W5('Fall of Agadir','The siege of 1541 and its disputed dates'),
+W5('Campaign of Tlemcen (1551)','The armies of Morocco and Algiers, with the counts of Haedo and Mercier'),
+W5('Campaign of Tlemcen (1557)','Qaid Saffa and the citadel'),
+W5('Battle of Tadla','The end of Abu Hassun'),
+W5('Battle of Kaberten','Tuat, 1552'),
+W5('Expedition to Touat (1557)','Tuat, 1557'),
+W5('Battle of Wadi al-Laban','1558, and who is said to have won'),
+W5('Siege of Mazagan (1562)','The days of the siege, after Gavy de Mendonça'),
+W5('Blockade of the Tetuan River','The ships and the losses of 1565'),
+W5('Capture of Fez (1576)','Abd al-Malik and the army of Algiers'),
 ['Jornal do Algarve, on Lopo Barriga and Amagor','The storming of Amagor in 1515, compared from Góis, Mármol and the grant of arms',''],
 ['Histórias de Portugal em Marrocos, on the raids','The raids from Safi and Asilah: who led them, how far they rode and what they brought back','https://historiasdeportugalemarrocos.com'],
 ['João Coutinho, capitão de Arzila, Portuguese Wikipedia','His first months as captain of Asilah in 1514','https://pt.wikipedia.org/wiki/Jo%C3%A3o_Coutinho,_capit%C3%A3o_de_Arzila'],

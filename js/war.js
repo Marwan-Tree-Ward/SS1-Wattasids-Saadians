@@ -28,7 +28,7 @@ setWar=function(a,b,quiet,q){if(a===b||!F(a)||!F(b)||dip(a,b)==='war')return;con
  for(const[l,e]of[[a,b],[b,a]])for(const v of vassals(l))if(!was[v+e]&&dip(v,e)==='war')S.jw[key2(v,e)]=l};
 const cbOf=(a,b)=>S.cb&&S.cb[key2(a,b)]||null;
 // ---- how a war stands, from −100 to 100, as a sees it ----
-function warScore(a,b){const sd=x=>new Set([x,...Object.keys(S.ov).filter(v=>S.ov[v]===x)]),A=sd(a),B=sd(b),t0=S.wt[key2(a,b)]||0;let ga=0,gb=0,ta=(S.home&&S.home[a]||0)/3,tb=(S.home&&S.home[b]||0)/3;for(const c of S.cities){if(c.grp||c.raid)continue;const v=tv(c),fr=c.from&&c.from.t>=t0?c.from.f:null;if(A.has(fr||c.own))ta+=v;else if(B.has(fr||c.own))tb+=v;if(fr&&B.has(fr)&&A.has(c.own))ga+=v;if(fr&&A.has(fr)&&B.has(c.own))gb+=v}
+function warScore(a,b){const sd=x=>new Set([x,...Object.keys(S.ov).filter(v=>S.ov[v]===x&&!isOath(v))]),A=sd(a),B=sd(b),t0=S.wt[key2(a,b)]||0;let ga=0,gb=0,ta=(S.home&&S.home[a]||0)/3,tb=(S.home&&S.home[b]||0)/3;for(const c of S.cities){if(c.grp||c.raid)continue;const v=tv(c),fr=c.from&&c.from.t>=t0?c.from.f:null;if(A.has(fr||c.own))ta+=v;else if(B.has(fr||c.own))tb+=v;if(fr&&B.has(fr)&&A.has(c.own))ga+=v;if(fr&&A.has(fr)&&B.has(c.own))gb+=v}
  let s=110*ga/Math.max(28,tb)-110*gb/Math.max(28,ta);const w=cbOf(a,b);if(w&&w.t.length){const L=w.t.map(id=>S.cities.find(c=>c.id===id)).filter(Boolean),h=L.filter(c=>(w.a===a?A:B).has(c.own)).length/Math.max(1,L.length);s+=(w.a===a?1:-1)*h*18}
  s+=clamp((might(a)/Math.max(1,might(b))-1)*9,-16,16);s+=(S.ws&&S.ws[key2(a,b)]||0)*(a<b?1:-1);return Math.round(clamp(s,-100,100))}
 // battles count a little: every company destroyed
@@ -63,12 +63,12 @@ function aiPeace(a,b){const s=warScore(a,b);const[x,y]=s>=0?[a,b]:[b,a];doTerms(
 // ---- whose town is it? ----
 // tribes and lords of one town keep nothing they take in their lord's war. Greater vassals keep it, but can be asked for it
 const smallV=v=>cities(v).length<=5&&rankOfT(v)<3&&!(S.home&&S.home[v])&&!['OTT','TET','CHE'].includes(v);
-const lordWar=(v,e)=>{const o=S.ov[v];return!!o&&dip(o,e)==='war'&&(!(S.jw&&S.jw[key2(v,e)])||S.jw[key2(v,e)]===o)};
+const lordWar=(v,e)=>{const o=S.ov[v];return!!o&&!isOath(v)&&dip(o,e)==='war'&&(!(S.jw&&S.jw[key2(v,e)])||S.jw[key2(v,e)]===o)};
 const _onCap=onCapture;
 onCapture=function(c,f,old,u){
  if(c.raid&&FAC[f].cult!=='ib'&&f!=='GRA'){sackTown(c,f,old,u);return}
  const back=c.vf&&S.ov[c.vf.v]===f?c.vf.v:null;
- if(!c.grp){const o=S.ov[old];if(c.from&&c.from.f===f)delete c.from;else if(!c.from||dip(f,c.from.f)!=='war')c.from={f:old,t:S.turn};if(o&&o!==f)c.vf={v:old,o};else if(c.vf&&(f===c.vf.v))delete c.vf}
+ if(!c.grp){const o=S.ov[old];if(c.from&&c.from.f===f)delete c.from;else if(!c.from||dip(f,c.from.f)!=='war')c.from={f:old,t:S.turn};if(o&&o!==f&&!isOath(old))c.vf={v:old,o};else if(c.vf&&(f===c.vf.v))delete c.vf}
  _onCap(c,f,old,u);if(c.grp||f==='REB')return;
  if(c.own===f&&S.ov[f]&&c.orig!==f&&f!==S.player&&lordWar(f,old)){const o=S.ov[f];c.wf=o;if(back==null&&smallV(f)&&!(c.vf&&c.vf.v===f)){handTo(c,o,f);if(o===S.player)news(`${thef(f,1)} took ${c.n} in your war and ${vb(f,'hand')} the keys to you.`,1);UI.log(`${thef(f,1)} ${vb(f,'hand')} ${c.n} over to ${thef(o)}`,c.i,[f,o],1)}}
  // a lord wins back what his vassal lost
@@ -87,7 +87,7 @@ function andTurn(){const R=S.cities.filter(c=>c.raid);if(!R.length)return;if(F('
  if(F('GRA')&&S.home.GRA&&S.year>=1492){delete S.home.GRA;for(const u of S.units.filter(u=>u.f==='GRA'))_kill(u);F('GRA').alive=0;for(const k in S.dip)if(k.includes('GRA'))delete S.dip[k];news('Granada has surrendered. There is no Muslim ruler left across the strait.',1)}
  for(const c of R)if(!OCC[c.i]&&S.turn-(c.sk||-99)>3&&F(c.own)&&!S.units.some(o=>M.dist(o.i,c.i)<4&&atWar(o.f,c.own))){const u=mk(c.own,c.tier>1?'spear':'levy',c.i,{hold:1});u.gz=1}}
 const _newSeason=newSeason;
-newSeason=function(){_newSeason();if(S.done&&S.done.lose)return;S.fv=S.fv||{};for(const v in S.ov)S.fv[v]={o:S.ov[v],t:S.turn};andTurn();
+newSeason=function(){_newSeason();if(S.done&&S.done.lose)return;S.fv=S.fv||{};for(const v in S.ov)if(!isOath(v))S.fv[v]={o:S.ov[v],t:S.turn};andTurn();
  // a long war against one's own faith wears a ruler's name away
  if(S.turn%4===0&&S.cb)for(const k in S.cb){const w=S.cb[k];if(S.dip[k]!=='war'){delete S.cb[k];continue}const b=w.a===k.slice(0,3)?k.slice(3):k.slice(0,3);if(FAC[w.a]&&FAC[b]&&same(w.a,b)&&!['recover','suz','ally'].includes(w.k)&&F(w.a))F(w.a).baraka=clamp(F(w.a).baraka-1,0,100)}
  if(typeof lifeTurn==='function')lifeTurn()};

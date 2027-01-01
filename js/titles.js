@@ -27,12 +27,24 @@ const eastOf=(lo,la)=>{if(la>35.35||la<33.1)return 0;if(la>=35.2)return lo>-2.3?
 // ---- suzerains ----
 // A vassal's obedience runs from 0 to 100. Below 30 he names his lord in the Friday prayer and nothing else, up to 60 he pays when asked, above that he obeys.
 const OB0=60,obOf=v=>S.ob&&S.ob[v]!=null?S.ob[v]:OB0;
-const obK=v=>{const o=obOf(v);return o<30?0:o<60?1:2},OBN=['In name only','Tributary','Obedient'],OBX=['Names you in the Friday prayer. Pays nothing and comes to war only if he feels like it.','Pays half of what he owes and usually sends men.','Pays in full and follows you to war.'];
-const topLord=f=>{let o=f,n=0;while(S.ov[o]&&n++<4)o=S.ov[o];return o};
+const obK=v=>{if(isOath(v))return 0;const o=obOf(v);return o<30?0:o<60?1:2},OBN=['In name only','Tributary','Obedient'],OBX=['Names you in the Friday prayer. Pays nothing and comes to war only if he feels like it.','Pays half of what he owes and usually sends men.','Pays in full and follows you to war.'];
+const topLord=f=>{let o=f,n=0;while(S.ov[o]&&!isOath(o)&&n++<4)o=S.ov[o];return o};
 function setOb(v,x){S.ob=S.ob||{};S.ob[v]=clamp(x,0,100)}
-// Bornu swore to Morocco by letter. Until Morocco holds Gao, nobody can make the mai pay
-const farOath=(v,o)=>v==='KAN'&&o==='SAA'&&!has('SAA','gao');
-function subjTurn(){if(S.turn%3)return;for(const v in S.ov){const o=S.ov[v];if(!alive(v)||!alive(o)||o==='OSM')continue;const mv=might(v),mo_=might(o),t=8+RELAT(v,o)*.32+clamp((mo_/mv-1)*3.5,-8,22)+(F(o).auth-50)*.35+rankOfT(o)*2+(S.ttl&&S.ttl[o]==='K'?8:0);setOb(v,obOf(v)+(Math.min(t,farOath(v,o)?22:100)-obOf(v))*.05);
+// ---- an ally by oath ----
+// Idris Alooma swore to al-Mansur as caliph, by letter. He puts al-Mansur first and keeps everything else: his taxes, his towns, his wars and his own vassals.
+// He has no obedience to measure. What he does for the caliph depends on how much he likes him
+const isOath=v=>v==='KAN'&&!!S&&!!S.ov&&S.ov.KAN==='SAA';
+const oathers=f=>isOath('KAN')&&f==='SAA'&&alive('KAN')?['KAN']:[];
+const caliph=()=>{const k=leadOf('SAA',S.y0);return G(k).n};
+const OATHG=40,OATHW=65,oathX=()=>`He acknowledges ${caliph()} as caliph and first in command, and rules his own empire as he did before. He makes his own wars and his own peace, and keeps his towns and his vassals. He sends gifts while he is fond of you, and comes to your war only if he chooses to.`;
+// gifts, not taxes: a tenth of his income, and only from a friend. Nothing is taken from a player who rules Bornu
+const oathGift=()=>{if(!isOath('KAN')||S.player==='KAN'||!alive('KAN')||!alive('SAA')||RELAT('KAN','SAA')<OATHG)return 0;let s=0;for(const c of cities('KAN'))s+=cityYield(c).g;return Math.round(s*.1)};
+const tieT=v=>isOath(v)?`Ally by oath of <b>${esc(fname(S.ov[v],1))}</b>`:`Vassal of <b>${esc(fname(S.ov[v],1))}</b>, ${OBN[obK(v)].toLowerCase()}`;
+const OACT={
+letter:{n:'Exchange letters and gifts',d:'60 gold. +10 relations. Once a year',cd:12,ok:p=>p.gold>=60,f:(p,v,me)=>{p.gold-=60;addRel(me,v,10)}},
+guns:{n:'Send him guns and gunners',d:'40 arms, which is what he first asked for. +25 relations, and his army gains a company of arquebusiers. Once in four years',cd:48,ok:p=>p.arms>=40,f:(p,v,me)=>{p.arms-=40;addRel(me,v,25);sp(v,'arq',FAC[v].cap,1,1);UI.log(`${thef(me,1)} ${vb(me,'send')} guns to ${thef(v)}`,null,[me,v],1)}}};
+function oathTurn(){if(!isOath('KAN'))return;const me=S.player;if(me!=='KAN'&&RELAT('KAN','SAA')<-25&&rnd()<.12){delete S.ov.KAN;if(me==='SAA')news(`Bornu no longer acknowledges ${caliph()} as caliph. Nobody has gone to war over it.`,1);UI.log('Bornu takes back its oath to Morocco',null,['KAN','SAA'],1)}}
+function subjTurn(){if(S.turn%3)return;oathTurn();for(const v in S.ov){const o=S.ov[v];if(!alive(v)||!alive(o)||o==='OSM'||isOath(v))continue;const mv=might(v),mo_=might(o),t=8+RELAT(v,o)*.32+clamp((mo_/mv-1)*3.5,-8,22)+(F(o).auth-50)*.35+rankOfT(o)*2+(S.ttl&&S.ttl[o]==='K'?8:0);setOb(v,obOf(v)+(Math.min(t,100)-obOf(v))*.05);
   if(obOf(v)<9&&rnd()<.09&&v!==S.player){delete S.ov[v];addRel(v,o,-12);if(o===S.player)news(`${thef(v,1)} no longer ${vb(v,'name')} you in the Friday prayer. The bond is broken.`,1);UI.log(`${thef(v,1)} ${vb(v,'leave')} the obedience of ${thef(o)}`,null,[v,o],1)}}}
 const SUBJ={
 oath:{n:'Call him to renew the oath',d:'60 gold for robes and horses. +12 obedience, +6 relations. Once in two years',cd:24,ok:p=>p.gold>=60,f:(p,v,me)=>{p.gold-=60;setOb(v,obOf(v)+12);addRel(me,v,6)}},
