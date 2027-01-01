@@ -163,11 +163,11 @@ tendirma|Tendirma|-3.72|16.08|~|M|02333|SON
 jenne|Jenne|-4.55|13.9||M|44444|JNN,SON,SON,SON,SON
 dia|Dia|-4.96|14.35|o|M|22222|SON
 masina|Masina|-5.12|14.72|o~|M|11111|MSN
-sansanding|Sinsani|-6.0|13.73|o|M|12222|MAL,SON,SON,SON,SON
+sansanding|Sinsani|-6.0|13.73|o|M|12222|MAL,SON,SON,SON,KLA
 hombori|Hombori|-1.7|15.28||M|11111|SON
 ayoru|Ayoru|.92|14.73|o|M|11111|SON
 lulami|Lulami|3.2|12.35|o~|M|00001|SON
-kala|Kala|-6.12|14.73|o~|M|11111|MAL,SON,SON,SON,SON
+kala|Kala|-6.12|14.73|o~|M|11111|MAL,SON,SON,SON,KLA
 kabara|Kabara|-2.985|16.707|o|M|11111|SON
 gundam|Gundam|-3.667|16.417|o~|M|11111|SON
 gaya|Gaya of Dendi|3.45|11.88||M|11111|SON
@@ -183,7 +183,7 @@ argin|Arguin|-16.46|20.6|p|C|22222|POR
 niani|Niani|-8.38|11.38|o~|M|43322|MAL
 kangaba|Kangaba|-8.42|11.94||M|22222|MAL
 kita|Kita|-9.48|13.05|~|M|11111|MAL
-sutukoba|Sutukoba|-14.0|13.5|~|M|22222|MAL,MAL,MAL,MAL,MAL
+sutukoba|Sutukoba|-14.0|13.5|~|M|22222|MAL,MAL,MAL,MAL,WUL
 diara|Diara|-9.52|15.12|~|M|33222|DIA
 tuabu|Tuabu|-12.42|14.93|~|M|11222|GAL
 gede|Gede|-14.78|16.53|~|M|22222|JOL,FUT,FUT,FUT,FUT
@@ -191,22 +191,22 @@ thieng|Warkhokh|-15.2|15.3|~|M|33322|JOL
 jurbel|Jurbel|-15.9|16.6|~|M|11111|JOL,JOL,JOL,WLO,WLO
 mboul|Mboul|-16.35|15.42|~|M|22233|JOL,JOL,JOL,CAY,CAY
 lambaye|Lambaye|-16.53|14.8||M|11122|JOL,JOL,JOL,CAY,CAY
-jakhao|Jakhao|-16.28|14.46||G|11222|JOL,JOL,JOL,SRR,SRR
+jakhao|Jakhao|-16.28|14.46||G|11222|JOL,JOL,JOL,SRR,SIN
 kahone|Kahone|-16.03|14.16||G|12222|JOL,JOL,JOL,SRR,SRR
-joal|Joal|-16.833|14.167|po|G|01112|JOL,JOL,JOL,SRR,SRR
+joal|Joal|-16.833|14.167|po|G|01112|JOL,JOL,JOL,SRR,SIN
 portale|Port of Ale|-17.0|14.44|po|M|00012|JOL,JOL,JOL,CAY,CAY
-kasan|Kasan|-14.8|13.62||M|01122|MAL,MAL,MAL,MAL,MAL
+kasan|Kasan|-14.8|13.62||M|01122|MAL,MAL,MAL,MAL,NIN
 kansala|Kansala|-14.19|12.54||G|22333|MAL,MAL,KAA,KAA,KAA
 wagadugu|Wagadugu|-1.53|12.37|o|G|33333|MOS
 gursi|Gursi|-2.36|13.2|o|G|22222|YAT
-tenkodogo|Tenkodogo|-.37|11.78|o|G|22222|MOS
+tenkodogo|Tenkodogo|-.37|11.78|o|G|22222|MOS,MOS,MOS,MOS,TNK
 nungu|Nungu|.36|12.06|o|G|22222|GUR
 agadez|Agadez|7.98|16.97|d|M|34444|AGA
 assode|Assodé|8.6|18.46|do|M|22222|AGA
 bilma|Bilma|12.92|18.69|do|M|11111|KAN
 dirku|Dirku|12.88|19.0|d|M|22222|KAN
 kano|Kano|8.52|12.0||M|55555|KNO
-rano|Rano|8.58|11.55||M|22222|KNO
+rano|Rano|8.58|11.55||M|22222|KNO,KNO,KNO,KNO,RAN
 katsina|Katsina|7.6|12.99||M|45555|KTS
 daura|Daura|8.32|13.03||M|33333|DAU
 turunku|Turunku|7.68|10.85|~|M|32222|ZAZ
@@ -222,10 +222,75 @@ garungabas|Garun Gabas|10.05|12.62||M|22222|BRM
 machina|Machina|10.05|13.14||M|11111|KAN
 ngazargamu|Ngazargamu|12.37|13.08||M|04555|KAN
 garumele|Garumele|13.12|14.02||M|22222|KAN
-njimi|Njimi|15.3|14.15|~|M|33222|BUL,KAN,KAN,KAN,KAN
+njimi|Njimi|15.3|14.15|~|M|33222|BUL,KAN,KAN,KAN,BUL
 kerawa|Kerawa|13.95|11.2||G|22222|MDR
 makari|Makari|14.46|12.4||G|22222|KOT
-logone|Logone-Birni|15.1|11.78||G|12222|KOT`;
+logone|Logone-Birni|15.1|11.78||G|12222|KOT,KOT,KOT,KOT,LOG
+farako|Farako|-5.75|13.82|o~|M|00001|KLA
+dah|Da|-5.07|13.2|o~|G|00001|BDG
+segu|Segu|-6.4|13.38|o~|G|00001|SBD
+baghana|Baghana|-7.35|15.1|o~|M|00001|BGN
+kani|Kani|-3.55|14.25|o~|G|00001|DGN
+sanga|Sanga|-3.31|14.47|o|G|00001|DGN
+simiri|Simiri|2.13|14.13|o~|M|00001|ZRM
+rasalma|Ras al-Ma|-4.45|16.62|do|M|00001|MGS
+konna|Kuna|-3.89|14.94|o|M|00001|SON
+yuwaru|Yuwaru|-4.26|15.37|o~|M|00001|SON
+tondibi|Tondibi|-.25|16.6|o|M|00001|SON
+bourem|Bourem|-.35|16.95|o|M|00001|SON
+aribinda|Aribinda|-.87|14.23|o|M|00001|SON
+ingal|In Gall|6.93|16.79|do|M|00001|AGA
+bardai|Bardai|17.0|21.36|do~|G|00001|TED
+jado|Jado|12.3|21.01|d|M|00001|KAN
+fashi|Fashi|11.58|18.15|d|M|00001|KAN
+nguru|Birnin Nguru|10.45|12.88||M|00002|KAN
+afade|Afade|14.6|12.25||G|00001|KOT
+gulfey|Gulfey|14.9|12.37||G|00002|KOT
+kusseri|Kusseri|15.03|12.08||G|00002|KOT
+ngala|Ngala|14.18|12.34||G|00001|KOT
+gawi|Gawi|15.17|12.2||G|00001|KOT
+mulgwi|Mulgwi|13.25|10.95|o~|G|00001|MRG
+mugulum|Mugulum|11.05|11.85|~|G|00001|NGZ
+masenya|Massenya|16.17|11.4||M|00003|BGM
+yao|Yao|17.5|12.85|o|G|00001|KKA
+auyo|Auyo|9.93|12.33||M|00002|AUY
+hadejia|Hadejia|10.07|12.47||M|00002|AUY
+shira|Shira|10.05|11.5||M|00001|SHR
+dutse|Dutse|9.34|11.7||M|00002|DUT
+miga|Miga|9.7|12.23||M|00001|DUT
+gayak|Gaya of Kano|9.0|11.86||M|00002|GYA
+karaye|Karaye|8.01|11.78||M|00001|KNO
+birninkudu|Birnin Kudu|9.48|11.45||M|00001|KNO
+yandoto|Yandoto|6.75|12.0|~|M|00002|KTS
+birningwari|Birnin Gwari|6.78|11.02||G|00002|GWR
+kauru|Kauru|8.15|10.57|~|G|00001|KAU
+kwararafa|Kwararafa|10.1|8.65|~|G|00003|KWF
+gbara|Gbara|5.95|8.92|~|G|00003|NUP
+igboho|Igboho|3.75|8.83||G|00003|OYO
+wawa|Wawa|4.42|9.9||G|00001|BRG
+nikki|Nikki|3.21|9.94||G|00002|NIK
+illo|Illo|3.7|11.55||G|00002|ILO
+yendidabari|Yendi Dabari|-.97|9.7|o|G|00002|DGB
+gambaga|Gambaga|-.44|10.53||G|00002|MMP
+buipe|Buipe|-1.53|8.78|o|M|00002|GNJ
+bussuma|Busuma|-1.08|12.92|o|G|00001|BSM
+bulsa|Bulsa|-.57|12.67|o|G|00001|BLS
+yako|Yako|-2.27|12.96|o|G|00001|MOS
+mengao|Mengao|-1.53|14.03|o|G|00001|LRM
+kantora|Kantora|-13.95|13.4|~|G|00001|KNT
+juffure|Juffure|-16.38|13.34|po|G|00001|NIU
+badibu|Badibu|-15.75|13.55|o~|G|00001|BDB
+tambakara|Tambakara|-10.7|14.72|~|M|00001|JAF
+tambaura|Tambaura|-11.55|13.35|o~|G|00001|BMB
+brikamak|Brikama of Kasa|-15.75|12.62|~|G|00002|KAS
+bugendo|Bugendo|-16.0|12.45|o~|G|00001|BNK
+cacheu|Cacheu|-16.17|12.27|p|C|00001|POR
+bissau|Bissau|-15.6|11.87|po|G|00001|PPL
+guinala|Guinala|-15.05|11.75|o~|G|00001|BFD
+geba|Geba|-14.77|12.15|o|G|00001|KAA
+bena|Bena|-12.6|9.85|o~|G|00001|SUS
+mitombo|Mitombo|-12.75|8.75|o~|G|00001|MNE
+sankaran|Sankaran|-10.2|10.4|o~|G|00001|SNK`;
 // existing towns whose level changes over the five starts
 const LVX={fez:'56666',fasjadid:'33333',meknes:'44444',sale:'44434',sevilla:'56666',lisbon:'56666',granada:'65555',tlemcen:'65544',algiers:'23456',malaga:'43444',valencia:'55555',toledo:'55555',cordoba:'55555',oran:'43333',santarem:'44444',evora:'44455',beja:'33333',lagos:'33333',tavira:'33333',cadiz:'33344',huelva:'22222',gibraltar:'22222',jaen:'44444',badajoz:'33333',ciudadreal:'33333',murcia:'44444',cartagena:'22333',alicante:'23333',ibiza:'22222',almeria:'32222',ronda:'33333',oujda:'22222',mostaganem:'22333',tenes:'22222',medea:'22233',marrakesh:'54556',taroudant:'33344',sijilmasa:'22222',mogador:'12111',funchal:'23444',laspalmas:'12334',tenerife:'12334',lanzarote:'11111',mazagan:'11233',almamura:'11111',ksarseghir:'22211',ceuta:'43333',tangier:'33333'};
 // in the way of the new towns, or without evidence as a town
@@ -291,8 +356,11 @@ wadan:'S Caravan market;M Mosque;D Street of the forty scholars',chinguetti:'M F
 niani:'P Court of the mansa;S Gold market',kangaba:'Z Kamablon, the sacred hut',sutukoba:'S Gold and salt fair',diara:'M Mosque',thieng:'P Court of the Buurba',mboul:'P2-4 Court of the Damel',jakhao:'P2-4 Court of the Buur Sine',kahone:'P Court of the Buur Saloum',kansala:'K Fortress of Kansala',gede:'P1-4 Court of the Satigi',tuabu:'S Gold trade',
 wagadugu:'P Court of the Mogho Naba',gursi:'P Court of the Yatenga Naba',nungu:'P Court of the Nunbado',
 agadez:'M2-4 Grand Mosque of Agadez;P Palace of the sultan;S Market',assode:'M Mosque of Assodé',bilma:'A Salt pans of Kalala',dirku:'M Mosque',
-kano:'K Walls of Kano;P Gidan Rumfa;S Kurmi Market;M Great Mosque of Rumfa;T1-4 Kofar Mata dye pits',katsina:'M Gobarau Mosque;P Gidan Korau;S Market;D Schools of Katsina',daura:'Z Kusugu Well;P Palace of Daura',zaria:'K Walls of Zaria;P Palace;S Market',turunku:'K Walls',lalle:'P Court of the Sarkin Gobir',surame:'K Walls of Surame;P Palace of the Kanta',birninkebbi:'K Walls',dutsi:'P Court of Zamfara;K Walls',rano:'P Palace',garungabas:'P Court of Biram',
-ngazargamu:'P Palace of the mai;M1-4 Great Mosque;S Market;K Rampart;B3-4 Musketeers of Idris Alooma',garumele:'K Rampart',njimi:'P Old palace of the Sayfawa',kerawa:'P Court of Mandara',makari:'K Walls',logone:'K Walls;P Palace',yauri:'K Walls',bussa:'P Court of Bussa'};
+kano:'K Walls of Kano;P Gidan Rumfa;S Kurmi Market;M Great Mosque of Rumfa;T1-4 Kofar Mata dye pits',katsina:'M Gobarau Mosque;P Gidan Korau;S Market;D Schools of Katsina',daura:'Z Kusugu Well;P Palace of Daura',zaria:'K Walls of Zaria;K Old walls of Kufena;P Palace;S Market',turunku:'K Walls',lalle:'P Court of the Sarkin Gobir',surame:'K Walls of Surame;P Palace of the Kanta',birninkebbi:'K Walls',dutsi:'P Court of Zamfara;K Walls',rano:'P Palace',garungabas:'P Court of Biram',
+ngazargamu:'P Palace of the mai;P3-4 Brick palace of Gambaru;M1-4 Great Mosque;S Market;K Rampart;B3-4 Musketeers of Idris Alooma',garumele:'K Rampart',njimi:'P Old palace of the Sayfawa',kerawa:'P Court of Mandara',makari:'K Walls',logone:'K Walls;P Palace',yauri:'K Walls',bussa:'P Court of Bussa',
+masenya:'P4 Palace of the mbang;K4 Walls of Massenya',auyo:'K4 Walls',hadejia:'K4 Walls',dutse:'K4 Walls',gayak:'K4 Walls;P4 Court of the Sarkin Gaya',karaye:'K4 Frontier walls',nguru:'K4 Walls;B4 Garrison of the galadima',yandoto:'D4 Schools of Yandoto;S4 Market',birningwari:'K4 Walls',
+gulfey:'K4 Walls;P4 Palace',kusseri:'K4 Walls',afade:'K4 Walls',ngala:'K4 Walls',gawi:'K4 Walls;T4 Potters',kwararafa:'Z4 Shrine of the Aku;A4 Salt of the Benue',gbara:'P4 Court of the Etsu',igboho:'K4 Triple wall of Igboho;Z4 Graves of the Alafins',nikki:'P4 Court of Nikki',illo:'S4 River market',wawa:'K4 Walls',
+yendidabari:'P4 Court of the Ya Na',gambaga:'S4 Market',buipe:'M4 Mosque;S4 Kola and gold market',cacheu:'K4 Stockade and guns;M4 Church',bugendo:'S4 Fair of the eighth day',guinala:'S4 Market',kantora:'S4 Gold market',juffure:'S4 Portuguese traders',brikamak:'P4 Court of the Kasa Mansa',jado:'K4 Citadel of Jado;A4 Salt pans',fashi:'K4 Salt-built ksar;A4 Salt pans',ingal:'A4 Date groves and salt springs',sanga:'Z4 Shrines in the cliff',tambaura:'A4 Gold diggings'};
 // trade roads beyond the Atlas and in Iberia: the only ways through the empty desert that an ordinary army can hope to survive
 const ROADS2=(()=>{const C={};for(const l of TOWN5.split('\n')){const a=l.split('|');C[a[0]]=[+a[2],+a[3]]}for(const c of CITIES)C[c.id]=C[c.id]||[c.lon,c.lat];for(const l of NEWC.split('\n')){const a=l.split('|');C[a[0]]=[+a[1],+a[2]]}
  return `sijilmasa taghaza arawan timbuktu
@@ -322,6 +390,42 @@ sutukoba kasan kahone
 timbuktu kabara gundam tendirma
 jenne kala diara
 gaya lulami birninkebbi
+sansanding farako dia
+sansanding segu kangaba
+jenne dah segu
+jenne konna yuwaru gundam
+walata baghana kala
+walata rasalma timbuktu
+konna kani sanga hombori
+hombori aribinda simiri gao
+hombori mengao gursi
+bamba bourem tondibi gao
+agadez ingal
+agadez fashi bilma
+dirku jado
+bardai bilma
+kano gayak dutse birninkudu shira
+kano miga auyo hadejia nguru ngazargamu
+kano karaye zaria birningwari yandoto katsina
+zaria kauru kwararafa
+birningwari gbara igboho
+gaya illo bussa wawa nikki igboho
+bussa gbara
+nikki gambaga yendidabari buipe
+wagadugu gambaga
+wagadugu yako gursi
+wagadugu bussuma bulsa nungu
+ngazargamu ngala afade gulfey kusseri gawi masenya yao
+makari gulfey
+ngazargamu mugulum
+kerawa mulgwi
+sutukoba kantora geba guinala
+kantora brikamak bugendo cacheu
+geba bissau
+kahone juffure badibu kasan
+diara tambakara tuabu
+kita tambaura sutukoba
+niani sankaran bena mitombo
 tuabu thieng mboul
 timbuktu hombori gursi wagadugu tenkodogo nungu gaya
 jenne gursi
@@ -384,4 +488,4 @@ const bld5=(id,k)=>(BLD5[id]||'').split(';').filter(Boolean).map(s=>{const m=s.m
 const SUDT=c=>c.lat<24.7;
 // the coast across the strait: seen from Morocco and Algiers, and raided from the sea
 const isAnd=c=>c.lat>35.97&&c.lat<37.13&&c.lon>-7.05&&c.lon<-1.6;
-const onMap=(c,kind,k)=>{const s=SUDT(c);if(kind==='s')return s;if(isAnd(c)&&(kind==='m'||kind==='m4'))return true;if(kind==='m')return !s&&!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0&&c.lat<41&&c.id!=='ceuta')&&c.lon>-11.5&&(k===4||!SOUTH.has(c.id));if(kind==='i')return !s&&(k===4||!SOUTH.has(c.id)||['laspalmas','tenerife','lanzarote'].includes(c.id));return c.lat>10.2&&(s||c.lon<5.4)&&(c.own5?c.own5[k]:OWN5(c,k))!=='OTT'&&!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0)&&!['funchal','laspalmas','tenerife','lanzarote'].includes(c.id)};
+const onMap=(c,kind,k)=>{const s=SUDT(c);if(kind==='s')return s;if(isAnd(c)&&(kind==='m'||kind==='m4'))return true;if(kind==='m')return !s&&!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0&&c.lat<41&&c.id!=='ceuta')&&c.lon>-11.5&&(k===4||!SOUTH.has(c.id));if(kind==='i')return !s&&(k===4||!SOUTH.has(c.id)||['laspalmas','tenerife','lanzarote'].includes(c.id));return c.lat>8.3&&(s||c.lon<5.4)&&(c.own5?c.own5[k]:OWN5(c,k))!=='OTT'&&!(c.r==='C'&&c.lat>36||IBER.has(c.id)||c.lat>35.95&&c.lon<0)&&!['funchal','laspalmas','tenerife','lanzarote'].includes(c.id)};

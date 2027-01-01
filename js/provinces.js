@@ -16,7 +16,7 @@ Gart:'melilla:Melilla:3 majjuja:Majjuja:2 ghassasa:Ghassasa:2 tazuta:Tazuta:1',
 Hawz:'taza:Taza:3 debdou:Dubdu:3 guercif:Guercif:3 safru:Safru:2 tawrirt:Tawrirt:2 mazdagha:Mazdagha:1 garsalwin:Garsalwin:1',
 'Jazula & Draa':'tagmadert:Tagmadart:2 banisabih:Beni_Sabih:2 ifrane:Ifran:2 akka:Akka:2',
 Tafilalt:'sijilmasa:Sijilmasa:2F khanig:Khanig:1 matghara:Matghara:1 ratab:Ratab:1 tabelbala:Tabelbala:2 dades:Tudgha:1 farkala:Farkala:1 tazarin:Tazarin:1 banigumi:Bani_Gumi:1 wakda:Wakda:1 figuig:Figuig:2',
-Tuat:'tuat:Tamentit:2F tasabit:Tasabit:2 timimoun:Timimun:1'};
+Tuat:'tuat:Tamentit:2F tasabit:Tasabit:2 timimoun:Timimoun:1'};
 // levels that depend on the start date (1471, 1515, 1541, 1578)
 const LVD={mazagan:[1,2,3,3],agadir:[1,3,2,3],tetouan:[1,3,3,3],chaouen:[1,2,3,3],tadnast:[3,1,1,2],larache:[3,2,3,3],melilla:[3,2,2,3],ghassasa:[2,1,1,1],tit:[2,1,1,1],azammur:[3,3,2,2],safi:[3,3,2,3]};
 const FFROM={agadir:1}; // the fort is only there from this start date on

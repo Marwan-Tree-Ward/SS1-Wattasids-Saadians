@@ -111,8 +111,8 @@ const BW={
  // Andalusia is on the map from Huelva to Almería, for raids by sea. Portugal stays gray
  m:{box:[-11.6,3.75,37.16,28.55],step:.038,mid:33,mz:2.2,noisl:1,and:1,hide:[ALGV],rivers:LOWR},
  i:{box:[-18.1,3.75,41.1,27.6],step:.055,mid:35,mz:2.2,rivers:LOWR},
- m4:{box:[-17.6,15.9,37.16,10.1],step:.056,mid:25,mz:3,noisl:1,and:1,rivers:LOWR,sud:2,hide:[ALGH,ALGV]},
- s:{box:[-17.7,15.9,24.9,10.1],step:.067,mid:16,mz:2.3,sud:1,rivers:[]}};
+ m4:{box:[-17.6,17.9,37.16,8.45],step:.056,mid:25,mz:3,noisl:1,and:1,rivers:LOWR,sud:2,hide:[ALGH,ALGV]},
+ s:{box:[-17.7,17.9,24.9,8.45],step:.067,mid:16,mz:2.3,sud:1,rivers:[]}};
 for(const k in BW)Object.assign(BW[k],{world:1,big:1});
 const SUDF=new Set(['SON','MAL','KAN','AGA','HAU','KAT','ZAZ','GOB','ZAM','KEB','MOS','YAT','JOL','FUT','MAS','WAG','TUR','WAL','BUL','KWA','FAD','GUR','BOR','YAU','DEN','TUA2']);
 // how far inland each hex of Andalusia lies. Landing parties stay within two hexes of the beach
