@@ -48,7 +48,7 @@ batha|Al-Batha|.72|35.85|~|M|20000|ZAY
 mazuna|Mazuna|.9|36.12||M|22233|ZAY,ZAY,ZAY,OTT,OTT
 barashk|Barashk|1.62|36.55|p|M|22222|ZAY,ZAY,OTT,OTT,OTT
 cherchell|Sharshal|2.19|36.61|p|M|11222|THA,THA,OTT,OTT,OTT
-miliana|Milyana|2.23|36.31||M|33333|ZAY,ZAY,OTT,OTT,OTT
+miliana|Miliana|2.23|36.31||M|33333|ZAY,ZAY,OTT,OTT,OTT
 blida|Blida|2.83|36.47||M|00122|OTT
 kolea|Al-Qulaya|2.77|36.64||M|00022|OTT
 tamentfoust|Tamantfust|3.24|36.81|p|M|11111|THA,THA,OTT,OTT,OTT

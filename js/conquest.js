@@ -72,10 +72,58 @@ function setupDip(k){const B=BOND[k],on=(a,b)=>F(a)&&F(b);
 function setupStart(k){for(const f in PURSE[k]){const p=F(f),a=PURSE[k][f];if(!p)continue;p.gold=Math.max(20,p.gold+a[0]);p.grain=Math.max(20,p.grain+a[1]);p.arms=Math.max(0,p.arms+a[2]);p.auth=clamp(p.auth+a[3],15,100);p.baraka=clamp(p.baraka+a[4],0,100)}
  for(const l of HOST[k]){const a=l.split(' '),c=S.cities.find(c=>c.id===a[1]);if(!c||c.own!==a[0])continue;for(const t of a.slice(2,-1)){const h=spawnHex(c,t);if(h>=0)mk(a[0],t,h,{lv:+a[a.length-1]})}}
  S.gov={};for(const[id,g,loy,am,to,note]of GOVS[k]){const c=S.cities.find(c=>c.id===id);if(!c)continue;S.gov[id]={...(GEN[g]?{g}:{n:g}),loy,am,to:to||'',note:note||'',f:c.own}}govFill()}
-// every town of weight has somebody in it. Where the books are silent he carries his office
-const GTT={jenne:'Jenne-koi',gao:'Captain of Gao',kukiya:'Chief of Kukiya',dia:'Chief of Dia'};
-function govTitle(f,c){const cu=FAC[f].cult;return GTT[c.id]||(cu==='ib'?(FAC[f].k==='CAS'||f==='CAS'?'Alcaide of ':'Captain of '):f==='SON'||f==='KAN'?'Chief of ':f==='MAL'?'Farba of ':cu==='so'?'Chief of ':'Qaid of ')+c.n}
-function govFill(){for(const f of Object.keys(S.facs)){if(['REB','PIR','OSM'].includes(f)||!FAC[f]||!cities(f).length)continue;const cs=cities(f).filter(c=>!c.grp&&!c.raid&&c.id!==FAC[f].cap&&c.id!==(f==='MUT'?'marrakesh':f==='SAB'?'fez':'')),n=Math.min(36,Math.ceil(cs.length*.75))-cs.filter(c=>S.gov[c.id]).length;cs.filter(c=>!S.gov[c.id]&&!(typeof trbOf==='function'&&trbOf(c))).sort((a,b)=>b.tier-a.tier||b.lv-a.lv).slice(0,Math.max(0,n)).forEach(c=>{const h=c.id.charCodeAt(0)*7+c.id.charCodeAt(1)*3;S.gov[c.id]={n:govTitle(f,c),loy:54+h%22,am:.15+(h%5)*.07,to:'',note:'',f}})}}
+// Posts without a name. A governor whose name is lost stands on the map under his title only if a source knows the post.
+// Each line: town | title | first year | last year | realms | where the post is known from. A town that is not here, and has no named man in starts.js, has no governor.
+const LEO='Leo Africanus knew a governor here around 1510';
+const OFFICE=`meknes|Qaid of Meknes|1471|1603|WAT,SAB,SAA|${LEO}
+sale|Qaid of Salé|1471|1603|WAT,SAB,MUT,SAA|Leo Africanus says the town answered to governors set over it from Fez
+taza|Qaid of Taza|1471|1603|WAT,SAB,SAA|${LEO}, living in the castle
+ksar|Qaid of Ksar el-Kebir|1471|1603|WAT,SAB,SAA|${LEO}, who rode against Asilah with 300 horsemen
+azaggan|Qaid of Azaggan|1471|1550|WAT|${LEO}, who kept 400 horsemen out of the taxes of the country
+larache|Qaid of Larache|1491|1603|WAT,SAB,SAA|The Portuguese of Asilah dealt with the qaids of Larache by name in the 1510s
+badis|Lord of Badis|1471|1550|WAT,BAD|${LEO}, with a castle and a palace beside it
+tetouan|Qaid of Tetouan|1492|1603|WAT,CHE,SAB,SAA|Spanish and English letters mention the alcaide of Tetouan in the 1560s and again under Al-Mansur
+chaouen|Qaid of Chefchaouen|1471|1603|WAT,SAB,SAA|Leo Africanus tells how the king of Fez made its lord governor of the town
+majjuja|Qaid of Majjuja|1506|1550|WAT,MJJ|${LEO}, who held the castle against the Castilians of Melilla
+tazuta|Qaid of Tazuta|1506|1550|WAT,MJJ|${LEO}. A captain from Granada had rebuilt the town for the king of Fez
+safru|Lord of Safru|1505|1530|WAT|A brother of the sultan held the town, says Leo Africanus, and let much of it fall into ruin. He gives no name
+tafza|Qaid of Tadla|1505|1603|WAT,SAA,SAB,MUT|Leo Africanus knew the governors of Tafza, and the Saadians gave Tadla to their sons
+taroudant|Governor of the Sous|1520|1603|SAA,SAB,MUT|The Saadians kept a prince or a lieutenant here
+agadir|Qaid of Agadir|1541|1603|SAA,SAB,MUT|A son of Mohammed al-Shaykh was given the town after 1541. Who held it later is not known to us
+sijilmasa|Governor of Tafilalt|1537|1603|SAA,SAB,MUT|A son of Ahmad al-Araj governed here in the 1540s. Who held it later is not known to us
+tagawust|Governor of Tagawust|1530|1603|SAA,SAB,MUT|A son of Mohammed al-Shaykh governed here in the 1540s. Who held it later is not known to us
+safi|Qaid of Safi|1541|1603|SAA,SAB,MUT|English merchants of the 1580s write of the alcaide of Safi
+tagmadert|Captain of the Draa|1500|1550|SAA|Leo Africanus says the Draa was split in two, each half with its own captain
+matghara|Governor of Matghara|1500|1550|SAA|Leo Africanus knew an Arab governor of the whole district, whose soldiers lived in tents
+garsalwin|Captain of the Bani Husayn|1500|1550|SAA|Leo Africanus says their captain usually lived at Garsalwin
+oran|Magistrate of Oran|1471|1508|ZAY|Leo Africanus says the townsmen took no governor from Tlemcen, only the king’s tax collector, and chose a magistrate from among themselves
+nedroma|Governor of Nadruma|1471|1550|ZAY|Leo Africanus says the townsmen chose their own governors
+mascara|Lieutenant of the Bani Rashid|1471|1550|ZAY|Leo Africanus names Mascara as the seat of the king’s lieutenant for this country
+hunayn|Captain of Hunayn|1509|1550|ZAY|After the loss of Oran the king of Tlemcen kept a garrison of foot here, says Leo Africanus
+tenes|Governor of Tinas|1471|1516|ZAY|${LEO}, whom Medea also obeyed
+tlemcen|Qaid of Tlemcen|1550|1603|OTT|Algiers sent qaids with Turkish garrisons to its larger towns
+mostaganem|Qaid of Mostaganem|1540|1603|OTT|Algiers sent qaids with Turkish garrisons to its larger towns
+tenes|Qaid of Tinas|1517|1603|OTT|Algiers sent qaids with Turkish garrisons to its larger towns
+miliana|Qaid of Miliana|1530|1603|OTT|Algiers sent qaids with Turkish garrisons to its larger towns
+medea|Qaid of Medea|1530|1603|OTT|Algiers sent qaids with Turkish garrisons to its larger towns
+cherchell|Qaid of Sharshal|1530|1603|OTT|Algiers sent qaids with Turkish garrisons to its larger towns
+bara|Bara-koi|1460|1603|SON|Governor of the province of Bara, an office known from the chronicles of Timbuktu
+hombori|Hombori-koi|1460|1603|SON|Governor of the Hombori country, an office known from the chronicles of Timbuktu
+aribinda|Arabinda-farma|1460|1603|SON|Governor of the country south of the river, an office known from the chronicles of Timbuktu
+kabara|Kabara-farma|1493|1603|SON|Master of the harbor of Timbuktu, an office known from the chronicles of Timbuktu
+walata|Walata-mondzo|1493|1603|SON|The askia’s officer at Walata, an office known from the chronicles of Timbuktu
+kukiri|Kukiri-koi|1460|1603|KLA,SON,MAL|One of the twelve chiefs listed in the Tarikh al-Sudan
+machina|Chief of Machina|1460|1603|KAN|The Kano Chronicle mentions the chief of Machina
+miga|Sarkin Miga|1460|1603|DUT,KNO|The Kano Chronicle mentions the sarki of Miga
+joal|Governor of Joal|1560|1603|SIN|Almada wrote in 1594 that the king kept a governor at this port
+portale|Governor of the port of Ale|1560|1603|CAY,SIN|Almada wrote in 1594 that the keeper of the king’s treasury governed this port
+lambaye|Captain of Lambaye|1560|1603|CAY|Almada wrote in 1594 that the king had sent a captain here`.split('\n').map(l=>{const a=l.split('|');return{id:a[0],n:a[1],y0:+a[2],y1:+a[3],f:a[4].split(','),src:a[5]}});
+// every Iberian fortress in Africa had a captain. In Spanish service he was the alcaide
+const IBF='tangier asilah ceuta ksarseghir safi azammur mazagan agadir mogador aguz mahdiya melilla oran mersalkabir badis argin'.split(' ');
+function officeOf(c,f){if(FAC[f].cult==='ib')return IBF.includes(c.id)?{n:(f==='CAS'&&!(S.date===4&&!['melilla','oran','mersalkabir','badis'].includes(c.id))?'Alcaide of ':'Captain of ')+c.n,src:'Every fortress of the crown in Africa had its captain'}:null;const y=S.y0||S.year;return OFFICE.find(o=>o.id===c.id&&o.f.includes(f)&&y>=o.y0&&y<=o.y1)||null}
+function govFill(){for(const f of Object.keys(S.facs)){if(['REB','PIR','OSM'].includes(f)||!FAC[f])continue;const sit=f==='MUT'?'marrakesh':f==='SAB'?'fez':'';for(const c of cities(f)){if(c.grp||c.raid||S.gov[c.id]||c.id===FAC[f].cap||c.id===sit||typeof trbOf==='function'&&trbOf(c))continue;const o=officeOf(c,f);if(!o)continue;const h=c.id.charCodeAt(0)*7+c.id.charCodeAt(1)*3;S.gov[c.id]={n:o.n,loy:54+h%22,am:.15+(h%5)*.07,to:'',note:'',f}}}}
+// an earlier version put a qaid or a chief in towns where no source knows of one
+function govPrune(){for(const id in S.gov){const g=S.gov[id],c=S.cities.find(c=>c.id===id);if(!c||g.g||!g.n)continue;const o=FAC[g.f]&&FAC[g.f].cap!==id&&officeOf(c,g.f);if(o){if(g.n!==o.n)g.n=o.n}else if(/^(Qaid|Chief|Farba|Captain|Alcaide|Jenne-koi)\b/.test(g.n)&&g.n!=='Captain of Santa Cruz')delete S.gov[id]}}
 // ---- governors: men with towns, tempers and cousins ----
 const govOf=c=>{const g=S.gov&&S.gov[c.id];return g&&g.f===c.own?g:null};
 const govN=g=>g.g&&GEN[g.g]?GEN[g.g].n:g.n;

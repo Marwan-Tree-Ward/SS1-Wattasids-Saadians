@@ -12,7 +12,7 @@ DUK:{n:'Dukkala Confederation',s:'Dukkala',c:'#b9a13a',cult:'ma',r:'M',cap:'boul
 SHA:{n:'Shawiya Tribes',s:'Shawiya',c:'#8a6fb0',cult:'ma',r:'M',cap:'anfa',d:'Horsemen of the Tamasna plain. Fast, proud, and allergic to tax collectors. On their own open plain they fight 10% better.'},
 HAH:{n:'Haha Tribes',s:'Haha',c:'#4fa7a0',cult:'ma',r:'M',cap:'tadnast',d:'Highland Masmuda of the argan coast, neighbors of the shrine of Al-Jazuli.'},
 SOU:{n:'Tribes of the Sous',s:'Sous tribes',c:'#d36b8b',cult:'ma',r:'M',cap:'taroudant',d:'Sugar, copper and the head of the Sahara roads. The Sous wants a leader against the Portuguese.'},
-TGM:{n:'Sharifs of Tagmadart',s:'Tagmadart',c:'#a4502f',cult:'de',r:'M',cap:'tagmadert',d:'The Banu Zaydan live here among the palms of the upper Draa, a family of descendants of the Prophet whom the neighbors ask to settle quarrels. Two generations later they will be called Saadian.'},
+TGM:{n:'Sharifs of Tagmadart',s:'Tagmadart',c:'#a4502f',cult:'de',r:'M',cap:'tagmadert',d:'The Bani Zaydan live here among the palms of the upper Draa, a family of descendants of the Prophet whom the neighbors ask to settle quarrels. Two generations later they will be called Saadian.'},
 MZG:{n:'Lords of Mazgita',s:'Mazgita',c:'#8a5a34',cult:'de',r:'M',cap:'mazgita',d:'The uppermost palm groves of the Draa, under a line of hereditary headmen, the Amzwar.'},
 TNS:{n:'Lords of Tansita',s:'Tansita',c:'#b57a45',cult:'de',r:'M',cap:'tinzulin',d:'The second line of Amzwar in the upper Draa. Massignon names Tansita, but where exactly its lords sat is uncertain, and the game puts them at Tinzulin.'},
 BSB:{n:'Bani Sabih',s:'Bani Sabih',c:'#7d6a3c',cult:'de',r:'M',cap:'banisabih',d:'Arabs of the lower Draa. They take their share of the dates and of every caravan, and obey no one for longer than a season.'},
@@ -20,9 +20,9 @@ TAF:{n:'Ksour of Tafilalt',s:'Tafilalt',c:'#c9743d',cult:'de',r:'M',cap:'sijilma
 FIG:{n:'Jamaa of Figuig',s:'Figuig',c:'#b5894a',cult:'de',r:'M',cap:'figuig',d:'A cluster of walled villages in the palms, governed by its own assembly. It belonged neither to Fez nor to Tlemcen, whatever either of them wrote in letters.'},
 MJJ:{n:'Majjuja of the Rif',s:'Majjuja',c:'#5b8f86',cult:'ma',r:'M',cap:'majjuja',d:'A small walled town on a high mountain with iron mines beside it. Its governor fights the Spanish of Ghassasa and Melilla with what he can find, and Fez lets him.'},
 DIL:{n:'Zawiya of Dila',s:'Dila',c:'#7b8f2a',cult:'ma',r:'M',cap:'dila',d:'A young Sufi lodge in the Middle Atlas, loved for its hospitality. A century later it would nearly take the throne.'},
-CHE:{n:'Emirate of Chefchaouen',s:'Chefchaouen',c:'#3f7fd0',cult:'ma',r:'M',cap:'chaouen',d:'The Banu Rashid founded their mountain town in 1471 as a base against Portuguese Ceuta.'},
+CHE:{n:'Emirate of Chefchaouen',s:'Chefchaouen',c:'#3f7fd0',cult:'ma',r:'M',cap:'chaouen',d:'The Bani Rashid founded their mountain town in 1471 as a base against Portuguese Ceuta.'},
 ARJ:{n:'Saadian Emirate of Marrakesh',s:'Al-Araj',c:'#e0785a',cult:'ma',r:'M',cap:'marrakesh',d:'Ahmad al-Araj, elder son of Al-Qaim, took Marrakesh in 1525 and rules everything north of the High Atlas for his house. His younger brother rules the Sous under him, on paper.'},
-SAF:{n:'Safi of the Banu Farhun',s:'Safi',c:'#7aa0a8',cult:'ma',r:'M',cap:'safi',d:'The trading town of Safi left the sultans about 1460. One family rules it, and Portuguese merchants are its best customers.'},
+SAF:{n:'Safi of the Bani Farhun',s:'Safi',c:'#7aa0a8',cult:'ma',r:'M',cap:'safi',d:'The trading town of Safi left the sultans about 1460. One family rules it, and Portuguese merchants are its best customers.'},
 TET:{n:'Tetouan of the Al-Mandri',s:'Tetouan',c:'#2b5fb5',cult:'ma',r:'M',cap:'tetouan',d:'Granadan exiles rebuilt Tetouan. Under Sayyida al Hurra its galleys rule the western Mediterranean.'},
 DEB:{n:'Emirate of Dubdu',s:'Dubdu',c:'#93b8a4',cult:'ma',r:'M',cap:'debdou',d:'A last Marinid branch in the eastern hills, balancing Fez against Tlemcen.'},
 ZAY:{n:'Zayyanid Sultanate of Tlemcen',s:'Tlemcen',c:'#6a4fb0',cult:'ma',r:'M',cap:'tlemcen',d:'The old rival of Fez. A graceful court on the trade road, squeezed between Spain and the Turks.'},
@@ -40,12 +40,12 @@ GUA:{n:'Guanche Kingdoms',s:'Guanches',c:'#7d9a7f',cult:'gu',r:'G',cap:'laspalma
 // campaign-only powers
 BAD:{n:'Emirate of Badis',s:'Badis',c:'#2f9c8f',cult:'ma',r:'M',cap:'badis',d:'Lords of the Rif harbor facing the Peñón.'},
 AZM:{n:'Azammur under Mulay Zayyan',s:'Azammur',c:'#a4823a',cult:'ma',r:'M',cap:'azammur',d:'The river city of the Dukkala coast.'},
-TFZ:{n:'Tribes of Tadla',s:'Tadla',c:'#8f6b2a',cult:'ma',r:'M',cap:'tafza',d:'The Banu Jabir of the plain and the rich merchant towns under the Atlas, led by Tafza. When Tafza fell to Fez, Ayt Attab fought on alone until about 1515.'},
+TFZ:{n:'Tribes of Tadla',s:'Tadla',c:'#8f6b2a',cult:'ma',r:'M',cap:'tafza',d:'The Bani Jabir of the plain and the rich merchant towns under the Atlas, led by Tafza. When Tafza fell to Fez, Ayt Attab fought on alone until about 1515.'},
 HSK:{n:'Tribes of Haskura',s:'Haskura',c:'#a4502f',cult:'ma',r:'M',cap:'demnate',d:'Tanners, olive growers and Jewish merchants in mountain towns between the Tansift and the River of Slaves. Each town has its own judges, and each quarrels with the next one. No source gives them a common ruler. The game groups them because Leo Africanus describes Haskura as one land. He also tells how a merchant of Fez took the two largest towns with the sultan’s soldiers and sent him 7,000 ducats a year. That was probably a few years after 1510, so the vassalage of 1510 starts a little early.'},
 ANM:{n:'Lords of Animay',s:'Animay',c:'#6e7f3a',cult:'ma',r:'M',cap:'animay',d:'One walled town on the road from Marrakesh to Fez, with the mountain above it. Its lords wage unceasing war on the emirs of Marrakesh. Leo Africanus describes them in the 1510s. That they already stood alone in 1472 is a guess. Leo says that they refused Fez its tribute until the king killed their captain and left a lieutenant there in 1515, so in 1510 they are his subjects in name only.'},
 MUY:{n:'Wattasid host of Mulay Yusuf',s:'Mulay Yusuf',c:'#2f8f6a',cult:'ma',r:'M',cap:'anfa',d:'A close kinsman of the Wattasid sultan. The Shawiya rose against him, and he asked Portugal to help punish them.'},
 MOT:{n:'Gharbiya and Abda, allies of Safi',s:'Gharbiya and Abda',c:'#d0b25a',cult:'ma',r:'M',cap:'boulaouane',d:'Tribes of Dukkala that made peace with Portugal, paid it wheat and rode with its captain for a share of the plunder.'},
-AMI:{n:'Banu Amir',s:'Banu Amir',c:'#c98f3a',cult:'ma',r:'M',cap:'mascara',d:'Arab confederation of the plain of Oran.'},
+AMI:{n:'Bani Amir',s:'Bani Amir',c:'#c98f3a',cult:'ma',r:'M',cap:'mascara',d:'Arab confederation of the plain of Oran.'},
 KAB:{n:'Kabyles of the Ayt Abbas',s:'Ayt Abbas',c:'#7a5230',cult:'ma',r:'M',cap:'',d:'The mountain kingdom of Abd al-Aziz.'},
 TUT:{n:'People of Tuat',s:'Tuat',c:'#4a5a86',cult:'de',r:'M',cap:'tamentit',d:'The self-governing oases of Tuat.'},
 GHU:{n:'Ghumara tribes',s:'Ghumara',c:'#8c6a3f',cult:'ma',r:'M',cap:'targa',d:'Highlanders of the western Rif.'},
@@ -218,7 +218,7 @@ sonni|Sonni Ali|so|SON|1464|1492|4,5,0,3,4|van|Conqueror of Timbuktu
 askia|Askia Muhammad I|so|SON|1493|1528|4,5,0,2,3|rally|Pilgrim king
 askiad|Askia Daoud|so|SON|1549|1582|4,4,1,2,2|gold|Builder of libraries
 ishaq|Askia Ishaq II|so|SON|1583|1591|3,4,0,1,1|rally|Defender at Tondibi
-hassan|Sheikh of the Banu Hassan|de|MAQ|1460|1603|2,4,0,0,1|guide|Lord of the wells
+hassan|Sheikh of the Bani Hassan|de|MAQ|1460|1603|2,4,0,0,1|guide|Lord of the wells
 amenokal|Amenokal of the Tuareg|de|TUA|1460|1603|2,5,0,0,1|guide|Veiled chief
 filali|Sheikh of Tafilalt|de|TAF|1460|1603|2,3,0,0,1|guide|Keeper of the palm groves
 figk|Sheikh of the Jamaa|de|FIG|1460|1603|2,2,0,0,1|rally|Speaker of the assembly of Figuig. Unnamed in the sources
@@ -281,13 +281,13 @@ jmasc|João Mascarenhas|ib|POR|1505|1515|3,4,1,1,2|van|Captain of the light hors
 rmelo|Rodrigo de Melo|ib|POR|1500|1515|3,3,1,1,2|stone|Count of Tentúgal
 zaranghi|Qaid Zaranghi|ma|WAT|1509|1512|4,4,2,0,3|moon|The captain whom the king of Fez sent to take Tafza
 tafzaq|Elder of Tafza|ma|TFZ|1460|1509|3,1,1,0,1|stone|Head of the party that ruled Tafza. Unnamed in the sources
-jabir|Sheikh of the Banu Jabir|ma|TFZ|1509|1540|1,4,0,0,0|van|Leader of the Arabs who came to help Tafza. Unnamed in the sources
+jabir|Sheikh of the Bani Jabir|ma|TFZ|1509|1540|1,4,0,0,0|van|Leader of the Arabs who came to help Tafza. Unnamed in the sources
 barriga|Lopo Barriga|ib|POR|1508|1524|3,5,1,0,2|ambush|Adail of Safi, the officer who led its raids, feared all over the south
 sequeira|João Lopes de Sequeira|ib|POR|1505|1513|3,2,3,3,1|gold|Built the castle of Santa Cruz at Agadir at his own cost and later sold it to the crown
 lutete|Qaid Lutete|ma|WAT|1514|1514|2,4,1,0,1|van|One of the two qaids beaten on Good Friday of 1514. Lutete is only what the Portuguese wrote. We found no source that gives his name in Arabic
 mafonso|Martim Afonso de Melo|ib|POR|1513|1520|3,4,2,1,1|van|Captain of the new castle at Mazagan
 psousa|Pedro de Sousa|ib|POR|1514|1520|3,4,2,1,1|van|Captain of Azammur after João de Meneses
-ziyan|Sidi Ziyan|ma|WAT|1514|1514|2,5,0,0,0|van|Sheikh of the Banu Abi Zikr and kinsman of the qaid of Ksar el-Kebir. He fled to the Farrobo hills rather than give Mulay al-Nasir two famous colts
+ziyan|Sidi Ziyan|ma|WAT|1514|1514|2,5,0,0,0|van|Sheikh of the Bani Abi Zikr and kinsman of the qaid of Ksar el-Kebir. He fled to the Farrobo hills rather than give Mulay al-Nasir two famous colts
 ahmadar|Ahmad al-Arusi|ma|WAT|1510|1520|3,4,1,0,1|van|The young qaid of Ksar el-Kebir. The Portuguese called him Hamete Laroz
 jazemq|Qaid of Jazem|ma|WAT|1510|1520|2,4,0,0,1|van|The Portuguese called him Alharte
 aminl|Al-Amin of Larache|ma|WAT|1510|1520|2,3,1,0,1|guide|Qaid of Larache
@@ -310,7 +310,7 @@ abdas|Sheikh of the Abda|ma|DUK|1510|1520|2,4,0,0,1|van|Led 600 riders beside th
 maymun|Sidi Maymun|ma|DUK|1510|1520|2,4,0,0,1|van|Sheikh of the Sharqiya, called Cid Meimam by the Portuguese
 gharbs|Sheikh of the Gharbiya|ma|DUK|1510|1520|2,4,0,0,1|ambush|Led 1,000 riders beside the Portuguese in 1515. Unnamed in the sources
 dukkali|Sheikh of the Dukkala|ma|DUK|1460|1509|2,4,0,0,1|van|Unnamed in the sources
-tagmadk|Sharif of Tagmadart|de|TGM|1460|1509|2,3,1,0,2|guide|Head of the Banu Zaydan. The sources name his sons and not much else
+tagmadk|Sharif of Tagmadart|de|TGM|1460|1509|2,3,1,0,2|guide|Head of the Bani Zaydan. The sources name his sons and not much else
 amzwar|Amzwar of Mazgita|de|MZG|1460|1540|2,3,0,0,1|stone|Hereditary headman of the upper Draa. Unnamed here
 tansitk|Amzwar of Tansita|de|TNS|1460|1540|2,3,0,0,1|stone|Head of the second line of the upper Draa. Unnamed here
 sabihk|Sheikh of the Bani Sabih|de|BSB|1460|1540|1,4,0,0,2|van|Unnamed in the sources

@@ -17,7 +17,7 @@ const TRBH={SAA:{n:'Tribes of the Sous',x:'The land is yours. Its people decide 
  SOU:{n:'Peoples of the Sous',x:'You speak for the Sous when the Sous agrees to be spoken for.'},HAH:{n:'Peoples of the Haha',x:'Every mountain has its own council, and every council its own opinion of you.'},DUK:{n:'Tribes of Dukkala',x:'The plain is rich, the walls are few, and each tribe has been offered money by somebody.'},
  SHA:{n:'Tribes of the Shawiya',x:'Tamasna was emptied twice in two centuries. The people who graze it now came from everywhere and obey whom they like.'},TFZ:{n:'Peoples of Tadla',x:'Town and tent need each other here and do not admit it.'},HSK:{n:'Peoples of Haskura',x:'Small towns of leather workers, farmers and lawyers, with mountaineers above them.'},
  HIN:{n:'Tribes of the High Atlas',x:'Your grandfathers were the first among the companions of the Mahdi. The other mountains remember that they were companions too.'},BSB:{n:'Peoples of the lower Draa',x:'The palms belong to the villages and the roads belong to the Arabs.'},TAF:{n:'Ksour and Arabs of Tafilalt',x:'Since the great city fell, every ksar has its own lord, its own coin and its own grudge.'},
- FIG:{n:'Ksour of Figuig',x:'The jamaa decides, when the ksour let it.'},MAQ:{n:'Banu Hassan',x:'One people on the genealogists’ page and a good many in the desert.'},TUA:{n:'Tribes of the northern desert',x:'They share the wells and nothing else.'},AGA:{n:'Tribes of the Air',x:'The Tuareg of the Air chose a sultan so that none of them would have to obey another.'}};
+ FIG:{n:'Ksour of Figuig',x:'The jamaa decides, when the ksour let it.'},MAQ:{n:'Bani Hassan',x:'One people on the genealogists’ page and a good many in the desert.'},TUA:{n:'Tribes of the northern desert',x:'They share the wells and nothing else.'},AGA:{n:'Tribes of the Air',x:'The Tuareg of the Air chose a sultan so that none of them would have to obey another.'}};
 const TRBX={SAA:TRB,SOU:TRB.map(t=>({...t,x:t.x0||t.x,tw:t.tw.concat({plain:'tidsi',jazula:'akka',masat:'agadir'}[t.id]||[]),loy:t.id==='jazula'?72:t.loy})),
 HAH:[
  {id:'naknafa',n:'Naknafa',o:'the Naknafa',tw:['tadnast','ighilin'],loy:68,am:.15,m:'hahag',at:'tadnast',x:'They hold the chief town of the Haha and think of the rest as neighbors.'},
@@ -44,8 +44,8 @@ TFZ:[
  {id:'afzan',n:'People of Afza',o:'Afza',tw:['afza'],loy:52,am:.25,m:'foot',at:'afza',x:'Two miles from Tafza, and glad of every one of them.'},
  {id:'attab',n:'Ayt Attab',o:'the Ayt Attab',g:'attabk',tw:['aytattab'],loy:46,am:.3,m:'ljin',at:'aytattab',x:'A town on a high mountain that does not open its gates because someone asks.'},
  {id:'iyad',n:'Ayt Iyad',o:'the Ayt Iyad',tw:['aytiyad'],loy:50,am:.2,m:'foot',at:'aytiyad',x:'A small town among orchards, polite to everybody.'},
- {id:'jabirb',n:'Banu Jabir',o:'the Banu Jabir',ti:'s',g:'jabir',tw:[],loy:42,am:.45,m:'hcav',at:'tafza',x:'Arab horsemen of the plain. The towns pay them for protection, mostly from them.'},
- {id:'zuwayr',n:'Zuwayr',o:'the Zuwayr',ti:'s',tw:[],loy:36,am:.45,m:'hcav',at:'afza',x:'The other Arabs of the plain, who fight the Banu Jabir whenever there is nothing better to do.'},
+ {id:'jabirb',n:'Bani Jabir',o:'the Bani Jabir',ti:'s',g:'jabir',tw:[],loy:42,am:.45,m:'hcav',at:'tafza',x:'Arab horsemen of the plain. The towns pay them for protection, mostly from them.'},
+ {id:'zuwayr',n:'Zuwayr',o:'the Zuwayr',ti:'s',tw:[],loy:36,am:.45,m:'hcav',at:'afza',x:'The other Arabs of the plain, who fight the Bani Jabir whenever there is nothing better to do.'},
  {id:'magran',n:'Mountaineers of Magran',o:'Magran',tw:[],loy:30,am:.4,m:'ljin',at:'aytattab',x:'They live in bark huts with their goats and come down when the snow does.'}],
 HSK:[
  {id:'damnat',n:'People of Damnat',o:'Damnat',tw:['demnate'],loy:58,am:.25,m:'foot',at:'demnate',x:'Leather workers and a large Jewish quarter, on the road that every caravan from Marrakesh must take.'},
@@ -76,7 +76,7 @@ TAF:[
 FIG:[
  {id:'figz',n:'Zanaga',o:'the Zanaga',tw:['figuig'],loy:60,am:.25,m:'foot',at:'figuig',feud:1,x:'The largest ksar, whose water the others say is theirs.'},
  {id:'figw',n:'Wadaghir',o:'the Wadaghir',tw:[],loy:52,am:.3,m:'foot',at:'figuig',feud:1,x:'The learned ksar. They have been writing to sultans about the Zanaga for a very long time.'},
- {id:'gumi',n:'Banu Gumi',o:'the Banu Gumi',tw:['banigumi'],loy:44,am:.3,m:'foot',at:'banigumi',x:'Eight castles on a river, whose men go to Fez to work and come home to marry.'},
+ {id:'gumi',n:'Bani Gumi',o:'the Bani Gumi',tw:['banigumi'],loy:44,am:.3,m:'foot',at:'banigumi',x:'Eight castles on a river, whose men go to Fez to work and come home to marry.'},
  {id:'wakdz',n:'People of Wakda',o:'Wakda',tw:['wakda','tiyut2'],loy:44,am:.3,m:'foot',at:'wakda',x:'Three castles on the road to the Sudan.'},
  {id:'umur',n:'Arabs of the steppe',o:'the Arabs of the steppe',ti:'s',tw:[],loy:36,am:.45,m:'hcav',at:'figuig',x:'They bring sheep and news, and take dates and an opinion.'}],
 MAQ:[
